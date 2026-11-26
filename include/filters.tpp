@@ -5,6 +5,7 @@
 #include <cmath>
 #include <stdexcept>
 #include <vector>
+#include <limits>
 
 #include "utils.hpp"
 
@@ -33,7 +34,7 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std
                             sum += static_cast<AccumulatorType>(input(row, col, ch)) * static_cast<AccumulatorType>(kernel[i + filterRadius][j + filterRadius]);
                     }
                 }
-                output(r,c,ch) = static_cast<PixelType>(sum);
+                output(r,c,ch) = static_cast<PixelType>(clamp<AccumulatorType>(sum, std::numeric_limits<PixelType>::lowest(), std::numeric_limits<PixelType>::max()));
             }
         }
     }
@@ -62,7 +63,7 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std
                             sum += static_cast<AccumulatorType>(input(row, col, ch)) * static_cast<AccumulatorType>(kernel[i + filterRadius][j + filterRadius]);
                     }
                 }
-                output(r,c,ch) = static_cast<PixelType>(sum);
+                output(r,c,ch) = static_cast<PixelType>(clamp<AccumulatorType>(sum, std::numeric_limits<PixelType>::lowest(), std::numeric_limits<PixelType>::max()));
             }
         }
     }

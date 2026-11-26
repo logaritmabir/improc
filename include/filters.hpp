@@ -35,8 +35,8 @@
  * or the image metadata does not match
  *
  * @note The kernel values are NOT normalized by this function.
- * @note The accumulated result is cast to PixelType without range clamping by
- * this function.
+ * @note The accumulated result is clamped to the representable range of
+ * PixelType, then cast to PixelType.
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType = double>
 void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std::vector<std::vector<KernelType>>& kernel);
@@ -57,8 +57,8 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std
  * @throws std::invalid_argument if KernelSize is even or the image metadata
  * does not match
  *
- * @note The accumulated result is cast to PixelType without range clamping by
- * this function.
+ * @note The accumulated result is clamped to the representable range of
+ * PixelType, then cast to PixelType.
  */
 template<typename PixelType, typename KernelType, size_t KernelSize, typename AccumulatorType = double>
 void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel);
