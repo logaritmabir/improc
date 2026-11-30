@@ -121,7 +121,7 @@ int main() {
 
     // Invert test
     Image<uint8_t> inverted_img = sample_img;
-    invert(sample_img, inverted_img);
+    invert(sample_img, inverted_img, uint8_t{0}, uint8_t{255});
 
     // Threshold test
     Image<uint8_t> threshold_img = sample_img;

@@ -18,7 +18,7 @@ protected:
 
 TEST_F(PointOpsTest, InvertGrayscale) {
     Image<uint8_t> output(3, 3, 1);
-    invert(img1, output);
+    invert(img1, output, uint8_t{0}, uint8_t{255});
     
     for (size_t r = 0; r < img1.rows(); r++) {
         for (size_t c = 0; c < img1.cols(); c++) {
@@ -29,7 +29,7 @@ TEST_F(PointOpsTest, InvertGrayscale) {
 
 TEST_F(PointOpsTest, InvertMultiChannel) {
     Image<uint8_t> output(3, 3, 3);
-    invert(img2, output);
+    invert(img2, output, uint8_t{0}, uint8_t{255});
     
     for (size_t i = 0; i < img2.size(); i++) {
         EXPECT_EQ(output.data()[i], 205); // 255 - 50 = 205
@@ -38,7 +38,7 @@ TEST_F(PointOpsTest, InvertMultiChannel) {
 
 TEST_F(PointOpsTest, InvertDimensionMismatch) {
     Image<uint8_t> wrongSize(2, 2, 1);
-    EXPECT_THROW(invert(img1, wrongSize), std::invalid_argument);
+    EXPECT_THROW(invert(img1, wrongSize, uint8_t{0}, uint8_t{255}), std::invalid_argument);
 }
 
 TEST_F(PointOpsTest, ThresholdAllAbove) {

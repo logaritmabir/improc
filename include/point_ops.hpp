@@ -6,8 +6,7 @@
  *
  * This module provides functions for applying point-wise (per-pixel)
  * operations to images without requiring neighborhood information.
- * The library currently explicitly instantiates these operations for
- * uint8_t images.
+ * Template implementations are provided by point_ops.tpp.
  *
  * @see Image for the image container class
  */
@@ -17,17 +16,24 @@
 /**
  * @brief Inverts the pixel values of an image.
  *
- * For each pixel, the output value is calculated as: output = 255 - input
+ * For each pixel, the output value is calculated as:
+ * output = minIntensity + maxIntensity - input
  * This operation inverts the image colors (photographic negative effect).
  *
- * @tparam PixelType The pixel data type (typically uint8_t)
+ * @tparam PixelType The pixel data type
  * @param input Source image to invert
  * @param output Destination image for inverted result (must have matching
  * dimensions, channels, and stride)
+ * @param minIntensity Minimum intensity value in the input range
+ * @param maxIntensity Maximum intensity value in the input range
  * @throws std::invalid_argument if input and output metadata don't match
  */
 template<typename PixelType>
-void invert(const Image<PixelType>& input, Image<PixelType>& output);
+void invert(
+    const Image<PixelType>& input,
+    Image<PixelType>& output,
+    PixelType minIntensity,
+    PixelType maxIntensity);
 
 /**
  * @brief Applies binary thresholding to a grayscale image.
@@ -65,3 +71,5 @@ void threshold(const Image<PixelType>& input, Image<PixelType>& output, const Pi
  */
 template<typename PixelType>
 void histogramEqualization(const Image<PixelType>& input, Image<PixelType>& output);
+
+#include "point_ops.tpp"
