@@ -38,17 +38,24 @@ void invert(
 /**
  * @brief Applies binary thresholding to a grayscale image.
  *
- * Each pixel is set to 255 if its value is >= threshold, otherwise set to 0.
- * This creates a binary (black and white) image from a grayscale source.
+ * Each pixel is set to @p maxOutputValue if its value is >= @p thresholdValue,
+ * otherwise it is set to @p minOutputValue.
  *
  * @tparam PixelType The pixel data type (typically uint8_t)
  * @param input Source grayscale image (must have exactly 1 channel)
  * @param output Destination binary image (must have same dimensions and exactly 1 channel as input)
- * @param thresholdValue The threshold value (typically 0-255 for uint8_t)
+ * @param thresholdValue The input threshold value
+ * @param minOutputValue Output value for pixels below the threshold
+ * @param maxOutputValue Output value for pixels greater than or equal to the threshold
  * @throws std::invalid_argument if images are not single-channel or dimensions don't match
  */
 template<typename PixelType>
-void threshold(const Image<PixelType>& input, Image<PixelType>& output, const PixelType thresholdValue);
+void threshold(
+    const Image<PixelType>& input,
+    Image<PixelType>& output,
+    PixelType thresholdValue,
+    PixelType minOutputValue,
+    PixelType maxOutputValue);
 
 /**
  * @brief Applies histogram equalization to a grayscale image.

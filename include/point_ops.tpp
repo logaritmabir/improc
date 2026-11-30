@@ -28,7 +28,12 @@ void invert(
 }
 
 template<typename PixelType>
-void threshold(const Image<PixelType>& input, Image<PixelType>& output, const PixelType thresholdValue) {
+void threshold(
+    const Image<PixelType>& input,
+    Image<PixelType>& output,
+    PixelType thresholdValue,
+    PixelType minOutputValue,
+    PixelType maxOutputValue) {
     if (input.channels() != 1)
         throw std::invalid_argument("Threshold only works on single-channel (grayscale) images");
 
@@ -44,8 +49,8 @@ void threshold(const Image<PixelType>& input, Image<PixelType>& output, const Pi
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < cols; c++) {
             output(r, c, 0) = (input(r, c) >= thresholdValue)
-                ? static_cast<PixelType>(255)
-                : static_cast<PixelType>(0);
+                ? maxOutputValue
+                : minOutputValue;
         }
     }
 }

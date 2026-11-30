@@ -125,7 +125,7 @@ int main() {
 
     // Threshold test
     Image<uint8_t> threshold_img = sample_img;
-    threshold(sample_img, threshold_img, (uint8_t)128);
+    threshold(sample_img, threshold_img, (uint8_t)128, (uint8_t)0, (uint8_t)255);
 
     // Sharpening test
     Image<uint8_t> sharpening_img = sample_img;
