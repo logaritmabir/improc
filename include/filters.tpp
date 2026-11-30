@@ -108,10 +108,19 @@ void medianFilter(const Image<PixelType>& input, Image<PixelType>& output, size_
 
 template<typename PixelType>
 void gaussianBlur(const Image<PixelType>& input, Image<PixelType>& output, float sigma) {
-    if(sigma <= 0.0f)
-        throw std::invalid_argument("Sigma must be greater than 0");
+    if (!std::isfinite(sigma) || sigma <= 0.0f) {
+        throw std::invalid_argument("Sigma must be finite and greater than 0");
+    }
 
-    int kernelSize = static_cast<int>(std::ceil(sigma * 6)) | 1; // Ensure kernel size is odd
+    requireSameTypeImages(input, output);
+
+    const double requestedKernelSize = std::ceil(static_cast<double>(sigma) * 6.0);
+    const int maxKernelSize = 31;
+    if (requestedKernelSize > maxKernelSize) {
+        throw std::invalid_argument("Sigma produces a kernel larger than 31x31");
+    }
+
+    int kernelSize = static_cast<int>(requestedKernelSize) | 1; // Ensure kernel size is odd
     std::vector<std::vector<float>> kernel(kernelSize, std::vector<float>(kernelSize));
     int filterRadius = kernelSize / 2;
     float sum = 0.0f;

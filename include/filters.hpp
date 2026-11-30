@@ -75,10 +75,12 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std
  * @param output Destination image for result (must have matching dimensions,
  * channels, and stride)
  * @param kernelSize Size of the square neighborhood window (must be odd and > 1)
- * @throws std::invalid_argument if kernelSize is even, <= 1, or image metadata
- * does not match
+ * @throws std::invalid_argument if kernelSize is even, <= 1, or image
+ * metadata does not match
  *
  * @note The kernelSize determines the window size: kernelSize=3 gives 3x3 window
+ * @note At image boundaries, if the available neighborhood has an even number
+ * of pixels, the upper median is selected; the two middle values are not averaged.
  */
 template<typename PixelType>
 void medianFilter(const Image<PixelType>& input, Image<PixelType>& output, size_t kernelSize);
@@ -94,10 +96,13 @@ void medianFilter(const Image<PixelType>& input, Image<PixelType>& output, size_
  * @param input Source image to blur
  * @param output Destination image for result (must have matching dimensions,
  * channels, and stride)
- * @param sigma Standard deviation of the Gaussian distribution (controls blur amount, must be > 0)
- * @throws std::invalid_argument if sigma <= 0 or image metadata does not match
+ * @param sigma Standard deviation of the Gaussian distribution (must be finite
+ * and greater than 0)
+ * @throws std::invalid_argument if sigma is non-finite or <= 0, if it produces
+ * a kernel larger than 31x31, or if image metadata does not match
  *
  * @note The kernel size is automatically determined from sigma: size = ceil(sigma * 6) | 1
+ * @note The maximum supported kernel size is 31x31.
  * @note Larger sigma values produce stronger blur but require larger kernels
  *
  * @par Example
