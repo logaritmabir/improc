@@ -5,7 +5,7 @@
 /**
  * @file morph.hpp
  * @brief Morphological operations for image processing.
- * 
+ *
  * This file declares grayscale morphology operations: erosion, dilation,
  * opening, closing, morphological gradient, and top-/bottom-hat transforms.
  * The library currently explicitly instantiates these operations for
@@ -14,20 +14,21 @@
 
 /**
  * @brief Performs morphological erosion on a grayscale image.
- * 
+ *
  * Erosion replaces each pixel with the minimum value from its neighborhood
  * defined by the kernel size. This operation shrinks white regions and expands
  * black regions in the image.
- * 
+ *
  * @tparam PixelType Pixel data type; the library currently provides uint8_t
  * instantiations.
  * @param input The source grayscale image (must have exactly 1 channel)
- * @param output The destination grayscale image where the eroded result is stored (must have exactly 1 channel)
+ * @param output The destination grayscale image where the eroded result is stored (must have
+ * exactly 1 channel)
  * @param kernel_size The size of the square kernel (must be odd, e.g., 3, 5, 7)
- * 
+ *
  * @note Input and output images must have the same dimensions and exactly 1 channel.
  * @note The kernel radius determines the neighborhood: radius = (kernel_size - 1) / 2
- * 
+ *
  * @throws std::invalid_argument If kernel_size is even, image dimensions
  * differ, or either image is not single-channel
  */
@@ -36,20 +37,21 @@ void erode(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
 
 /**
  * @brief Performs morphological dilation on a grayscale image.
- * 
+ *
  * Dilation replaces each pixel with the maximum value from its neighborhood
  * defined by the kernel size. This operation expands white regions and shrinks
  * black regions in the image.
- * 
+ *
  * @tparam PixelType Pixel data type; the library currently provides uint8_t
  * instantiations.
  * @param input The source grayscale image (must have exactly 1 channel)
- * @param output The destination grayscale image where the dilated result is stored (must have exactly 1 channel)
+ * @param output The destination grayscale image where the dilated result is stored (must have
+ * exactly 1 channel)
  * @param kernel_size The size of the square kernel (must be odd, e.g., 3, 5, 7)
- * 
+ *
  * @note Input and output images must have the same dimensions and exactly 1 channel.
  * @note The kernel radius determines the neighborhood: radius = (kernel_size - 1) / 2
- * 
+ *
  * @throws std::invalid_argument If kernel_size is even, image dimensions
  * differ, or either image is not single-channel
  */
@@ -66,7 +68,8 @@ void dilate(const Image<PixelType>& input, Image<PixelType>& output, size_t kern
  * @tparam PixelType Pixel data type; the library currently provides uint8_t
  * instantiations.
  * @param input The source grayscale image (must have exactly 1 channel)
- * @param output The destination grayscale image where the result is stored (must have exactly 1 channel)
+ * @param output The destination grayscale image where the result is stored (must have exactly 1
+ * channel)
  * @param kernel_size The size of the square structuring element (must be odd, e.g., 3, 5, 7)
  *
  * @note Input and output images must have the same dimensions and exactly 1 channel.
@@ -90,7 +93,8 @@ void open(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel
  * @tparam PixelType Pixel data type; the library currently provides uint8_t
  * instantiations.
  * @param input The source grayscale image (must have exactly 1 channel)
- * @param output The destination grayscale image where the result is stored (must have exactly 1 channel)
+ * @param output The destination grayscale image where the result is stored (must have exactly 1
+ * channel)
  * @param kernel_size The size of the square structuring element (must be odd, e.g., 3, 5, 7)
  *
  * @note Input and output images must have the same dimensions and exactly 1 channel.
@@ -114,7 +118,8 @@ void close(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
  * @tparam PixelType Pixel data type; the library currently provides uint8_t
  * instantiations.
  * @param input The source grayscale image (must have exactly 1 channel)
- * @param output The destination grayscale image where the gradient is stored (must have exactly 1 channel)
+ * @param output The destination grayscale image where the gradient is stored (must have exactly 1
+ * channel)
  * @param kernel_size The size of the square structuring element (must be odd, e.g., 3, 5, 7)
  *
  * @pre Input and output images must have the same dimensions and exactly one
@@ -127,7 +132,8 @@ void close(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
  * @see erode() for erosion operation
  */
 template<typename PixelType>
-void morphologicalGradient(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size);
+void morphologicalGradient(const Image<PixelType>& input, Image<PixelType>& output,
+                           size_t kernel_size);
 
 /**
  * @brief Performs top-hat transformation on a grayscale image.
@@ -139,7 +145,8 @@ void morphologicalGradient(const Image<PixelType>& input, Image<PixelType>& outp
  * @tparam PixelType Pixel data type; the library currently provides uint8_t
  * instantiations.
  * @param input The source grayscale image (must have exactly 1 channel)
- * @param output The destination grayscale image where the result is stored (must have exactly 1 channel)
+ * @param output The destination grayscale image where the result is stored (must have exactly 1
+ * channel)
  * @param kernel_size The size of the square structuring element (must be odd, e.g., 3, 5, 7)
  *
  * @pre Input and output images must have the same dimensions and exactly one
@@ -164,7 +171,8 @@ void topHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kern
  * @tparam PixelType Pixel data type; the library currently provides uint8_t
  * instantiations.
  * @param input The source grayscale image (must have exactly 1 channel)
- * @param output The destination grayscale image where the result is stored (must have exactly 1 channel)
+ * @param output The destination grayscale image where the result is stored (must have exactly 1
+ * channel)
  * @param kernel_size The size of the square structuring element (must be odd, e.g., 3, 5, 7)
  *
  * @pre Input and output images must have the same dimensions and exactly one

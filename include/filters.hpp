@@ -39,7 +39,8 @@
  * PixelType, then cast to PixelType.
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType = double>
-void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std::vector<std::vector<KernelType>>& kernel);
+void convolve(const Image<PixelType>& input, Image<PixelType>& output,
+              const std::vector<std::vector<KernelType>>& kernel);
 
 /**
  * @brief Applies a generic convolution kernel to an image (std::array version).
@@ -60,8 +61,10 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std
  * @note The accumulated result is clamped to the representable range of
  * PixelType, then cast to PixelType.
  */
-template<typename PixelType, typename KernelType, size_t KernelSize, typename AccumulatorType = double>
-void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel);
+template<typename PixelType, typename KernelType, size_t KernelSize,
+         typename AccumulatorType = double>
+void convolve(const Image<PixelType>& input, Image<PixelType>& output,
+              const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel);
 
 /**
  * @brief Applies a median filter to reduce noise.

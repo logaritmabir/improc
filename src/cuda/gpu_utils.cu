@@ -13,9 +13,9 @@
 #include <stdexcept>
 
 namespace cuda {
-    void requireOddKernelSize(size_t kernelSize) {
-        if (kernelSize % 2 == 0) {
-            throw std::invalid_argument("Kernel size must be odd");
-        }
+void requireOddKernelSize(size_t kernelSize) {
+    if (kernelSize % 2 == 0) {
+        throw std::invalid_argument("Kernel size must be odd");
     }
+}
 } // namespace cuda

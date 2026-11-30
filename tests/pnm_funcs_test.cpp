@@ -4,7 +4,7 @@
 #include <cstdio>
 
 class PNMTest : public ::testing::Test {
-protected:
+  protected:
     void TearDown() override {
         std::remove("test_output.pgm");
         std::remove("test_output.ppm");
@@ -19,14 +19,14 @@ TEST_F(PNMTest, SaveAndReadGrayscale) {
     Image<uint8_t> original(10, 10, 1);
     original.fill(128);
     savePNM("test_output.pgm", original, PNMFormat::P5);
-    
+
     Image<uint8_t> loaded;
     readPNM("test_output.pgm", loaded, PNMFormat::P5);
-    
+
     EXPECT_EQ(loaded.rows(), original.rows());
     EXPECT_EQ(loaded.cols(), original.cols());
     EXPECT_EQ(loaded.channels(), original.channels());
-    
+
     for (size_t i = 0; i < original.size(); i++) {
         EXPECT_EQ(loaded.data()[i], original.data()[i]);
     }
@@ -42,10 +42,10 @@ TEST_F(PNMTest, SaveAndReadMultiChannel) {
         }
     }
     savePNM("test_output.ppm", original, PNMFormat::P6);
-    
+
     Image<uint8_t> loaded;
     readPNM("test_output.ppm", loaded, PNMFormat::P6);
-    
+
     EXPECT_EQ(loaded.channels(), 3u);
     EXPECT_EQ(loaded(0, 0, 0), 100);
     EXPECT_EQ(loaded(0, 0, 1), 150);

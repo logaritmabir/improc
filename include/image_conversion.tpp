@@ -30,8 +30,8 @@ void rgbToGrayscale(const Image<PixelType>& input, Image<PixelType>& output) {
             const PixelType red = input.at(row, col, 0);
             const PixelType green = input.at(row, col, 1);
             const PixelType blue = input.at(row, col, 2);
-            const PixelType gray = static_cast<PixelType>(
-                0.299 * red + 0.587 * green + 0.114 * blue);
+            const PixelType gray =
+                static_cast<PixelType>(0.299 * red + 0.587 * green + 0.114 * blue);
             output.at(row, col, 0) = gray;
         }
     }
@@ -39,10 +39,10 @@ void rgbToGrayscale(const Image<PixelType>& input, Image<PixelType>& output) {
 
 template<typename SourcePixelType, typename DestinationPixelType>
 void convertImageType(const Image<SourcePixelType>& input, Image<DestinationPixelType>& output) {
-    if (input.rows() != output.rows() ||
-        input.cols() != output.cols() ||
+    if (input.rows() != output.rows() || input.cols() != output.cols() ||
         input.channels() != output.channels()) {
-        throw std::invalid_argument("Input and output images must have matching dimensions and channels");
+        throw std::invalid_argument(
+            "Input and output images must have matching dimensions and channels");
     }
 
     for (size_t row = 0; row < input.rows(); row++) {
@@ -55,21 +55,17 @@ void convertImageType(const Image<SourcePixelType>& input, Image<DestinationPixe
 }
 
 template<typename SourcePixelType, typename DestinationPixelType>
-void convertImageRange(
-    const Image<SourcePixelType>& input,
-    Image<DestinationPixelType>& output,
-    double sourceMin,
-    double sourceMax,
-    double destinationMin,
-    double destinationMax) {
+void convertImageRange(const Image<SourcePixelType>& input, Image<DestinationPixelType>& output,
+                       double sourceMin, double sourceMax, double destinationMin,
+                       double destinationMax) {
     static_assert(std::is_arithmetic<SourcePixelType>::value,
-        "Source pixel type must be arithmetic");
+                  "Source pixel type must be arithmetic");
     static_assert(std::is_arithmetic<DestinationPixelType>::value,
-        "Destination pixel type must be arithmetic");
+                  "Destination pixel type must be arithmetic");
 
-    if (!std::isfinite(sourceMin) || !std::isfinite(sourceMax) ||
-        !std::isfinite(destinationMin) || !std::isfinite(destinationMax) ||
-        sourceMin >= sourceMax || destinationMin >= destinationMax) {
+    if (!std::isfinite(sourceMin) || !std::isfinite(sourceMax) || !std::isfinite(destinationMin) ||
+        !std::isfinite(destinationMax) || sourceMin >= sourceMax ||
+        destinationMin >= destinationMax) {
         throw std::invalid_argument("Image conversion ranges must be finite and ascending");
     }
 
@@ -79,10 +75,10 @@ void convertImageRange(
         throw std::invalid_argument("Image conversion range widths must be finite");
     }
 
-    if (input.rows() != output.rows() ||
-        input.cols() != output.cols() ||
+    if (input.rows() != output.rows() || input.cols() != output.cols() ||
         input.channels() != output.channels()) {
-        throw std::invalid_argument("Input and output images must have matching dimensions and channels");
+        throw std::invalid_argument(
+            "Input and output images must have matching dimensions and channels");
     }
 
     // TODO: Reconsider whether integral-specific NaN validation and rounding

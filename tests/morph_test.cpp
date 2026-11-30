@@ -4,16 +4,22 @@
 #include <cstdint>
 
 class MorphTest : public ::testing::Test {
-protected:
+  protected:
     void SetUp() override {
         img = Image<uint8_t>(3, 3, 1);
         // Create a test pattern:
         // 0 255 0
         // 255 128 255
         // 0 255 0
-        img(0, 0, 0) = 0;   img(0, 1, 0) = 255; img(0, 2, 0) = 0;
-        img(1, 0, 0) = 255; img(1, 1, 0) = 128; img(1, 2, 0) = 255;
-        img(2, 0, 0) = 0;   img(2, 1, 0) = 255; img(2, 2, 0) = 0;
+        img(0, 0, 0) = 0;
+        img(0, 1, 0) = 255;
+        img(0, 2, 0) = 0;
+        img(1, 0, 0) = 255;
+        img(1, 1, 0) = 128;
+        img(1, 2, 0) = 255;
+        img(2, 0, 0) = 0;
+        img(2, 1, 0) = 255;
+        img(2, 2, 0) = 0;
     }
     Image<uint8_t> img;
 };
@@ -21,11 +27,11 @@ protected:
 TEST_F(MorphTest, ErodeBasic) {
     Image<uint8_t> output(3, 3, 1);
     erode(img, output, 3);
-    
+
     EXPECT_EQ(output.rows(), img.rows());
     EXPECT_EQ(output.cols(), img.cols());
     EXPECT_EQ(output.channels(), img.channels());
-    
+
     // For erosion with 3x3 kernel, each pixel becomes the minimum in its 3x3 neighborhood
     // Center pixel (1,1): min of all pixels = 0
     // Corner pixels: min of their neighborhoods
@@ -44,11 +50,11 @@ TEST_F(MorphTest, ErodeBasic) {
 TEST_F(MorphTest, DilateBasic) {
     Image<uint8_t> output(3, 3, 1);
     dilate(img, output, 3);
-    
+
     EXPECT_EQ(output.rows(), img.rows());
     EXPECT_EQ(output.cols(), img.cols());
     EXPECT_EQ(output.channels(), img.channels());
-    
+
     // For dilation with 3x3 kernel, each pixel becomes the maximum in its 3x3 neighborhood
     EXPECT_EQ(output(0, 0, 0), 255); // Corner: max(0,255,255,0,128,255,0,255,0) = 255
     EXPECT_EQ(output(0, 1, 0), 255); // Edge: max(0,255,0,255,128,255,255,128,255) = 255
@@ -119,9 +125,9 @@ TEST_F(MorphTest, ErodeLargerKernel) {
     Image<uint8_t> largerImg(5, 5, 1);
     largerImg.fill(100);
     Image<uint8_t> output(5, 5, 1);
-    
+
     erode(largerImg, output, 5);
-    
+
     // With 5x5 kernel on 5x5 image, all pixels should be 100
     for (size_t r = 0; r < 5u; r++) {
         for (size_t c = 0; c < 5u; c++) {
@@ -134,9 +140,9 @@ TEST_F(MorphTest, DilateLargerKernel) {
     Image<uint8_t> largerImg(5, 5, 1);
     largerImg.fill(100);
     Image<uint8_t> output(5, 5, 1);
-    
+
     dilate(largerImg, output, 5);
-    
+
     // With 5x5 kernel on 5x5 image, all pixels should be 100
     for (size_t r = 0; r < 5u; r++) {
         for (size_t c = 0; c < 5u; c++) {

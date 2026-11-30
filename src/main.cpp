@@ -8,7 +8,8 @@
  * Improc provides image processing operations including:
  * - Image container class with multi-channel support
  * - Point operations (inversion, thresholding, histogram equalization)
- * - Filtering operations (convolution, median filter, Gaussian blur, Sobel edge detection, sharpening, Laplacian)
+ * - Filtering operations (convolution, median filter, Gaussian blur, Sobel edge detection,
+ * sharpening, Laplacian)
  * - Morphological operations (erosion, dilation, opening, closing, gradient, top-/bottom-hat)
  * - PNM file format I/O (PGM for grayscale, PPM for RGB)
  * - CUDA image operations and NPP-backed convolution
@@ -104,7 +105,7 @@ int main() {
         std::cerr << "Error: " << e.what() << std::endl;
         return 1;
     }
-    
+
     // Gaussian blur test
     Image<uint8_t> gaussianBlur_img = sample_img;
     Image<uint8_t> gaussianBlur_without_sigma_img = sample_img;
@@ -161,7 +162,7 @@ int main() {
     Image<uint8_t> histogramEqualized_img = sample_img_white;
     histogramEqualization(sample_img_white, histogramEqualized_img);
 
-    #ifdef BUILD_WITH_CUDA
+#ifdef BUILD_WITH_CUDA
     // CUDA convolution test
     Image<uint8_t> h_convolution_img = sample_img;
     cuda::GpuImage<uint8_t> d_input(h_convolution_img);
@@ -169,17 +170,12 @@ int main() {
 
     d_input.upload(h_convolution_img);
 
-    const float h_kernel[] = {
-    0.0625f, 0.1250f, 0.0625f,
-    0.1250f, 0.2500f, 0.1250f,
-    0.0625f, 0.1250f, 0.0625f};
+    const float h_kernel[] = {0.0625f, 0.1250f, 0.0625f, 0.1250f, 0.2500f,
+                              0.1250f, 0.0625f, 0.1250f, 0.0625f};
 
-    const uint8_t h_kernel_uint8[] = {
-    1, 2, 1,
-    2, 4, 2,
-    1, 2, 1};
+    const uint8_t h_kernel_uint8[] = {1, 2, 1, 2, 4, 2, 1, 2, 1};
 
-    cuda::convolve<uint8_t,uint8_t,uint32_t>(d_input, d_output, h_kernel_uint8, 3, 16);
+    cuda::convolve<uint8_t, uint8_t, uint32_t>(d_input, d_output, h_kernel_uint8, 3, 16);
 
     d_output.download(h_convolution_img);
 
@@ -192,11 +188,12 @@ int main() {
     npp::convolution(d_npp_input, d_npp_output, h_kernel, 3);
     d_npp_output.download(h_npp_convolution_img);
 
-    #endif
+#endif
 
     try {
         savePNM("../images/outputs/gaussianBlur_img.pgm", gaussianBlur_img, PNMFormat::P5);
-        savePNM("../images/outputs/gaussianBlur_without_sigma_img.pgm", gaussianBlur_without_sigma_img, PNMFormat::P5);
+        savePNM("../images/outputs/gaussianBlur_without_sigma_img.pgm",
+                gaussianBlur_without_sigma_img, PNMFormat::P5);
         savePNM("../images/outputs/medianFilter_img.pgm", medianFilter_img, PNMFormat::P5);
         savePNM("../images/outputs/sobelFilter_img.pgm", sobelFilter_img, PNMFormat::P5);
         savePNM("../images/outputs/inverted_img.pgm", inverted_img, PNMFormat::P5);
@@ -210,11 +207,13 @@ int main() {
         savePNM("../images/outputs/morphGradient_img.pgm", morphGradient_img, PNMFormat::P5);
         savePNM("../images/outputs/topHat_img.pgm", topHat_img, PNMFormat::P5);
         savePNM("../images/outputs/bottomHat_img.pgm", bottomHat_img, PNMFormat::P5);
-        savePNM("../images/outputs/histogramEqualized_img.pgm", histogramEqualized_img, PNMFormat::P5);
-        #ifdef BUILD_WITH_CUDA
+        savePNM("../images/outputs/histogramEqualized_img.pgm", histogramEqualized_img,
+                PNMFormat::P5);
+#ifdef BUILD_WITH_CUDA
         savePNM("../images/outputs/h_convolution_img.pgm", h_convolution_img, PNMFormat::P5);
-        savePNM("../images/outputs/h_npp_convolution_img.pgm", h_npp_convolution_img, PNMFormat::P5);
-        #endif
+        savePNM("../images/outputs/h_npp_convolution_img.pgm", h_npp_convolution_img,
+                PNMFormat::P5);
+#endif
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << std::endl;
         return 1;

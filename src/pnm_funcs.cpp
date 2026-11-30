@@ -33,7 +33,8 @@ void readPNM(const std::string& filename, Image<uint8_t>& img, PNMFormat format)
     } else if (format != PNMFormat::P5 && format != PNMFormat::P6) {
         throw std::invalid_argument("Unsupported PNM input format.");
     } else {
-        throw std::runtime_error("PNM magic number does not match the requested format in file: " + filename);
+        throw std::runtime_error("PNM magic number does not match the requested format in file: " +
+                                 filename);
     }
 
     infile.get();
@@ -50,7 +51,8 @@ void readPNM(const std::string& filename, Image<uint8_t>& img, PNMFormat format)
     infile.get();
 
     if (maxColorValue != 255) {
-        throw std::runtime_error("Unsupported max color value (only 255 is supported): " + std::to_string(maxColorValue));
+        throw std::runtime_error("Unsupported max color value (only 255 is supported): " +
+                                 std::to_string(maxColorValue));
     }
 
     img = Image<uint8_t>(height, width, channels);
@@ -83,7 +85,8 @@ void savePNM(const std::string& filename, const Image<uint8_t>& img, PNMFormat f
     }
 
     outfile << magic << "\n" << img.cols() << " " << img.rows() << "\n255\n";
-    outfile.write(reinterpret_cast<const char*>(img.data()), img.cols() * img.rows() * img.channels() * sizeof(uint8_t));
+    outfile.write(reinterpret_cast<const char*>(img.data()),
+                  img.cols() * img.rows() * img.channels() * sizeof(uint8_t));
 
     if (!outfile) {
         throw std::runtime_error("Error writing pixel data to file: " + filename);

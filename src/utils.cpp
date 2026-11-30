@@ -10,6 +10,6 @@
 #include "utils.hpp"
 
 void requireOddKernelSize(size_t kernelSize) {
-    if(kernelSize % 2 == 0)
+    if (kernelSize % 2 == 0)
         throw std::invalid_argument("Kernel size must be odd");
 }

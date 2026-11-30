@@ -33,11 +33,8 @@
  * @throws std::invalid_argument if input and output metadata don't match
  */
 template<typename PixelType>
-void invert(
-    const Image<PixelType>& input,
-    Image<PixelType>& output,
-    PixelType minIntensity,
-    PixelType maxIntensity);
+void invert(const Image<PixelType>& input, Image<PixelType>& output, PixelType minIntensity,
+            PixelType maxIntensity);
 
 /**
  * @brief Applies binary thresholding independently to each image channel.
@@ -57,35 +54,26 @@ void invert(
  * @throws std::invalid_argument if input and output metadata do not match
  */
 template<typename PixelType>
-void threshold(
-    const Image<PixelType>& input,
-    Image<PixelType>& output,
-    PixelType thresholdValue,
-    PixelType minOutputValue,
-    PixelType maxOutputValue);
+void threshold(const Image<PixelType>& input, Image<PixelType>& output, PixelType thresholdValue,
+               PixelType minOutputValue, PixelType maxOutputValue);
 
 /**
- * @brief Applies histogram equalization to a grayscale image.
+ * @brief Applies histogram equalization to an 8-bit grayscale image.
  *
  * Histogram equalization redistributes pixel intensity values across the full
  * range to improve contrast. This operation maps the cumulative distribution
  * function (CDF) of the input histogram to a uniform distribution, effectively
  * spreading out pixel values more evenly throughout the intensity range.
  *
- * @tparam PixelType The pixel data type; this implementation is intended for
- * uint8_t pixels
- * @param input Source grayscale image to equalize
- * @param output Destination image where the equalized result is stored (must
- * have matching dimensions, channels, and stride)
+ * @param input Source single-channel uint8_t grayscale image to equalize
+ * @param output Destination image where the equalized result is stored; must
+ * have matching dimensions, channels, and stride
  * @throws std::invalid_argument if input and output metadata don't match
  *
  * @pre The input is a single-channel uint8_t grayscale image with values in
  * [0, 255].
- * @note The 256-bin histogram and [0, 255] output range make this operation
- * specific to 8-bit grayscale images.
  * @note An all-black input is copied to the output unchanged.
  */
-template<typename PixelType>
-void histogramEqualization(const Image<PixelType>& input, Image<PixelType>& output);
+void histogramEqualization(const Image<uint8_t>& input, Image<uint8_t>& output);
 
 #include "point_ops.tpp"

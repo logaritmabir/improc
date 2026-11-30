@@ -18,7 +18,7 @@
 #include <limits>
 
 template<typename PixelType>
-void erode(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size){
+void erode(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
     requireOddKernelSize(kernel_size);
 
     checkMatchingSingleChannelImageMetadata(input, output);
@@ -27,16 +27,17 @@ void erode(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
     int cols = static_cast<int>(input.cols());
     int rows = static_cast<int>(input.rows());
 
-    for(int r = 0; r < rows; ++r) {
-        for(int c = 0; c < cols; ++c) {
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
             PixelType minVal = std::numeric_limits<PixelType>::max();
 
-            for(int i = -filterRadius; i <= filterRadius; ++i) {
-                for(int j = -filterRadius; j <= filterRadius; ++j) {
+            for (int i = -filterRadius; i <= filterRadius; ++i) {
+                for (int j = -filterRadius; j <= filterRadius; ++j) {
                     int neighborRow = r + i;
                     int neighborCol = c + j;
 
-                    if(neighborRow >= 0 && neighborRow < rows && neighborCol >= 0 && neighborCol < cols) {
+                    if (neighborRow >= 0 && neighborRow < rows && neighborCol >= 0 &&
+                        neighborCol < cols) {
                         PixelType pixelVal = input(neighborRow, neighborCol, 0);
                         minVal = std::min(minVal, pixelVal);
                     }
@@ -49,7 +50,7 @@ void erode(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
 }
 
 template<typename PixelType>
-void dilate(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size){
+void dilate(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
     requireOddKernelSize(kernel_size);
 
     checkMatchingSingleChannelImageMetadata(input, output);
@@ -58,15 +59,16 @@ void dilate(const Image<PixelType>& input, Image<PixelType>& output, size_t kern
     int cols = static_cast<int>(input.cols());
     int rows = static_cast<int>(input.rows());
 
-    for(int r = 0; r < rows; ++r) {
-        for(int c = 0; c < cols; ++c) {
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
             PixelType maxVal = std::numeric_limits<PixelType>::min();
-            for(int i = -filterRadius; i <= filterRadius; ++i) {
-                for(int j = -filterRadius; j <= filterRadius; ++j) {
+            for (int i = -filterRadius; i <= filterRadius; ++i) {
+                for (int j = -filterRadius; j <= filterRadius; ++j) {
                     int neighborRow = r + i;
                     int neighborCol = c + j;
 
-                    if(neighborRow >= 0 && neighborRow < rows && neighborCol >= 0 && neighborCol < cols) {
+                    if (neighborRow >= 0 && neighborRow < rows && neighborCol >= 0 &&
+                        neighborCol < cols) {
                         PixelType pixelVal = input(neighborRow, neighborCol, 0);
                         maxVal = std::max(maxVal, pixelVal);
                     }
@@ -79,21 +81,22 @@ void dilate(const Image<PixelType>& input, Image<PixelType>& output, size_t kern
 }
 
 template<typename PixelType>
-void open(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size){
+void open(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
     Image<PixelType> temp(output);
     erode(input, temp, kernel_size);
     dilate(temp, output, kernel_size);
 }
 
 template<typename PixelType>
-void close(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size){
+void close(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
     Image<PixelType> temp(output);
     dilate(input, temp, kernel_size);
     erode(temp, output, kernel_size);
 }
 
 template<typename PixelType>
-void morphologicalGradient(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size){
+void morphologicalGradient(const Image<PixelType>& input, Image<PixelType>& output,
+                           size_t kernel_size) {
     Image<PixelType> dilated(input.rows(), input.cols(), input.channels());
     Image<PixelType> eroded(input.rows(), input.cols(), input.channels());
 
@@ -103,38 +106,38 @@ void morphologicalGradient(const Image<PixelType>& input, Image<PixelType>& outp
     int cols = static_cast<int>(input.cols());
     int rows = static_cast<int>(input.rows());
 
-    for(int r = 0; r < rows; ++r) {
-        for(int c = 0; c < cols; ++c) {
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
             output(r, c) = dilated(r, c) - eroded(r, c);
         }
     }
 }
 
 template<typename PixelType>
-void topHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size){
+void topHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
     Image<PixelType> opened(input.rows(), input.cols(), input.channels());
     open(input, opened, kernel_size);
 
     int cols = static_cast<int>(input.cols());
     int rows = static_cast<int>(input.rows());
 
-    for(int r = 0; r < rows; ++r) {
-        for(int c = 0; c < cols; ++c) {
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
             output(r, c) = input(r, c) - opened(r, c);
         }
     }
 }
 
 template<typename PixelType>
-void bottomHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size){
+void bottomHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
     Image<PixelType> closed(input.rows(), input.cols(), input.channels());
     close(input, closed, kernel_size);
 
     int cols = static_cast<int>(input.cols());
     int rows = static_cast<int>(input.rows());
 
-    for(int r = 0; r < rows; ++r) {
-        for(int c = 0; c < cols; ++c) {
+    for (int r = 0; r < rows; ++r) {
+        for (int c = 0; c < cols; ++c) {
             output(r, c) = closed(r, c) - input(r, c);
         }
     }
@@ -144,8 +147,7 @@ template void erode(const Image<uint8_t>& input, Image<uint8_t>& output, size_t 
 template void dilate(const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);
 template void open(const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);
 template void close(const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);
-template void morphologicalGradient(const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);
+template void morphologicalGradient(const Image<uint8_t>& input, Image<uint8_t>& output,
+                                    size_t kernel_size);
 template void topHat(const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);
 template void bottomHat(const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);
-
-    

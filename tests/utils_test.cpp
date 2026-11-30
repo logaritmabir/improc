@@ -11,13 +11,9 @@ TEST_F(ClampTest, ClampWithinRange) {
     EXPECT_EQ(clamp(10, 0, 10), 10);
 }
 
-TEST_F(ClampTest, ClampBelowMin) {
-    EXPECT_EQ(clamp(-5, 0, 10), 0);
-}
+TEST_F(ClampTest, ClampBelowMin) { EXPECT_EQ(clamp(-5, 0, 10), 0); }
 
-TEST_F(ClampTest, ClampAboveMax) {
-    EXPECT_EQ(clamp(15, 0, 10), 10);
-}
+TEST_F(ClampTest, ClampAboveMax) { EXPECT_EQ(clamp(15, 0, 10), 10); }
 
 TEST_F(ClampTest, ClampFloat) {
     EXPECT_EQ(clamp(5.5f, 0.0f, 10.0f), 5.5f);
@@ -43,28 +39,19 @@ TEST(UtilsValidationTest, RequireOddSizeRejectsEvenValues) {
 
 TEST(UtilsValidationTest, RequireSquareAndOddKernelAcceptsSquareOddVectorKernel) {
     const std::vector<std::vector<float>> kernel = {
-        {1.0f, 2.0f, 1.0f},
-        {2.0f, 4.0f, 2.0f},
-        {1.0f, 2.0f, 1.0f}
-    };
+        {1.0f, 2.0f, 1.0f}, {2.0f, 4.0f, 2.0f}, {1.0f, 2.0f, 1.0f}};
 
     EXPECT_NO_THROW(requireSquareAndOddKernel(kernel));
 }
 
 TEST(UtilsValidationTest, RequireSquareAndOddKernelRejectsNonSquareVectorKernel) {
-    const std::vector<std::vector<float>> kernel = {
-        {1.0f, 2.0f, 1.0f},
-        {2.0f, 4.0f}
-    };
+    const std::vector<std::vector<float>> kernel = {{1.0f, 2.0f, 1.0f}, {2.0f, 4.0f}};
 
     EXPECT_THROW(requireSquareAndOddKernel(kernel), std::invalid_argument);
 }
 
 TEST(UtilsValidationTest, RequireSquareAndOddKernelRejectsEvenVectorKernel) {
-    const std::vector<std::vector<float>> kernel = {
-        {1.0f, 2.0f},
-        {2.0f, 1.0f}
-    };
+    const std::vector<std::vector<float>> kernel = {{1.0f, 2.0f}, {2.0f, 1.0f}};
 
     EXPECT_THROW(requireSquareAndOddKernel(kernel), std::invalid_argument);
 }

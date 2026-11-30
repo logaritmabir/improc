@@ -22,8 +22,7 @@
  * @param max The maximum bound (inclusive)
  * @return The clamped value within [min, max]
  */
-template<typename ValueType>
-ValueType clamp(ValueType value, ValueType min, ValueType max);
+template<typename ValueType> ValueType clamp(ValueType value, ValueType min, ValueType max);
 
 /**
  * @brief Requires that the provided dynamic kernel is square and has odd width.
@@ -41,8 +40,8 @@ void requireSquareAndOddKernel(const std::vector<std::vector<ElementType>>& kern
 /**
  * @brief Requires that the provided fixed-size kernel has odd width.
  *
- * A `std::array<std::array<ElementType, KernelSize>, KernelSize>` kernel is always square by construction,
- * so this overload validates only the odd-width requirement.
+ * A `std::array<std::array<ElementType, KernelSize>, KernelSize>` kernel is always square by
+ * construction, so this overload validates only the odd-width requirement.
  *
  * @tparam ElementType The data type of the kernel elements
  * @tparam KernelSize The kernel width and height
@@ -50,7 +49,8 @@ void requireSquareAndOddKernel(const std::vector<std::vector<ElementType>>& kern
  * @throws std::invalid_argument If @p KernelSize is even
  */
 template<typename ElementType, size_t KernelSize>
-void requireSquareAndOddKernel(const std::array<std::array<ElementType, KernelSize>, KernelSize>& kernel);
+void requireSquareAndOddKernel(
+    const std::array<std::array<ElementType, KernelSize>, KernelSize>& kernel);
 
 /**
  * @brief Requires that two images have matching metadata.
@@ -79,9 +79,8 @@ void checkMatchingImageMetadata(const Image<PixelType>& first, const Image<Pixel
  * their metadata differs
  */
 template<typename PixelType>
-void checkMatchingSingleChannelImageMetadata(
-    const Image<PixelType>& input,
-    const Image<PixelType>& output);
+void checkMatchingSingleChannelImageMetadata(const Image<PixelType>& input,
+                                             const Image<PixelType>& output);
 
 /**
  * @brief Requires that the provided kernel size is odd.

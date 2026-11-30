@@ -4,11 +4,11 @@
 #include <cstdint>
 
 class PointOpsTest : public ::testing::Test {
-protected:
+  protected:
     void SetUp() override {
         img1 = Image<uint8_t>(3, 3, 1);
         img1.fill(100);
-        
+
         img2 = Image<uint8_t>(3, 3, 3);
         img2.fill(50);
     }
@@ -19,7 +19,7 @@ protected:
 TEST_F(PointOpsTest, InvertGrayscale) {
     Image<uint8_t> output(3, 3, 1);
     invert(img1, output, uint8_t{0}, uint8_t{255});
-    
+
     for (size_t r = 0; r < img1.rows(); r++) {
         for (size_t c = 0; c < img1.cols(); c++) {
             EXPECT_EQ(output(r, c, 0), 155); // 255 - 100 = 155
@@ -30,7 +30,7 @@ TEST_F(PointOpsTest, InvertGrayscale) {
 TEST_F(PointOpsTest, InvertMultiChannel) {
     Image<uint8_t> output(3, 3, 3);
     invert(img2, output, uint8_t{0}, uint8_t{255});
-    
+
     for (size_t i = 0; i < img2.size(); i++) {
         EXPECT_EQ(output.data()[i], 205); // 255 - 50 = 205
     }
@@ -82,7 +82,7 @@ TEST_F(PointOpsTest, InvertDimensionMismatch) {
 TEST_F(PointOpsTest, ThresholdAllAbove) {
     Image<uint8_t> output(3, 3, 1);
     threshold(img1, output, (uint8_t)50, (uint8_t)0, (uint8_t)255);
-    
+
     for (size_t r = 0; r < img1.rows(); r++) {
         for (size_t c = 0; c < img1.cols(); c++) {
             EXPECT_EQ(output(r, c, 0), 255); // 100 >= 50
@@ -93,7 +93,7 @@ TEST_F(PointOpsTest, ThresholdAllAbove) {
 TEST_F(PointOpsTest, ThresholdAllBelow) {
     Image<uint8_t> output(3, 3, 1);
     threshold(img1, output, (uint8_t)200, (uint8_t)0, (uint8_t)255);
-    
+
     for (size_t r = 0; r < img1.rows(); r++) {
         for (size_t c = 0; c < img1.cols(); c++) {
             EXPECT_EQ(output(r, c, 0), 0); // 100 < 200
@@ -105,10 +105,10 @@ TEST_F(PointOpsTest, ThresholdPartial) {
     Image<uint8_t> img(3, 3, 1);
     img.fill(100);
     img(1, 1, 0) = 200;
-    
+
     Image<uint8_t> output(3, 3, 1);
     threshold(img, output, (uint8_t)150, (uint8_t)0, (uint8_t)255);
-    
+
     EXPECT_EQ(output(0, 0, 0), 0);
     EXPECT_EQ(output(1, 1, 0), 255);
 }
@@ -127,7 +127,8 @@ TEST_F(PointOpsTest, ThresholdUsesProvidedOutputRange) {
 
 TEST_F(PointOpsTest, ThresholdDimensionMismatch) {
     Image<uint8_t> wrongSize(2, 2, 1);
-    EXPECT_THROW(threshold(img1, wrongSize, (uint8_t)128, (uint8_t)0, (uint8_t)255), std::invalid_argument);
+    EXPECT_THROW(threshold(img1, wrongSize, (uint8_t)128, (uint8_t)0, (uint8_t)255),
+                 std::invalid_argument);
 }
 
 TEST_F(PointOpsTest, ThresholdProcessesEachChannelIndependently) {
@@ -153,7 +154,8 @@ TEST_F(PointOpsTest, ThresholdProcessesEachChannelIndependently) {
 
 TEST_F(PointOpsTest, ThresholdRejectsMismatchedChannelCounts) {
     Image<uint8_t> output(3, 3, 3);
-    EXPECT_THROW(threshold(img1, output, (uint8_t)128, (uint8_t)0, (uint8_t)255), std::invalid_argument);
+    EXPECT_THROW(threshold(img1, output, (uint8_t)128, (uint8_t)0, (uint8_t)255),
+                 std::invalid_argument);
 }
 
 TEST_F(PointOpsTest, HistogramEqualizationBlackImage) {
@@ -165,4 +167,38 @@ TEST_F(PointOpsTest, HistogramEqualizationBlackImage) {
     for (size_t i = 0; i < output.size(); ++i) {
         EXPECT_EQ(output.data()[i], 0);
     }
+}
+
+TEST_F(PointOpsTest, HistogramEqualizationUsesCumulativeDistribution) {
+    Image<uint8_t> input(1, 4, 1);
+    input(0, 0) = 10;
+    input(0, 1) = 10;
+    input(0, 2) = 20;
+    input(0, 3) = 30;
+    Image<uint8_t> output(1, 4, 1);
+
+    histogramEqualization(input, output);
+
+    EXPECT_EQ(output(0, 0), 127);
+    EXPECT_EQ(output(0, 1), 127);
+    EXPECT_EQ(output(0, 2), 191);
+    EXPECT_EQ(output(0, 3), 255);
+}
+
+TEST_F(PointOpsTest, HistogramEqualizationMapsNonzeroConstantToMaximum) {
+    Image<uint8_t> input(2, 2, 1);
+    input.fill(42);
+    Image<uint8_t> output(2, 2, 1);
+
+    histogramEqualization(input, output);
+
+    for (size_t i = 0; i < output.size(); ++i) {
+        EXPECT_EQ(output.data()[i], 255);
+    }
+}
+
+TEST_F(PointOpsTest, HistogramEqualizationRejectsMismatchedDimensions) {
+    Image<uint8_t> output(2, 2, 1);
+
+    EXPECT_THROW(histogramEqualization(img1, output), std::invalid_argument);
 }

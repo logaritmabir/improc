@@ -3,8 +3,7 @@
 #include <algorithm>
 #include <stdexcept>
 
-template<typename ValueType>
-ValueType clamp(ValueType value, ValueType min, ValueType max) {
+template<typename ValueType> ValueType clamp(ValueType value, ValueType min, ValueType max) {
     return std::min(std::max(value, min), max);
 }
 
@@ -31,18 +30,15 @@ void requireSquareAndOddKernel(const std::array<std::array<ElementType, KernelSi
 
 template<typename PixelType>
 void checkMatchingImageMetadata(const Image<PixelType>& first, const Image<PixelType>& second) {
-    if (first.rows() != second.rows() ||
-        first.cols() != second.cols() ||
-        first.channels() != second.channels() ||
-        first.stride() != second.stride()) {
+    if (first.rows() != second.rows() || first.cols() != second.cols() ||
+        first.channels() != second.channels() || first.stride() != second.stride()) {
         throw std::invalid_argument("Images must have matching dimensions, channels, and stride");
     }
 }
 
 template<typename PixelType>
-void checkMatchingSingleChannelImageMetadata(
-    const Image<PixelType>& input,
-    const Image<PixelType>& output) {
+void checkMatchingSingleChannelImageMetadata(const Image<PixelType>& input,
+                                             const Image<PixelType>& output) {
     if (input.channels() != 1) {
         throw std::invalid_argument("Input image must be single-channel");
     }

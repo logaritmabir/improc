@@ -18,16 +18,15 @@
  *
  * @tparam PixelType The data type for pixel values.
  */
-template<typename PixelType>
-class Image {
-private:
+template<typename PixelType> class Image {
+  private:
     size_t rows_;
     size_t cols_;
     size_t channels_;
     size_t stride_;
     std::vector<PixelType> data_;
 
-public:
+  public:
     /// @name Constructors
     /// @{
 
@@ -304,7 +303,6 @@ public:
     bool operator!=(const Image<PixelType>& other) const;
 
     /// @}
-
 };
 
 #include "image.tpp"

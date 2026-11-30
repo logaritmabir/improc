@@ -3,7 +3,7 @@
 #include <cstdint>
 
 class ImageTest : public ::testing::Test {
-protected:
+  protected:
     Image<uint8_t> img;
 };
 
@@ -48,7 +48,7 @@ TEST_F(ImageTest, ParameterizedConstructorInvalidChannels) {
 TEST_F(ImageTest, CopyConstructor) {
     Image<uint8_t> img1(5, 5, 3);
     img1.fill(42);
-    
+
     Image<uint8_t> img2(img1);
     EXPECT_EQ(img2.rows(), 5u);
     EXPECT_EQ(img2.cols(), 5u);
@@ -61,13 +61,13 @@ TEST_F(ImageTest, MoveConstructor) {
     Image<uint8_t> img1(5, 5, 3);
     img1.fill(123);
     size_t original_size = img1.size();
-    
+
     Image<uint8_t> img2(std::move(img1));
     EXPECT_EQ(img2.rows(), 5u);
     EXPECT_EQ(img2.cols(), 5u);
     EXPECT_EQ(img2.size(), original_size);
     EXPECT_EQ(img2(0, 0, 0), 123);
-    
+
     EXPECT_EQ(img1.rows(), 0u);
     EXPECT_EQ(img1.cols(), 0u);
     EXPECT_TRUE(img1.empty());
@@ -93,7 +93,7 @@ TEST_F(ImageTest, AtMethodWrite) {
     img2.at(1, 1, 0) = 50;
     img2.at(1, 1, 1) = 100;
     img2.at(1, 1, 2) = 200;
-    
+
     EXPECT_EQ(img2.at(1, 1, 0), 50);
     EXPECT_EQ(img2.at(1, 1, 1), 100);
     EXPECT_EQ(img2.at(1, 1, 2), 200);
@@ -118,7 +118,7 @@ TEST_F(ImageTest, OperatorParentheses) {
     Image<uint8_t> img2(4, 4, 2);
     img2(1, 1, 0) = 75;
     img2(1, 1, 1) = 150;
-    
+
     EXPECT_EQ(img2(1, 1, 0), 75);
     EXPECT_EQ(img2(1, 1, 1), 150);
 }
@@ -127,7 +127,7 @@ TEST_F(ImageTest, DataPointer) {
     Image<uint8_t> img2(2, 2, 1);
     uint8_t* ptr = img2.data();
     EXPECT_NE(ptr, nullptr);
-    
+
     ptr[0] = 42;
     EXPECT_EQ(img2(0, 0, 0), 42);
 }
@@ -142,7 +142,7 @@ TEST_F(ImageTest, ConstDataPointer) {
 TEST_F(ImageTest, Fill) {
     Image<uint8_t> img2(3, 3, 3);
     img2.fill(255);
-    
+
     for (size_t i = 0; i < img2.size(); ++i) {
         EXPECT_EQ(img2.data()[i], 255);
     }
@@ -180,10 +180,10 @@ TEST_F(ImageTest, ResizeInvalidDimensions) {
 TEST_F(ImageTest, CopyAssignment) {
     Image<uint8_t> img1(3, 3, 1);
     img1.fill(77);
-    
+
     Image<uint8_t> img2(2, 2, 2);
     img2 = img1;
-    
+
     EXPECT_EQ(img2.rows(), 3u);
     EXPECT_EQ(img2.cols(), 3u);
     EXPECT_EQ(img2.channels(), 1u);
@@ -193,7 +193,7 @@ TEST_F(ImageTest, CopyAssignment) {
 TEST_F(ImageTest, CopyAssignmentSelf) {
     Image<uint8_t> img1(3, 3, 1);
     img1.fill(99);
-    
+
     img1 = img1;
     EXPECT_EQ(img1.rows(), 3u);
     EXPECT_EQ(img1.cols(), 3u);
@@ -203,22 +203,22 @@ TEST_F(ImageTest, CopyAssignmentSelf) {
 TEST_F(ImageTest, MoveAssignment) {
     Image<uint8_t> img1(3, 3, 2);
     img1.fill(111);
-    
+
     Image<uint8_t> img2;
     img2 = std::move(img1);
-    
+
     EXPECT_EQ(img2.rows(), 3u);
     EXPECT_EQ(img2.cols(), 3u);
     EXPECT_EQ(img2.channels(), 2u);
     EXPECT_EQ(img2(0, 0, 0), 111);
-    
+
     EXPECT_EQ(img1.rows(), 0u);
 }
 
 TEST_F(ImageTest, MoveAssignmentSelf) {
     Image<uint8_t> img1(3, 3, 1);
     img1.fill(55);
-    
+
     img1 = std::move(img1);
     EXPECT_EQ(img1.rows(), 3u);
     EXPECT_EQ(img1.cols(), 3u);
@@ -227,54 +227,54 @@ TEST_F(ImageTest, MoveAssignmentSelf) {
 TEST_F(ImageTest, EqualityOperator) {
     Image<uint8_t> img1(2, 2, 1);
     img1.fill(50);
-    
+
     Image<uint8_t> img2(2, 2, 1);
     img2.fill(50);
-    
+
     EXPECT_TRUE(img1 == img2);
 }
 
 TEST_F(ImageTest, EqualityOperatorDifferentDimensions) {
     Image<uint8_t> img1(2, 2, 1);
     Image<uint8_t> img2(3, 3, 1);
-    
+
     EXPECT_FALSE(img1 == img2);
 }
 
 TEST_F(ImageTest, EqualityOperatorDifferentData) {
     Image<uint8_t> img1(2, 2, 1);
     img1.fill(50);
-    
+
     Image<uint8_t> img2(2, 2, 1);
     img2.fill(100);
-    
+
     EXPECT_FALSE(img1 == img2);
 }
 
 TEST_F(ImageTest, InequalityOperator) {
     Image<uint8_t> img1(2, 2, 1);
     img1.fill(50);
-    
+
     Image<uint8_t> img2(2, 2, 1);
     img2.fill(100);
-    
+
     EXPECT_TRUE(img1 != img2);
 }
 
 TEST_F(ImageTest, InequalityOperatorFalse) {
     Image<uint8_t> img1(2, 2, 1);
     img1.fill(50);
-    
+
     Image<uint8_t> img2(2, 2, 1);
     img2.fill(50);
-    
+
     EXPECT_FALSE(img1 != img2);
 }
 
 TEST_F(ImageTest, IteratorBeginEnd) {
     Image<uint8_t> img2(2, 2, 1);
     img2.fill(77);
-    
+
     int count = 0;
     for (auto it = img2.begin(); it != img2.end(); ++it) {
         EXPECT_EQ(*it, 77);
@@ -286,7 +286,7 @@ TEST_F(ImageTest, IteratorBeginEnd) {
 TEST_F(ImageTest, ConstIteratorBeginEnd) {
     Image<uint8_t> img2(2, 2, 1);
     img2.fill(88);
-    
+
     const Image<uint8_t>& img_ref = img2;
     int count = 0;
     for (auto it = img_ref.begin(); it != img_ref.end(); ++it) {
@@ -299,7 +299,7 @@ TEST_F(ImageTest, ConstIteratorBeginEnd) {
 TEST_F(ImageTest, CbeginCend) {
     Image<uint8_t> img2(3, 3, 1);
     img2.fill(99);
-    
+
     int count = 0;
     for (auto it = img2.cbegin(); it != img2.cend(); ++it) {
         EXPECT_EQ(*it, 99);
@@ -311,7 +311,7 @@ TEST_F(ImageTest, CbeginCend) {
 TEST_F(ImageTest, RangeBasedForLoop) {
     Image<uint8_t> img2(2, 3, 1);
     img2.fill(42);
-    
+
     int count = 0;
     for (auto val : img2) {
         EXPECT_EQ(val, 42);
@@ -325,7 +325,7 @@ TEST_F(ImageTest, MultiChannelAccess) {
     img2(0, 0, 0) = 100;
     img2(0, 0, 1) = 150;
     img2(0, 0, 2) = 200;
-    
+
     EXPECT_EQ(img2.at(0, 0, 0), 100);
     EXPECT_EQ(img2.at(0, 0, 1), 150);
     EXPECT_EQ(img2.at(0, 0, 2), 200);
@@ -334,7 +334,7 @@ TEST_F(ImageTest, MultiChannelAccess) {
 TEST_F(ImageTest, SizeCalculation) {
     Image<uint8_t> img2(10, 20, 3);
     EXPECT_EQ(img2.size(), 600u);
-    
+
     Image<uint8_t> img3(5, 5, 1);
     EXPECT_EQ(img3.size(), 25u);
 }
@@ -342,7 +342,7 @@ TEST_F(ImageTest, SizeCalculation) {
 TEST_F(ImageTest, StrideCalculation) {
     Image<uint8_t> img2(10, 20, 3);
     EXPECT_EQ(img2.stride(), 60u);
-    
+
     Image<uint8_t> img3(10, 20, 1);
     EXPECT_EQ(img3.stride(), 20u);
 }
