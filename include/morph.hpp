@@ -132,8 +132,8 @@ void close(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
  * @see erode() for erosion operation
  */
 template<typename PixelType>
-void morphologicalGradient(const Image<PixelType>& input, Image<PixelType>& output,
-                           size_t kernel_size);
+void morphologicalGradient(
+    const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size);
 
 /**
  * @brief Performs top-hat transformation on a grayscale image.

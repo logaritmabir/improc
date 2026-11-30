@@ -27,5 +27,5 @@ namespace npp {
  * @throws std::runtime_error If an NPP or CUDA operation fails
  */
 void convolution(const cuda::GpuImage<uint8_t>& d_input, cuda::GpuImage<uint8_t>& d_output,
-                 const float* h_kernel, size_t h_kernelSize);
+    const float* h_kernel, size_t h_kernelSize);
 } // namespace npp

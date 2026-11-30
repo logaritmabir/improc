@@ -56,12 +56,11 @@ void convertImageType(const Image<SourcePixelType>& input, Image<DestinationPixe
 
 template<typename SourcePixelType, typename DestinationPixelType>
 void convertImageRange(const Image<SourcePixelType>& input, Image<DestinationPixelType>& output,
-                       double sourceMin, double sourceMax, double destinationMin,
-                       double destinationMax) {
-    static_assert(std::is_arithmetic<SourcePixelType>::value,
-                  "Source pixel type must be arithmetic");
+    double sourceMin, double sourceMax, double destinationMin, double destinationMax) {
+    static_assert(
+        std::is_arithmetic<SourcePixelType>::value, "Source pixel type must be arithmetic");
     static_assert(std::is_arithmetic<DestinationPixelType>::value,
-                  "Destination pixel type must be arithmetic");
+        "Destination pixel type must be arithmetic");
 
     if (!std::isfinite(sourceMin) || !std::isfinite(sourceMax) || !std::isfinite(destinationMin) ||
         !std::isfinite(destinationMax) || sourceMin >= sourceMax ||

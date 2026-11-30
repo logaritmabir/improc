@@ -40,8 +40,8 @@ void histogramEqualization(const Image<uint8_t>& input, Image<uint8_t>& output) 
 
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < cols; c++) {
-            output(r, c) = static_cast<uint8_t>((cdf[static_cast<int>(input(r, c))] - cdf[0]) *
-                                                255 / (totalPixels - cdf[0]));
+            output(r, c) = static_cast<uint8_t>(
+                (cdf[static_cast<int>(input(r, c))] - cdf[0]) * 255 / (totalPixels - cdf[0]));
         }
     }
 }

@@ -79,8 +79,8 @@ void checkMatchingImageMetadata(const Image<PixelType>& first, const Image<Pixel
  * their metadata differs
  */
 template<typename PixelType>
-void checkMatchingSingleChannelImageMetadata(const Image<PixelType>& input,
-                                             const Image<PixelType>& output);
+void checkMatchingSingleChannelImageMetadata(
+    const Image<PixelType>& input, const Image<PixelType>& output);
 
 /**
  * @brief Requires that the provided kernel size is odd.

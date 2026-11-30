@@ -20,7 +20,7 @@ namespace cuda {
 namespace {
 template<typename PixelType>
 __global__ void erosionKernel(const PixelType* input, PixelType* output, size_t rows, size_t cols,
-                              size_t stride, size_t kernelSize) {
+    size_t stride, size_t kernelSize) {
     const size_t flatIndex = blockIdx.x * blockDim.x + threadIdx.x;
     const size_t total = rows * cols;
 
@@ -51,7 +51,7 @@ __global__ void erosionKernel(const PixelType* input, PixelType* output, size_t 
 
 template<typename PixelType>
 __global__ void dilationKernel(const PixelType* input, PixelType* output, size_t rows, size_t cols,
-                               size_t stride, size_t kernelSize) {
+    size_t stride, size_t kernelSize) {
     const size_t flatIndex = blockIdx.x * blockDim.x + threadIdx.x;
     const size_t total = rows * cols;
 
@@ -82,7 +82,7 @@ __global__ void dilationKernel(const PixelType* input, PixelType* output, size_t
 
 template<typename PixelType>
 __global__ void subtractKernel(const PixelType* left, const PixelType* right, PixelType* output,
-                               size_t rows, size_t cols, size_t stride) {
+    size_t rows, size_t cols, size_t stride) {
     const size_t flatIndex = blockIdx.x * blockDim.x + threadIdx.x;
     const size_t total = rows * cols;
 
@@ -106,7 +106,7 @@ void checkSingleChannelImages(const GpuImage<PixelType>& input, const GpuImage<P
 
 template<typename PixelType, typename KernelFunction>
 void launchMorphKernel(const GpuImage<PixelType>& input, GpuImage<PixelType>& output,
-                       size_t kernelSize, KernelFunction kernel) {
+    size_t kernelSize, KernelFunction kernel) {
     checkSingleChannelImages(input, output);
     requireOddKernelSize(kernelSize);
 
@@ -114,8 +114,8 @@ void launchMorphKernel(const GpuImage<PixelType>& input, GpuImage<PixelType>& ou
     const int threads = 256;
     const int blocks = static_cast<int>((total + threads - 1) / threads);
 
-    kernel<<<blocks, threads>>>(input.data(), output.data(), input.rows(), input.cols(),
-                                input.stride(), kernelSize);
+    kernel<<<blocks, threads>>>(
+        input.data(), output.data(), input.rows(), input.cols(), input.stride(), kernelSize);
 
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaDeviceSynchronize());
@@ -123,7 +123,7 @@ void launchMorphKernel(const GpuImage<PixelType>& input, GpuImage<PixelType>& ou
 
 template<typename PixelType>
 void subtractImages(const GpuImage<PixelType>& left, const GpuImage<PixelType>& right,
-                    GpuImage<PixelType>& output) {
+    GpuImage<PixelType>& output) {
     checkSingleChannelImages(left, output);
     checkSingleChannelImages(right, output);
 
@@ -131,8 +131,8 @@ void subtractImages(const GpuImage<PixelType>& left, const GpuImage<PixelType>& 
     const int threads = 256;
     const int blocks = static_cast<int>((total + threads - 1) / threads);
 
-    subtractKernel<<<blocks, threads>>>(left.data(), right.data(), output.data(), left.rows(),
-                                        left.cols(), left.stride());
+    subtractKernel<<<blocks, threads>>>(
+        left.data(), right.data(), output.data(), left.rows(), left.cols(), left.stride());
 
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaDeviceSynchronize());
@@ -164,8 +164,8 @@ void close(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, si
 }
 
 template<typename PixelType>
-void morphologicalGradient(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-                           size_t kernelSize) {
+void morphologicalGradient(
+    const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, size_t kernelSize) {
     GpuImage<PixelType> dilated(d_input.rows(), d_input.cols(), d_input.channels());
     GpuImage<PixelType> eroded(d_input.rows(), d_input.cols(), d_input.channels());
 
@@ -182,25 +182,25 @@ void topHat(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, s
 }
 
 template<typename PixelType>
-void bottomHat(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-               size_t kernelSize) {
+void bottomHat(
+    const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, size_t kernelSize) {
     GpuImage<PixelType> closed(d_input.rows(), d_input.cols(), d_input.channels());
     close(d_input, closed, kernelSize);
     subtractImages(closed, d_input, d_output);
 }
 
-template void erode(const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output,
-                    size_t kernelSize);
-template void dilate(const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output,
-                     size_t kernelSize);
-template void open(const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output,
-                   size_t kernelSize);
-template void close(const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output,
-                    size_t kernelSize);
-template void morphologicalGradient(const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output,
-                                    size_t kernelSize);
-template void topHat(const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output,
-                     size_t kernelSize);
-template void bottomHat(const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output,
-                        size_t kernelSize);
+template void erode(
+    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
+template void dilate(
+    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
+template void open(
+    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
+template void close(
+    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
+template void morphologicalGradient(
+    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
+template void topHat(
+    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
+template void bottomHat(
+    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
 } // namespace cuda

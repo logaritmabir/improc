@@ -34,7 +34,7 @@
  */
 template<typename PixelType>
 void invert(const Image<PixelType>& input, Image<PixelType>& output, PixelType minIntensity,
-            PixelType maxIntensity);
+    PixelType maxIntensity);
 
 /**
  * @brief Applies binary thresholding independently to each image channel.
@@ -55,7 +55,7 @@ void invert(const Image<PixelType>& input, Image<PixelType>& output, PixelType m
  */
 template<typename PixelType>
 void threshold(const Image<PixelType>& input, Image<PixelType>& output, PixelType thresholdValue,
-               PixelType minOutputValue, PixelType maxOutputValue);
+    PixelType minOutputValue, PixelType maxOutputValue);
 
 /**
  * @brief Applies histogram equalization to an 8-bit grayscale image.

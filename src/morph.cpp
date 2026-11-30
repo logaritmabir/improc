@@ -95,8 +95,8 @@ void close(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
 }
 
 template<typename PixelType>
-void morphologicalGradient(const Image<PixelType>& input, Image<PixelType>& output,
-                           size_t kernel_size) {
+void morphologicalGradient(
+    const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
     Image<PixelType> dilated(input.rows(), input.cols(), input.channels());
     Image<PixelType> eroded(input.rows(), input.cols(), input.channels());
 
@@ -147,7 +147,7 @@ template void erode(const Image<uint8_t>& input, Image<uint8_t>& output, size_t 
 template void dilate(const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);
 template void open(const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);
 template void close(const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);
-template void morphologicalGradient(const Image<uint8_t>& input, Image<uint8_t>& output,
-                                    size_t kernel_size);
+template void morphologicalGradient(
+    const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);
 template void topHat(const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);
 template void bottomHat(const Image<uint8_t>& input, Image<uint8_t>& output, size_t kernel_size);

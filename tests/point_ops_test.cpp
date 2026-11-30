@@ -127,8 +127,8 @@ TEST_F(PointOpsTest, ThresholdUsesProvidedOutputRange) {
 
 TEST_F(PointOpsTest, ThresholdDimensionMismatch) {
     Image<uint8_t> wrongSize(2, 2, 1);
-    EXPECT_THROW(threshold(img1, wrongSize, (uint8_t)128, (uint8_t)0, (uint8_t)255),
-                 std::invalid_argument);
+    EXPECT_THROW(
+        threshold(img1, wrongSize, (uint8_t)128, (uint8_t)0, (uint8_t)255), std::invalid_argument);
 }
 
 TEST_F(PointOpsTest, ThresholdProcessesEachChannelIndependently) {
@@ -154,8 +154,8 @@ TEST_F(PointOpsTest, ThresholdProcessesEachChannelIndependently) {
 
 TEST_F(PointOpsTest, ThresholdRejectsMismatchedChannelCounts) {
     Image<uint8_t> output(3, 3, 3);
-    EXPECT_THROW(threshold(img1, output, (uint8_t)128, (uint8_t)0, (uint8_t)255),
-                 std::invalid_argument);
+    EXPECT_THROW(
+        threshold(img1, output, (uint8_t)128, (uint8_t)0, (uint8_t)255), std::invalid_argument);
 }
 
 TEST_F(PointOpsTest, HistogramEqualizationBlackImage) {

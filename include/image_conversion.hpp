@@ -93,7 +93,6 @@ void convertImageType(const Image<SourcePixelType>& input, Image<DestinationPixe
  */
 template<typename SourcePixelType, typename DestinationPixelType>
 void convertImageRange(const Image<SourcePixelType>& input, Image<DestinationPixelType>& output,
-                       double sourceMin, double sourceMax, double destinationMin,
-                       double destinationMax);
+    double sourceMin, double sourceMax, double destinationMin, double destinationMax);
 
 #include "image_conversion.tpp"

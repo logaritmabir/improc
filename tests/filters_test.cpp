@@ -17,8 +17,7 @@ class FiltersTest : public ::testing::Test {
 
 TEST_F(FiltersTest, ConvolveBoxBlur) {
     std::vector<std::vector<float>> kernel = {{1.0f / 9, 1.0f / 9, 1.0f / 9},
-                                              {1.0f / 9, 1.0f / 9, 1.0f / 9},
-                                              {1.0f / 9, 1.0f / 9, 1.0f / 9}};
+        {1.0f / 9, 1.0f / 9, 1.0f / 9}, {1.0f / 9, 1.0f / 9, 1.0f / 9}};
 
     Image<uint8_t> output(3, 3, 1);
     convolve(img, output, kernel);
@@ -31,8 +30,7 @@ TEST_F(FiltersTest, ConvolveBoxBlur) {
 
 TEST_F(FiltersTest, ConvolveBoxBlurWithArray) {
     constexpr std::array<std::array<float, 3>, 3> kernel = {{{{1.0f / 9, 1.0f / 9, 1.0f / 9}},
-                                                             {{1.0f / 9, 1.0f / 9, 1.0f / 9}},
-                                                             {{1.0f / 9, 1.0f / 9, 1.0f / 9}}}};
+        {{1.0f / 9, 1.0f / 9, 1.0f / 9}}, {{1.0f / 9, 1.0f / 9, 1.0f / 9}}}};
 
     Image<uint8_t> output(3, 3, 1);
     convolve(img, output, kernel);
@@ -144,10 +142,10 @@ TEST_F(FiltersTest, GaussianBlurInvalidSigma) {
     Image<uint8_t> output(3, 3, 1);
     EXPECT_THROW(gaussianBlur(img, output, 0.0f), std::invalid_argument);
     EXPECT_THROW(gaussianBlur(img, output, -1.0f), std::invalid_argument);
-    EXPECT_THROW(gaussianBlur(img, output, std::numeric_limits<float>::quiet_NaN()),
-                 std::invalid_argument);
-    EXPECT_THROW(gaussianBlur(img, output, std::numeric_limits<float>::infinity()),
-                 std::invalid_argument);
+    EXPECT_THROW(
+        gaussianBlur(img, output, std::numeric_limits<float>::quiet_NaN()), std::invalid_argument);
+    EXPECT_THROW(
+        gaussianBlur(img, output, std::numeric_limits<float>::infinity()), std::invalid_argument);
     EXPECT_THROW(gaussianBlur(img, output, 6.0f), std::invalid_argument);
 }
 

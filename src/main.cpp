@@ -170,8 +170,8 @@ int main() {
 
     d_input.upload(h_convolution_img);
 
-    const float h_kernel[] = {0.0625f, 0.1250f, 0.0625f, 0.1250f, 0.2500f,
-                              0.1250f, 0.0625f, 0.1250f, 0.0625f};
+    const float h_kernel[] = {
+        0.0625f, 0.1250f, 0.0625f, 0.1250f, 0.2500f, 0.1250f, 0.0625f, 0.1250f, 0.0625f};
 
     const uint8_t h_kernel_uint8[] = {1, 2, 1, 2, 4, 2, 1, 2, 1};
 
@@ -193,7 +193,7 @@ int main() {
     try {
         savePNM("../images/outputs/gaussianBlur_img.pgm", gaussianBlur_img, PNMFormat::P5);
         savePNM("../images/outputs/gaussianBlur_without_sigma_img.pgm",
-                gaussianBlur_without_sigma_img, PNMFormat::P5);
+            gaussianBlur_without_sigma_img, PNMFormat::P5);
         savePNM("../images/outputs/medianFilter_img.pgm", medianFilter_img, PNMFormat::P5);
         savePNM("../images/outputs/sobelFilter_img.pgm", sobelFilter_img, PNMFormat::P5);
         savePNM("../images/outputs/inverted_img.pgm", inverted_img, PNMFormat::P5);
@@ -207,12 +207,12 @@ int main() {
         savePNM("../images/outputs/morphGradient_img.pgm", morphGradient_img, PNMFormat::P5);
         savePNM("../images/outputs/topHat_img.pgm", topHat_img, PNMFormat::P5);
         savePNM("../images/outputs/bottomHat_img.pgm", bottomHat_img, PNMFormat::P5);
-        savePNM("../images/outputs/histogramEqualized_img.pgm", histogramEqualized_img,
-                PNMFormat::P5);
+        savePNM(
+            "../images/outputs/histogramEqualized_img.pgm", histogramEqualized_img, PNMFormat::P5);
 #ifdef BUILD_WITH_CUDA
         savePNM("../images/outputs/h_convolution_img.pgm", h_convolution_img, PNMFormat::P5);
-        savePNM("../images/outputs/h_npp_convolution_img.pgm", h_npp_convolution_img,
-                PNMFormat::P5);
+        savePNM(
+            "../images/outputs/h_npp_convolution_img.pgm", h_npp_convolution_img, PNMFormat::P5);
 #endif
     } catch (const std::exception& e) {
         std::cerr << "Error: " << e.what() << std::endl;

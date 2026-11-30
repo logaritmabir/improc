@@ -24,8 +24,7 @@
 namespace cuda {
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 __global__ void convolution(const PixelType* __restrict__ input, PixelType* __restrict__ output,
-                            const KernelType* __restrict__ kernel, size_t rows, size_t cols,
-                            size_t kernelWidth) {
+    const KernelType* __restrict__ kernel, size_t rows, size_t cols, size_t kernelWidth) {
     const int col = blockIdx.x * blockDim.x + threadIdx.x;
     const int row = blockIdx.y * blockDim.y + threadIdx.y;
     const int filterRadius = static_cast<int>(kernelWidth / 2);
@@ -56,8 +55,8 @@ __global__ void convolution(const PixelType* __restrict__ input, PixelType* __re
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 __global__ void convolution(const PixelType* __restrict__ input, PixelType* __restrict__ output,
-                            const KernelType* __restrict__ kernel, size_t rows, size_t cols,
-                            size_t kernelWidth, KernelType divisor) {
+    const KernelType* __restrict__ kernel, size_t rows, size_t cols, size_t kernelWidth,
+    KernelType divisor) {
     const int col = blockIdx.x * blockDim.x + threadIdx.x;
     const int row = blockIdx.y * blockDim.y + threadIdx.y;
     const int filterRadius = static_cast<int>(kernelWidth / 2);
@@ -88,19 +87,19 @@ __global__ void convolution(const PixelType* __restrict__ input, PixelType* __re
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-              const KernelType* h_kernel, size_t h_kernelSize) {
+    const KernelType* h_kernel, size_t h_kernelSize) {
     checkSingleChannelImage(d_input);
     checkMatchingImageMetadata(d_input, d_output);
     requireOddKernelSize(h_kernelSize);
 
     dim3 threads(16, 16);
-    dim3 blocks((d_input.cols() + threads.x - 1) / threads.x,
-                (d_input.rows() + threads.y - 1) / threads.y);
+    dim3 blocks(
+        (d_input.cols() + threads.x - 1) / threads.x, (d_input.rows() + threads.y - 1) / threads.y);
 
     KernelType* d_kernel;
     CUDA_CHECK(cudaMalloc(&d_kernel, h_kernelSize * h_kernelSize * sizeof(KernelType)));
     CUDA_CHECK(cudaMemcpy(d_kernel, h_kernel, h_kernelSize * h_kernelSize * sizeof(KernelType),
-                          cudaMemcpyHostToDevice));
+        cudaMemcpyHostToDevice));
     convolution<PixelType, KernelType, AccumulatorType><<<blocks, threads>>>(
         d_input.data(), d_output.data(), d_kernel, d_input.rows(), d_input.cols(), h_kernelSize);
     CUDA_CHECK(cudaGetLastError());
@@ -110,7 +109,7 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-              const KernelType* h_kernel, size_t h_kernelSize, KernelType divisor) {
+    const KernelType* h_kernel, size_t h_kernelSize, KernelType divisor) {
     checkSingleChannelImage(d_input);
     checkMatchingImageMetadata(d_input, d_output);
     requireOddKernelSize(h_kernelSize);
@@ -120,16 +119,15 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
     }
 
     dim3 threads(16, 16);
-    dim3 blocks((d_input.cols() + threads.x - 1) / threads.x,
-                (d_input.rows() + threads.y - 1) / threads.y);
+    dim3 blocks(
+        (d_input.cols() + threads.x - 1) / threads.x, (d_input.rows() + threads.y - 1) / threads.y);
 
     KernelType* d_kernel;
     CUDA_CHECK(cudaMalloc(&d_kernel, h_kernelSize * h_kernelSize * sizeof(KernelType)));
     CUDA_CHECK(cudaMemcpy(d_kernel, h_kernel, h_kernelSize * h_kernelSize * sizeof(KernelType),
-                          cudaMemcpyHostToDevice));
-    convolution<PixelType, KernelType, AccumulatorType>
-        <<<blocks, threads>>>(d_input.data(), d_output.data(), d_kernel, d_input.rows(),
-                              d_input.cols(), h_kernelSize, divisor);
+        cudaMemcpyHostToDevice));
+    convolution<PixelType, KernelType, AccumulatorType><<<blocks, threads>>>(d_input.data(),
+        d_output.data(), d_kernel, d_input.rows(), d_input.cols(), h_kernelSize, divisor);
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaDeviceSynchronize());
     CUDA_CHECK(cudaFree(d_kernel));
@@ -137,27 +135,27 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-              const std::vector<KernelType>& h_kernel, size_t h_kernelSize) {
+    const std::vector<KernelType>& h_kernel, size_t h_kernelSize) {
     if (h_kernel.size() != h_kernelSize * h_kernelSize) {
         throw std::invalid_argument("Kernel size does not match kernel data");
     }
-    convolve<PixelType, KernelType, AccumulatorType>(d_input, d_output, h_kernel.data(),
-                                                     h_kernelSize);
+    convolve<PixelType, KernelType, AccumulatorType>(
+        d_input, d_output, h_kernel.data(), h_kernelSize);
 }
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-              const std::vector<KernelType>& h_kernel, size_t h_kernelSize, KernelType divisor) {
+    const std::vector<KernelType>& h_kernel, size_t h_kernelSize, KernelType divisor) {
     if (h_kernel.size() != h_kernelSize * h_kernelSize) {
         throw std::invalid_argument("Kernel size does not match kernel data");
     }
-    convolve<PixelType, KernelType, AccumulatorType>(d_input, d_output, h_kernel.data(),
-                                                     h_kernelSize, divisor);
+    convolve<PixelType, KernelType, AccumulatorType>(
+        d_input, d_output, h_kernel.data(), h_kernelSize, divisor);
 }
 
 template<typename PixelType>
-__global__ void medianFilterKernel(const PixelType* input, PixelType* output, size_t rows,
-                                   size_t cols, size_t kernelWidth) {
+__global__ void medianFilterKernel(
+    const PixelType* input, PixelType* output, size_t rows, size_t cols, size_t kernelWidth) {
     const int col = blockIdx.x * blockDim.x + threadIdx.x;
     const int row = blockIdx.y * blockDim.y + threadIdx.y;
     const int filterRadius = static_cast<int>(kernelWidth / 2);
@@ -194,8 +192,8 @@ __global__ void medianFilterKernel(const PixelType* input, PixelType* output, si
 }
 
 template<typename PixelType>
-void medianFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-                  size_t kernelSize) {
+void medianFilter(
+    const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, size_t kernelSize) {
     checkSingleChannelImage(d_input);
     checkMatchingImageMetadata(d_input, d_output);
     requireOddKernelSize(kernelSize);
@@ -208,11 +206,11 @@ void medianFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_out
     }
 
     dim3 threads(16, 16);
-    dim3 blocks((d_input.cols() + threads.x - 1) / threads.x,
-                (d_input.rows() + threads.y - 1) / threads.y);
+    dim3 blocks(
+        (d_input.cols() + threads.x - 1) / threads.x, (d_input.rows() + threads.y - 1) / threads.y);
 
-    medianFilterKernel<<<blocks, threads>>>(d_input.data(), d_output.data(), d_input.rows(),
-                                            d_input.cols(), kernelSize);
+    medianFilterKernel<<<blocks, threads>>>(
+        d_input.data(), d_output.data(), d_input.rows(), d_input.cols(), kernelSize);
 
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaDeviceSynchronize());
@@ -248,9 +246,8 @@ void gaussianBlur(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_out
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void gaussianBlur(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output) {
-    static const std::array<KernelType, 9> kernel = {
-        KernelType{0.0625}, KernelType{0.1250}, KernelType{0.0625},
-        KernelType{0.1250}, KernelType{0.2500}, KernelType{0.1250},
+    static const std::array<KernelType, 9> kernel = {KernelType{0.0625}, KernelType{0.1250},
+        KernelType{0.0625}, KernelType{0.1250}, KernelType{0.2500}, KernelType{0.1250},
         KernelType{0.0625}, KernelType{0.1250}, KernelType{0.0625}};
     convolve<PixelType, KernelType, AccumulatorType>(d_input, d_output, kernel.data(), 3);
 }
@@ -258,16 +255,16 @@ void gaussianBlur(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_out
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void sobelFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output) {
     static_assert(std::is_same<PixelType, uint8_t>::value,
-                  "CUDA sobelFilter is currently instantiated for uint8_t only");
+        "CUDA sobelFilter is currently instantiated for uint8_t only");
     checkMatchingImageMetadata(d_input, d_output);
     checkSingleChannelImage(d_input);
 
-    static const std::array<KernelType, 9> gx = {
-        KernelType{-1.0}, KernelType{0.0},  KernelType{1.0}, KernelType{-2.0}, KernelType{0.0},
-        KernelType{2.0},  KernelType{-1.0}, KernelType{0.0}, KernelType{1.0}};
-    static const std::array<KernelType, 9> gy = {
-        KernelType{1.0}, KernelType{2.0},  KernelType{1.0},  KernelType{0.0}, KernelType{0.0},
-        KernelType{0.0}, KernelType{-1.0}, KernelType{-2.0}, KernelType{-1.0}};
+    static const std::array<KernelType, 9> gx = {KernelType{-1.0}, KernelType{0.0}, KernelType{1.0},
+        KernelType{-2.0}, KernelType{0.0}, KernelType{2.0}, KernelType{-1.0}, KernelType{0.0},
+        KernelType{1.0}};
+    static const std::array<KernelType, 9> gy = {KernelType{1.0}, KernelType{2.0}, KernelType{1.0},
+        KernelType{0.0}, KernelType{0.0}, KernelType{0.0}, KernelType{-1.0}, KernelType{-2.0},
+        KernelType{-1.0}};
 
     GpuImage<uint8_t> d_gradX(d_input.rows(), d_input.cols(), d_input.channels());
     GpuImage<uint8_t> d_gradY(d_input.rows(), d_input.cols(), d_input.channels());
@@ -296,46 +293,41 @@ void sobelFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_outp
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void sharpeningFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output) {
-    static const std::array<KernelType, 9> kernel = {
-        KernelType{0.0},  KernelType{-1.0}, KernelType{0.0},  KernelType{-1.0}, KernelType{5.0},
-        KernelType{-1.0}, KernelType{0.0},  KernelType{-1.0}, KernelType{0.0}};
+    static const std::array<KernelType, 9> kernel = {KernelType{0.0}, KernelType{-1.0},
+        KernelType{0.0}, KernelType{-1.0}, KernelType{5.0}, KernelType{-1.0}, KernelType{0.0},
+        KernelType{-1.0}, KernelType{0.0}};
     convolve<PixelType, KernelType, AccumulatorType>(d_input, d_output, kernel.data(), 3);
 }
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void laplacianFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output) {
-    static const std::array<KernelType, 9> kernel = {
-        KernelType{0.0}, KernelType{1.0}, KernelType{0.0}, KernelType{1.0}, KernelType{-4.0},
-        KernelType{1.0}, KernelType{0.0}, KernelType{1.0}, KernelType{0.0}};
+    static const std::array<KernelType, 9> kernel = {KernelType{0.0}, KernelType{1.0},
+        KernelType{0.0}, KernelType{1.0}, KernelType{-4.0}, KernelType{1.0}, KernelType{0.0},
+        KernelType{1.0}, KernelType{0.0}};
     convolve<PixelType, KernelType, AccumulatorType>(d_input, d_output, kernel.data(), 3);
 }
 
 template void convolve<uint8_t, float, float>(const GpuImage<uint8_t>& input,
-                                              GpuImage<uint8_t>& output, const float* kernel,
-                                              size_t kernelSize);
+    GpuImage<uint8_t>& output, const float* kernel, size_t kernelSize);
 template void convolve<uint8_t, uint8_t, float>(const GpuImage<uint8_t>& input,
-                                                GpuImage<uint8_t>& output, const uint8_t* kernel,
-                                                size_t kernelSize, uint8_t divisor);
+    GpuImage<uint8_t>& output, const uint8_t* kernel, size_t kernelSize, uint8_t divisor);
 template void convolve<uint8_t, uint8_t, uint32_t>(const GpuImage<uint8_t>& input,
-                                                   GpuImage<uint8_t>& output, const uint8_t* kernel,
-                                                   size_t kernelSize, uint8_t divisor);
+    GpuImage<uint8_t>& output, const uint8_t* kernel, size_t kernelSize, uint8_t divisor);
 template void convolve<uint8_t, float, float>(const GpuImage<uint8_t>& input,
-                                              GpuImage<uint8_t>& output,
-                                              const std::vector<float>& kernel, size_t kernelSize);
+    GpuImage<uint8_t>& output, const std::vector<float>& kernel, size_t kernelSize);
 template void convolve<uint8_t, uint8_t, float>(const GpuImage<uint8_t>& input,
-                                                GpuImage<uint8_t>& output,
-                                                const std::vector<uint8_t>& kernel,
-                                                size_t kernelSize, uint8_t divisor);
-template void medianFilter(const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output,
-                           size_t kernelSize);
-template void gaussianBlur<uint8_t, float, float>(const GpuImage<uint8_t>& input,
-                                                  GpuImage<uint8_t>& output, float sigma);
-template void gaussianBlur<uint8_t, float, float>(const GpuImage<uint8_t>& input,
-                                                  GpuImage<uint8_t>& output);
-template void sobelFilter<uint8_t, float, float>(const GpuImage<uint8_t>& input,
-                                                 GpuImage<uint8_t>& output);
-template void sharpeningFilter<uint8_t, float, float>(const GpuImage<uint8_t>& input,
-                                                      GpuImage<uint8_t>& output);
-template void laplacianFilter<uint8_t, float, float>(const GpuImage<uint8_t>& input,
-                                                     GpuImage<uint8_t>& output);
+    GpuImage<uint8_t>& output, const std::vector<uint8_t>& kernel, size_t kernelSize,
+    uint8_t divisor);
+template void medianFilter(
+    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output, size_t kernelSize);
+template void gaussianBlur<uint8_t, float, float>(
+    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output, float sigma);
+template void gaussianBlur<uint8_t, float, float>(
+    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output);
+template void sobelFilter<uint8_t, float, float>(
+    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output);
+template void sharpeningFilter<uint8_t, float, float>(
+    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output);
+template void laplacianFilter<uint8_t, float, float>(
+    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output);
 } // namespace cuda

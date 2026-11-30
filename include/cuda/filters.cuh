@@ -31,8 +31,7 @@ namespace cuda {
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 __global__ void convolution(const PixelType* __restrict__ input, PixelType* __restrict__ output,
-                            const KernelType* __restrict__ kernel, size_t rows, size_t cols,
-                            size_t kernelWidth);
+    const KernelType* __restrict__ kernel, size_t rows, size_t cols, size_t kernelWidth);
 
 /**
  * @brief Applies a convolution kernel stored in device global memory and
@@ -52,8 +51,8 @@ __global__ void convolution(const PixelType* __restrict__ input, PixelType* __re
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 __global__ void convolution(const PixelType* __restrict__ input, PixelType* __restrict__ output,
-                            const KernelType* __restrict__ kernel, size_t rows, size_t cols,
-                            size_t kernelWidth, KernelType divisor);
+    const KernelType* __restrict__ kernel, size_t rows, size_t cols, size_t kernelWidth,
+    KernelType divisor);
 
 /**
  * @brief Convolves a single-channel GPU image with a host kernel pointer.
@@ -73,7 +72,7 @@ __global__ void convolution(const PixelType* __restrict__ input, PixelType* __re
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-              const KernelType* h_kernel, size_t h_kernelSize);
+    const KernelType* h_kernel, size_t h_kernelSize);
 
 /**
  * @brief Convolves a single-channel GPU image with a host kernel pointer
@@ -95,7 +94,7 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-              const KernelType* h_kernel, size_t h_kernelSize, KernelType divisor);
+    const KernelType* h_kernel, size_t h_kernelSize, KernelType divisor);
 
 /**
  * @brief Convolves a single-channel GPU image with a host kernel vector.
@@ -115,7 +114,7 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-              const std::vector<KernelType>& h_kernel, size_t h_kernelSize);
+    const std::vector<KernelType>& h_kernel, size_t h_kernelSize);
 
 /**
  * @brief Convolves a single-channel GPU image with a host kernel vector
@@ -138,7 +137,7 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-              const std::vector<KernelType>& h_kernel, size_t h_kernelSize, KernelType divisor);
+    const std::vector<KernelType>& h_kernel, size_t h_kernelSize, KernelType divisor);
 
 /**
  * @brief Applies a median filter to a single-channel GPU image.
@@ -153,8 +152,8 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
  * @throws std::runtime_error If a CUDA operation fails
  */
 template<typename PixelType>
-void medianFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-                  size_t kernelSize);
+void medianFilter(
+    const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, size_t kernelSize);
 
 /**
  * @brief Applies a Gaussian blur using a kernel derived from sigma.

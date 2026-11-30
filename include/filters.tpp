@@ -11,7 +11,7 @@
 
 template<typename PixelType, typename KernelType, typename AccumulatorType = double>
 void convolve(const Image<PixelType>& input, Image<PixelType>& output,
-              const std::vector<std::vector<KernelType>>& kernel) {
+    const std::vector<std::vector<KernelType>>& kernel) {
     requireSquareAndOddKernel(kernel);
     checkMatchingImageMetadata(input, output);
 
@@ -39,16 +39,16 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
                 }
                 output(r, c, ch) = static_cast<PixelType>(
                     clamp<AccumulatorType>(sum, std::numeric_limits<PixelType>::lowest(),
-                                           std::numeric_limits<PixelType>::max()));
+                        std::numeric_limits<PixelType>::max()));
             }
         }
     }
 }
 
 template<typename PixelType, typename KernelType, size_t KernelSize,
-         typename AccumulatorType = double>
+    typename AccumulatorType = double>
 void convolve(const Image<PixelType>& input, Image<PixelType>& output,
-              const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel) {
+    const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel) {
     requireSquareAndOddKernel(kernel);
     checkMatchingImageMetadata(input, output);
 
@@ -74,7 +74,7 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
                 }
                 output(r, c, ch) = static_cast<PixelType>(
                     clamp<AccumulatorType>(sum, std::numeric_limits<PixelType>::lowest(),
-                                           std::numeric_limits<PixelType>::max()));
+                        std::numeric_limits<PixelType>::max()));
             }
         }
     }
@@ -94,8 +94,8 @@ void medianFilter(const Image<PixelType>& input, Image<PixelType>& output, size_
     int channels = static_cast<int>(input.channels());
 
     std::vector<PixelType> neighbors;
-    neighbors.reserve(kernelSize *
-                      kernelSize); // Reserve space for neighbors to avoid reallocations
+    neighbors.reserve(
+        kernelSize * kernelSize); // Reserve space for neighbors to avoid reallocations
 
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < cols; c++) {
@@ -158,8 +158,7 @@ void gaussianBlur(const Image<PixelType>& input, Image<PixelType>& output) {
     checkMatchingImageMetadata(input, output);
 
     constexpr std::array<std::array<float, 3>, 3> kernel = {{{{0.0625f, 0.1250f, 0.0625f}},
-                                                             {{0.1250f, 0.2500f, 0.1250f}},
-                                                             {{0.0625f, 0.1250f, 0.0625f}}}};
+        {{0.1250f, 0.2500f, 0.1250f}}, {{0.0625f, 0.1250f, 0.0625f}}}};
 
     convolve(input, output, kernel);
 }

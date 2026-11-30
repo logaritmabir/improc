@@ -82,8 +82,8 @@ void close(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, si
  * @throws std::runtime_error If a CUDA operation fails
  */
 template<typename PixelType>
-void morphologicalGradient(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-                           size_t kernelSize);
+void morphologicalGradient(
+    const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, size_t kernelSize);
 
 /**
  * @brief Computes the white top-hat transform as input minus opening.
@@ -111,6 +111,6 @@ void topHat(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, s
  * @throws std::runtime_error If a CUDA operation fails
  */
 template<typename PixelType>
-void bottomHat(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-               size_t kernelSize);
+void bottomHat(
+    const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, size_t kernelSize);
 } // namespace cuda
