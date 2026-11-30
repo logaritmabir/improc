@@ -23,20 +23,18 @@ void invert(const Image<PixelType>& input, Image<PixelType>& output, PixelType m
 }
 
 template<typename PixelType>
-void threshold(
-    const Image<PixelType>& input,
-    Image<PixelType>& output,
-    PixelType thresholdValue,
-    PixelType minOutputValue,
-    PixelType maxOutputValue) {
-    checkMatchingSingleChannelImageMetadata(input, output);
+void threshold(const Image<PixelType>& input, Image<PixelType>& output, PixelType thresholdValue, PixelType minOutputValue, PixelType maxOutputValue) {
+    checkMatchingImageMetadata(input, output);
 
     int cols = static_cast<int>(input.cols());
     int rows = static_cast<int>(input.rows());
+    int channels = static_cast<int>(input.channels());
 
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < cols; c++) {
-            output(r, c, 0) = (input(r, c) >= thresholdValue) ? maxOutputValue : minOutputValue;
+            for (int ch = 0; ch < channels; ch++) {
+                output(r, c, ch) = (input(r, c, ch) >= thresholdValue) ? maxOutputValue : minOutputValue;
+            }
         }
     }
 }

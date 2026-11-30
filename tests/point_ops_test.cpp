@@ -92,12 +92,28 @@ TEST_F(PointOpsTest, ThresholdDimensionMismatch) {
     EXPECT_THROW(threshold(img1, wrongSize, (uint8_t)128, (uint8_t)0, (uint8_t)255), std::invalid_argument);
 }
 
-TEST_F(PointOpsTest, ThresholdMultiChannelInput) {
-    Image<uint8_t> output(3, 3, 3);
-    EXPECT_THROW(threshold(img2, output, (uint8_t)128, (uint8_t)0, (uint8_t)255), std::invalid_argument);
+TEST_F(PointOpsTest, ThresholdProcessesEachChannelIndependently) {
+    Image<uint8_t> input(1, 2, 3);
+    Image<uint8_t> output(1, 2, 3);
+
+    input(0, 0, 0) = 49;
+    input(0, 0, 1) = 50;
+    input(0, 0, 2) = 51;
+    input(0, 1, 0) = 50;
+    input(0, 1, 1) = 49;
+    input(0, 1, 2) = 100;
+
+    threshold(input, output, uint8_t{50}, uint8_t{10}, uint8_t{200});
+
+    EXPECT_EQ(output(0, 0, 0), 10);
+    EXPECT_EQ(output(0, 0, 1), 200);
+    EXPECT_EQ(output(0, 0, 2), 200);
+    EXPECT_EQ(output(0, 1, 0), 200);
+    EXPECT_EQ(output(0, 1, 1), 10);
+    EXPECT_EQ(output(0, 1, 2), 200);
 }
 
-TEST_F(PointOpsTest, ThresholdMultiChannelOutput) {
+TEST_F(PointOpsTest, ThresholdRejectsMismatchedChannelCounts) {
     Image<uint8_t> output(3, 3, 3);
     EXPECT_THROW(threshold(img1, output, (uint8_t)128, (uint8_t)0, (uint8_t)255), std::invalid_argument);
 }
