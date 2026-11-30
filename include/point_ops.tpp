@@ -23,24 +23,20 @@ void invert(const Image<PixelType>& input, Image<PixelType>& output, PixelType m
 }
 
 template<typename PixelType>
-void threshold(const Image<PixelType>& input,Image<PixelType>& output, PixelType thresholdValue, PixelType minOutputValue, PixelType maxOutputValue) {
-    if (input.channels() != 1)
-        throw std::invalid_argument("Threshold only works on single-channel (grayscale) images");
-
-    if (output.channels() != 1)
-        throw std::invalid_argument("Output image must be single-channel (grayscale)");
-
-    if (input.rows() != output.rows() || input.cols() != output.cols())
-        throw std::invalid_argument("Input and output images must have the same dimensions");
+void threshold(
+    const Image<PixelType>& input,
+    Image<PixelType>& output,
+    PixelType thresholdValue,
+    PixelType minOutputValue,
+    PixelType maxOutputValue) {
+    checkMatchingSingleChannelImageMetadata(input, output);
 
     int cols = static_cast<int>(input.cols());
     int rows = static_cast<int>(input.rows());
 
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < cols; c++) {
-            output(r, c, 0) = (input(r, c) >= thresholdValue)
-                ? maxOutputValue
-                : minOutputValue;
+            output(r, c, 0) = (input(r, c) >= thresholdValue) ? maxOutputValue : minOutputValue;
         }
     }
 }

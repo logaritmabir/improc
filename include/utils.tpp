@@ -38,3 +38,18 @@ void checkMatchingImageMetadata(const Image<PixelType>& first, const Image<Pixel
         throw std::invalid_argument("Images must have matching dimensions, channels, and stride");
     }
 }
+
+template<typename PixelType>
+void checkMatchingSingleChannelImageMetadata(
+    const Image<PixelType>& input,
+    const Image<PixelType>& output) {
+    if (input.channels() != 1) {
+        throw std::invalid_argument("Input image must be single-channel");
+    }
+
+    if (output.channels() != 1) {
+        throw std::invalid_argument("Output image must be single-channel");
+    }
+
+    checkMatchingImageMetadata(input, output);
+}

@@ -96,3 +96,25 @@ TEST(UtilsValidationTest, CheckMatchingImageMetadataRejectsDifferentChannels) {
 
     EXPECT_THROW(checkMatchingImageMetadata(img1, img2), std::invalid_argument);
 }
+
+TEST(UtilsValidationTest, CheckMatchingSingleChannelImageMetadataAcceptsMatchingImages) {
+    Image<uint8_t> input(3, 3, 1);
+    Image<uint8_t> output(3, 3, 1);
+
+    EXPECT_NO_THROW(checkMatchingSingleChannelImageMetadata(input, output));
+}
+
+TEST(UtilsValidationTest, CheckMatchingSingleChannelImageMetadataRejectsNonGrayscaleImages) {
+    Image<uint8_t> color(3, 3, 3);
+    Image<uint8_t> grayscale(3, 3, 1);
+
+    EXPECT_THROW(checkMatchingSingleChannelImageMetadata(color, grayscale), std::invalid_argument);
+    EXPECT_THROW(checkMatchingSingleChannelImageMetadata(grayscale, color), std::invalid_argument);
+}
+
+TEST(UtilsValidationTest, CheckMatchingSingleChannelImageMetadataRejectsMismatchedDimensions) {
+    Image<uint8_t> input(3, 3, 1);
+    Image<uint8_t> output(4, 3, 1);
+
+    EXPECT_THROW(checkMatchingSingleChannelImageMetadata(input, output), std::invalid_argument);
+}

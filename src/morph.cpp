@@ -21,14 +21,7 @@ template<typename PixelType>
 void erode(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size){
     requireOddKernelSize(kernel_size);
 
-    if(input.channels() != 1)
-        throw std::invalid_argument("Erosion only works on single-channel (grayscale) images");
-    
-    if(output.channels() != 1)
-        throw std::invalid_argument("Output image must be single-channel (grayscale)");
-    
-    if(input.rows() != output.rows() || input.cols() != output.cols())
-        throw std::invalid_argument("Input and output images must have the same dimensions");
+    checkMatchingSingleChannelImageMetadata(input, output);
 
     int filterRadius = static_cast<int>(kernel_size / 2);
     int cols = static_cast<int>(input.cols());
@@ -59,14 +52,7 @@ template<typename PixelType>
 void dilate(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size){
     requireOddKernelSize(kernel_size);
 
-    if(input.channels() != 1)
-        throw std::invalid_argument("Dilation only works on single-channel (grayscale) images");
-    
-    if(output.channels() != 1)
-        throw std::invalid_argument("Output image must be single-channel (grayscale)");
-    
-    if(input.rows() != output.rows() || input.cols() != output.cols())
-        throw std::invalid_argument("Input and output images must have the same dimensions");
+    checkMatchingSingleChannelImageMetadata(input, output);
 
     int filterRadius = static_cast<int>(kernel_size / 2);
     int cols = static_cast<int>(input.cols());
