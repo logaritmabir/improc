@@ -36,6 +36,44 @@ TEST_F(PointOpsTest, InvertMultiChannel) {
     }
 }
 
+TEST_F(PointOpsTest, InvertUint16UsesProvidedIntensityRange) {
+    Image<uint16_t> input(1, 3, 1);
+    Image<uint16_t> output(1, 3, 1);
+    input(0, 0, 0) = 0;
+    input(0, 1, 0) = 1000;
+    input(0, 2, 0) = 65535;
+
+    invert(input, output, uint16_t{0}, uint16_t{65535});
+
+    EXPECT_EQ(output(0, 0, 0), 65535);
+    EXPECT_EQ(output(0, 1, 0), 64535);
+    EXPECT_EQ(output(0, 2, 0), 0);
+}
+
+TEST_F(PointOpsTest, InvertFloatUsesFractionalIntensityRange) {
+    Image<float> input(1, 2, 1);
+    Image<float> output(1, 2, 1);
+    input(0, 0, 0) = 0.25f;
+    input(0, 1, 0) = 0.8f;
+
+    invert(input, output, 0.0f, 1.0f);
+
+    EXPECT_FLOAT_EQ(output(0, 0, 0), 0.75f);
+    EXPECT_FLOAT_EQ(output(0, 1, 0), 0.2f);
+}
+
+TEST_F(PointOpsTest, InvertUsesCustomIntensityRange) {
+    Image<uint8_t> input(1, 2, 1);
+    Image<uint8_t> output(1, 2, 1);
+    input(0, 0, 0) = 40;
+    input(0, 1, 0) = 180;
+
+    invert(input, output, uint8_t{10}, uint8_t{200});
+
+    EXPECT_EQ(output(0, 0, 0), 170);
+    EXPECT_EQ(output(0, 1, 0), 30);
+}
+
 TEST_F(PointOpsTest, InvertDimensionMismatch) {
     Image<uint8_t> wrongSize(2, 2, 1);
     EXPECT_THROW(invert(img1, wrongSize, uint8_t{0}, uint8_t{255}), std::invalid_argument);
