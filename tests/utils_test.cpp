@@ -36,77 +36,63 @@ TEST(UtilsValidationTest, RequireOddSizeAcceptsOddValues) {
     EXPECT_NO_THROW(requireOddKernelSize(7));
 }
 
-TEST(UtilsValidationTest, RequireNonEmptyAcceptsNonEmptyKernel) {
-    const std::vector<std::vector<float>> kernel = {
-        {1.0f, 2.0f, 1.0f}
-    };
-
-    EXPECT_NO_THROW(requireNonEmpty(kernel));
-}
-
-TEST(UtilsValidationTest, RequireNonEmptyRejectsEmptyKernel) {
-    const std::vector<std::vector<float>> kernel;
-
-    EXPECT_THROW(requireNonEmpty(kernel), std::invalid_argument);
-}
-
 TEST(UtilsValidationTest, RequireOddSizeRejectsEvenValues) {
     EXPECT_THROW(requireOddKernelSize(2), std::invalid_argument);
     EXPECT_THROW(requireOddKernelSize(0), std::invalid_argument);
 }
 
-TEST(UtilsValidationTest, RequireSquareAndOddAcceptsSquareOddVectorKernel) {
+TEST(UtilsValidationTest, RequireSquareAndOddKernelAcceptsSquareOddVectorKernel) {
     const std::vector<std::vector<float>> kernel = {
         {1.0f, 2.0f, 1.0f},
         {2.0f, 4.0f, 2.0f},
         {1.0f, 2.0f, 1.0f}
     };
 
-    EXPECT_NO_THROW(requireSquareAndOdd(kernel));
+    EXPECT_NO_THROW(requireSquareAndOddKernel(kernel));
 }
 
-TEST(UtilsValidationTest, RequireSquareAndOddRejectsNonSquareVectorKernel) {
+TEST(UtilsValidationTest, RequireSquareAndOddKernelRejectsNonSquareVectorKernel) {
     const std::vector<std::vector<float>> kernel = {
         {1.0f, 2.0f, 1.0f},
         {2.0f, 4.0f}
     };
 
-    EXPECT_THROW(requireSquareAndOdd(kernel), std::invalid_argument);
+    EXPECT_THROW(requireSquareAndOddKernel(kernel), std::invalid_argument);
 }
 
-TEST(UtilsValidationTest, RequireSquareAndOddRejectsEvenVectorKernel) {
+TEST(UtilsValidationTest, RequireSquareAndOddKernelRejectsEvenVectorKernel) {
     const std::vector<std::vector<float>> kernel = {
         {1.0f, 2.0f},
         {2.0f, 1.0f}
     };
 
-    EXPECT_THROW(requireSquareAndOdd(kernel), std::invalid_argument);
+    EXPECT_THROW(requireSquareAndOddKernel(kernel), std::invalid_argument);
 }
 
-TEST(UtilsValidationTest, RequireSameTypeImagesAcceptsMatchingImages) {
+TEST(UtilsValidationTest, CheckMatchingImageMetadataAcceptsMatchingImages) {
     Image<uint8_t> img1(3, 3, 1);
     Image<uint8_t> img2(3, 3, 1);
 
-    EXPECT_NO_THROW(requireSameTypeImages(img1, img2));
+    EXPECT_NO_THROW(checkMatchingImageMetadata(img1, img2));
 }
 
-TEST(UtilsValidationTest, RequireSameTypeImagesAcceptsOtherPixelTypes) {
+TEST(UtilsValidationTest, CheckMatchingImageMetadataAcceptsOtherPixelTypes) {
     Image<float> img1(3, 3, 1);
     Image<float> img2(3, 3, 1);
 
-    EXPECT_NO_THROW(requireSameTypeImages(img1, img2));
+    EXPECT_NO_THROW(checkMatchingImageMetadata(img1, img2));
 }
 
-TEST(UtilsValidationTest, RequireSameTypeImagesRejectsDifferentRows) {
+TEST(UtilsValidationTest, CheckMatchingImageMetadataRejectsDifferentRows) {
     Image<uint8_t> img1(3, 3, 1);
     Image<uint8_t> img2(4, 3, 1);
 
-    EXPECT_THROW(requireSameTypeImages(img1, img2), std::invalid_argument);
+    EXPECT_THROW(checkMatchingImageMetadata(img1, img2), std::invalid_argument);
 }
 
-TEST(UtilsValidationTest, RequireSameTypeImagesRejectsDifferentChannels) {
+TEST(UtilsValidationTest, CheckMatchingImageMetadataRejectsDifferentChannels) {
     Image<uint8_t> img1(3, 3, 1);
     Image<uint8_t> img2(3, 3, 3);
 
-    EXPECT_THROW(requireSameTypeImages(img1, img2), std::invalid_argument);
+    EXPECT_THROW(checkMatchingImageMetadata(img1, img2), std::invalid_argument);
 }

@@ -26,16 +26,6 @@ template<typename ValueType>
 ValueType clamp(ValueType value, ValueType min, ValueType max);
 
 /**
- * @brief Requires that the provided dynamic kernel is not empty.
- *
- * @tparam ElementType The data type of the kernel elements
- * @param kernel A 2D vector kernel to validate
- * @throws std::invalid_argument If @p kernel is empty
- */
-template<typename ElementType>
-void requireNonEmpty(const std::vector<std::vector<ElementType>>& kernel);
-
-/**
  * @brief Requires that the provided dynamic kernel is square and has odd width.
  *
  * The kernel must be non-empty, each row must have the same size as the number
@@ -46,7 +36,7 @@ void requireNonEmpty(const std::vector<std::vector<ElementType>>& kernel);
  * @throws std::invalid_argument If @p kernel is empty, not square, or has even width
  */
 template<typename ElementType>
-void requireSquareAndOdd(const std::vector<std::vector<ElementType>>& kernel);
+void requireSquareAndOddKernel(const std::vector<std::vector<ElementType>>& kernel);
 
 /**
  * @brief Requires that the provided fixed-size kernel has odd width.
@@ -60,7 +50,7 @@ void requireSquareAndOdd(const std::vector<std::vector<ElementType>>& kernel);
  * @throws std::invalid_argument If @p KernelSize is even
  */
 template<typename ElementType, size_t KernelSize>
-void requireSquareAndOdd(const std::array<std::array<ElementType, KernelSize>, KernelSize>& kernel);
+void requireSquareAndOddKernel(const std::array<std::array<ElementType, KernelSize>, KernelSize>& kernel);
 
 /**
  * @brief Requires that two images have matching metadata.
@@ -74,7 +64,7 @@ void requireSquareAndOdd(const std::array<std::array<ElementType, KernelSize>, K
  * @throws std::invalid_argument If the image metadata does not match
  */
 template<typename PixelType>
-void requireSameTypeImages(const Image<PixelType>& first, const Image<PixelType>& second);
+void checkMatchingImageMetadata(const Image<PixelType>& first, const Image<PixelType>& second);
 
 /**
  * @brief Requires that the provided kernel size is odd.

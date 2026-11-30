@@ -6,12 +6,8 @@
 #include "utils.hpp"
 
 template<typename PixelType>
-void invert(
-    const Image<PixelType>& input,
-    Image<PixelType>& output,
-    PixelType minIntensity,
-    PixelType maxIntensity) {
-    requireSameTypeImages(input, output);
+void invert(const Image<PixelType>& input, Image<PixelType>& output, PixelType minIntensity, PixelType maxIntensity) {
+    checkMatchingImageMetadata(input, output);
 
     int cols = static_cast<int>(input.cols());
     int rows = static_cast<int>(input.rows());
@@ -20,20 +16,14 @@ void invert(
     for (int r = 0; r < rows; r++) {
         for (int c = 0; c < cols; c++) {
             for (int ch = 0; ch < channels; ch++) {
-                output(r, c, ch) = static_cast<PixelType>(
-                    minIntensity + maxIntensity - input(r, c, ch));
+                output(r, c, ch) = static_cast<PixelType>(minIntensity + maxIntensity - input(r, c, ch));
             }
         }
     }
 }
 
 template<typename PixelType>
-void threshold(
-    const Image<PixelType>& input,
-    Image<PixelType>& output,
-    PixelType thresholdValue,
-    PixelType minOutputValue,
-    PixelType maxOutputValue) {
+void threshold(const Image<PixelType>& input,Image<PixelType>& output, PixelType thresholdValue, PixelType minOutputValue, PixelType maxOutputValue) {
     if (input.channels() != 1)
         throw std::invalid_argument("Threshold only works on single-channel (grayscale) images");
 
@@ -57,7 +47,7 @@ void threshold(
 
 template<typename PixelType>
 void histogramEqualization(const Image<PixelType>& input, Image<PixelType>& output) {
-    requireSameTypeImages(input, output);
+    checkMatchingImageMetadata(input, output);
 
     int cols = static_cast<int>(input.cols());
     int rows = static_cast<int>(input.rows());

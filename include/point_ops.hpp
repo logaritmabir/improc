@@ -19,13 +19,17 @@
  * For each pixel, the output value is calculated as:
  * output = minIntensity + maxIntensity - input
  * This operation inverts the image colors (photographic negative effect).
+ * The input intensities are expected to lie within the inclusive range
+ * [@p minIntensity, @p maxIntensity].
  *
- * @tparam PixelType The pixel data type
+ * @tparam PixelType Arithmetic pixel data type
  * @param input Source image to invert
  * @param output Destination image for inverted result (must have matching
  * dimensions, channels, and stride)
  * @param minIntensity Minimum intensity value in the input range
  * @param maxIntensity Maximum intensity value in the input range
+ * @pre @p minIntensity <= @p maxIntensity, and the inversion arithmetic is
+ * representable by @p PixelType.
  * @throws std::invalid_argument if input and output metadata don't match
  */
 template<typename PixelType>
@@ -47,6 +51,7 @@ void invert(
  * @param thresholdValue The input threshold value
  * @param minOutputValue Output value for pixels below the threshold
  * @param maxOutputValue Output value for pixels greater than or equal to the threshold
+ * @pre @p minOutputValue < @p maxOutputValue.
  * @throws std::invalid_argument if images are not single-channel or dimensions don't match
  */
 template<typename PixelType>
@@ -65,15 +70,17 @@ void threshold(
  * function (CDF) of the input histogram to a uniform distribution, effectively
  * spreading out pixel values more evenly throughout the intensity range.
  *
- * @tparam PixelType The pixel data type (typically uint8_t)
+ * @tparam PixelType The pixel data type; this implementation is intended for
+ * uint8_t pixels
  * @param input Source grayscale image to equalize
  * @param output Destination image where the equalized result is stored (must
  * have matching dimensions, channels, and stride)
  * @throws std::invalid_argument if input and output metadata don't match
  *
- * @note This implementation processes channel 0; pass a single-channel image
- * for grayscale equalization.
- * @note The output range is normalized to [0, 255] for proper display.
+ * @pre The input is a single-channel uint8_t grayscale image with values in
+ * [0, 255].
+ * @note The 256-bin histogram and [0, 255] output range make this operation
+ * specific to 8-bit grayscale images.
  * @note An all-black input is copied to the output unchanged.
  */
 template<typename PixelType>
