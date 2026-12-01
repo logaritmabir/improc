@@ -8,8 +8,7 @@
  *
  * This file declares grayscale morphology operations: erosion, dilation,
  * opening, closing, morphological gradient, and top-/bottom-hat transforms.
- * The library currently explicitly instantiates these operations for
- * uint8_t images.
+ * Template implementations are provided by morph.tpp.
  */
 
 /**
@@ -19,8 +18,7 @@
  * defined by the kernel size. This operation shrinks white regions and expands
  * black regions in the image.
  *
- * @tparam PixelType Pixel data type; the library currently provides uint8_t
- * instantiations.
+ * @tparam PixelType Pixel data type.
  * @param input The source grayscale image (must have exactly 1 channel)
  * @param output The destination grayscale image where the eroded result is stored (must have
  * exactly 1 channel)
@@ -42,8 +40,7 @@ void erode(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
  * defined by the kernel size. This operation expands white regions and shrinks
  * black regions in the image.
  *
- * @tparam PixelType Pixel data type; the library currently provides uint8_t
- * instantiations.
+ * @tparam PixelType Pixel data type.
  * @param input The source grayscale image (must have exactly 1 channel)
  * @param output The destination grayscale image where the dilated result is stored (must have
  * exactly 1 channel)
@@ -65,8 +62,7 @@ void dilate(const Image<PixelType>& input, Image<PixelType>& output, size_t kern
  * and smooths the boundaries of larger bright regions while preserving the
  * overall shape of larger dark regions.
  *
- * @tparam PixelType Pixel data type; the library currently provides uint8_t
- * instantiations.
+ * @tparam PixelType Pixel data type.
  * @param input The source grayscale image (must have exactly 1 channel)
  * @param output The destination grayscale image where the result is stored (must have exactly 1
  * channel)
@@ -90,8 +86,7 @@ void open(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel
  * (holes) and fills gaps in the boundaries of regions while preserving the
  * overall shape of the image.
  *
- * @tparam PixelType Pixel data type; the library currently provides uint8_t
- * instantiations.
+ * @tparam PixelType Pixel data type.
  * @param input The source grayscale image (must have exactly 1 channel)
  * @param output The destination grayscale image where the result is stored (must have exactly 1
  * channel)
@@ -115,8 +110,7 @@ void close(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
  * It highlights the boundaries (edges) of objects in the image, producing
  * a result similar to a edge detection filter.
  *
- * @tparam PixelType Pixel data type; the library currently provides uint8_t
- * instantiations.
+ * @tparam PixelType Pixel data type.
  * @param input The source grayscale image (must have exactly 1 channel)
  * @param output The destination grayscale image where the gradient is stored (must have exactly 1
  * channel)
@@ -142,8 +136,7 @@ void morphologicalGradient(
  * the image by subtracting the opened image from the original. It is useful
  * for enhancing small features that would otherwise be lost during smoothing.
  *
- * @tparam PixelType Pixel data type; the library currently provides uint8_t
- * instantiations.
+ * @tparam PixelType Pixel data type.
  * @param input The source grayscale image (must have exactly 1 channel)
  * @param output The destination grayscale image where the result is stored (must have exactly 1
  * channel)
@@ -168,8 +161,7 @@ void topHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kern
  * the image by subtracting the original image from the closed image. It is
  * useful for enhancing small dark features that would otherwise be lost.
  *
- * @tparam PixelType Pixel data type; the library currently provides uint8_t
- * instantiations.
+ * @tparam PixelType Pixel data type.
  * @param input The source grayscale image (must have exactly 1 channel)
  * @param output The destination grayscale image where the result is stored (must have exactly 1
  * channel)
@@ -186,3 +178,5 @@ void topHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kern
  */
 template<typename PixelType>
 void bottomHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size);
+
+#include "morph.tpp"

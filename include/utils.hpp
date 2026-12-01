@@ -25,7 +25,7 @@
 template<typename ValueType> ValueType clamp(ValueType value, ValueType min, ValueType max);
 
 /**
- * @brief Requires that the provided dynamic kernel is square and has odd width.
+ * @brief Checks that the provided dynamic kernel is square and has odd width.
  *
  * The kernel must be non-empty, each row must have the same size as the number
  * of rows, and the width must be odd.
@@ -35,10 +35,10 @@ template<typename ValueType> ValueType clamp(ValueType value, ValueType min, Val
  * @throws std::invalid_argument If @p kernel is empty, not square, or has even width
  */
 template<typename ElementType>
-void requireSquareAndOddKernel(const std::vector<std::vector<ElementType>>& kernel);
+void checkSquareAndOddKernel(const std::vector<std::vector<ElementType>>& kernel);
 
 /**
- * @brief Requires that the provided fixed-size kernel has odd width.
+ * @brief Checks that the provided fixed-size kernel has odd width.
  *
  * A `std::array<std::array<ElementType, KernelSize>, KernelSize>` kernel is always square by
  * construction, so this overload validates only the odd-width requirement.
@@ -49,7 +49,7 @@ void requireSquareAndOddKernel(const std::vector<std::vector<ElementType>>& kern
  * @throws std::invalid_argument If @p KernelSize is even
  */
 template<typename ElementType, size_t KernelSize>
-void requireSquareAndOddKernel(
+void checkSquareAndOddKernel(
     const std::array<std::array<ElementType, KernelSize>, KernelSize>& kernel);
 
 /**
@@ -83,7 +83,7 @@ void checkMatchingSingleChannelImageMetadata(
     const Image<PixelType>& input, const Image<PixelType>& output);
 
 /**
- * @brief Requires that the provided kernel size is odd.
+ * @brief Checks that the provided kernel size is odd.
  *
  * This helper is intended for APIs that accept a kernel/window size and build
  * the kernel internally.
@@ -91,6 +91,6 @@ void checkMatchingSingleChannelImageMetadata(
  * @param kernelSize The kernel size to validate
  * @throws std::invalid_argument If @p kernelSize is even
  */
-void requireOddKernelSize(size_t kernelSize);
+void checkOddKernelSize(size_t kernelSize);
 
 #include "utils.tpp"

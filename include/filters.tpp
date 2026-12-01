@@ -12,7 +12,7 @@
 template<typename PixelType, typename KernelType, typename AccumulatorType = double>
 void convolve(const Image<PixelType>& input, Image<PixelType>& output,
     const std::vector<std::vector<KernelType>>& kernel) {
-    requireSquareAndOddKernel(kernel);
+    checkSquareAndOddKernel(kernel);
     checkMatchingImageMetadata(input, output);
 
     size_t kernelSize = kernel.size();
@@ -49,7 +49,7 @@ template<typename PixelType, typename KernelType, size_t KernelSize,
     typename AccumulatorType = double>
 void convolve(const Image<PixelType>& input, Image<PixelType>& output,
     const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel) {
-    requireSquareAndOddKernel(kernel);
+    checkSquareAndOddKernel(kernel);
     checkMatchingImageMetadata(input, output);
 
     int filterRadius = static_cast<int>(KernelSize / 2);
@@ -85,7 +85,7 @@ void medianFilter(const Image<PixelType>& input, Image<PixelType>& output, size_
     if (kernelSize <= 1)
         throw std::invalid_argument("Kernel size must be greater than 1 and odd");
 
-    requireOddKernelSize(kernelSize);
+    checkOddKernelSize(kernelSize);
     checkMatchingImageMetadata(input, output);
 
     int filterRadius = static_cast<int>(kernelSize / 2);

@@ -8,7 +8,7 @@ template<typename ValueType> ValueType clamp(ValueType value, ValueType min, Val
 }
 
 template<typename ElementType>
-void requireSquareAndOddKernel(const std::vector<std::vector<ElementType>>& kernel) {
+void checkSquareAndOddKernel(const std::vector<std::vector<ElementType>>& kernel) {
     if (kernel.empty()) {
         throw std::invalid_argument("Kernel cannot be empty");
     }
@@ -20,12 +20,12 @@ void requireSquareAndOddKernel(const std::vector<std::vector<ElementType>>& kern
         }
     }
 
-    requireOddKernelSize(kernelSize);
+    checkOddKernelSize(kernelSize);
 }
 
 template<typename ElementType, size_t KernelSize>
-void requireSquareAndOddKernel(const std::array<std::array<ElementType, KernelSize>, KernelSize>&) {
-    requireOddKernelSize(KernelSize);
+void checkSquareAndOddKernel(const std::array<std::array<ElementType, KernelSize>, KernelSize>&) {
+    checkOddKernelSize(KernelSize);
 }
 
 template<typename PixelType>

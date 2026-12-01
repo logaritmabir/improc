@@ -27,33 +27,33 @@ TEST_F(ClampTest, ClampUint8) {
     EXPECT_EQ(clamp<uint8_t>(255, 0, 255), 255);
 }
 
-TEST(UtilsValidationTest, RequireOddSizeAcceptsOddValues) {
-    EXPECT_NO_THROW(requireOddKernelSize(3));
-    EXPECT_NO_THROW(requireOddKernelSize(7));
+TEST(UtilsValidationTest, CheckOddSizeAcceptsOddValues) {
+    EXPECT_NO_THROW(checkOddKernelSize(3));
+    EXPECT_NO_THROW(checkOddKernelSize(7));
 }
 
-TEST(UtilsValidationTest, RequireOddSizeRejectsEvenValues) {
-    EXPECT_THROW(requireOddKernelSize(2), std::invalid_argument);
-    EXPECT_THROW(requireOddKernelSize(0), std::invalid_argument);
+TEST(UtilsValidationTest, CheckOddSizeRejectsEvenValues) {
+    EXPECT_THROW(checkOddKernelSize(2), std::invalid_argument);
+    EXPECT_THROW(checkOddKernelSize(0), std::invalid_argument);
 }
 
-TEST(UtilsValidationTest, RequireSquareAndOddKernelAcceptsSquareOddVectorKernel) {
+TEST(UtilsValidationTest, CheckSquareAndOddKernelAcceptsSquareOddVectorKernel) {
     const std::vector<std::vector<float>> kernel = {
         {1.0f, 2.0f, 1.0f}, {2.0f, 4.0f, 2.0f}, {1.0f, 2.0f, 1.0f}};
 
-    EXPECT_NO_THROW(requireSquareAndOddKernel(kernel));
+    EXPECT_NO_THROW(checkSquareAndOddKernel(kernel));
 }
 
-TEST(UtilsValidationTest, RequireSquareAndOddKernelRejectsNonSquareVectorKernel) {
+TEST(UtilsValidationTest, CheckSquareAndOddKernelRejectsNonSquareVectorKernel) {
     const std::vector<std::vector<float>> kernel = {{1.0f, 2.0f, 1.0f}, {2.0f, 4.0f}};
 
-    EXPECT_THROW(requireSquareAndOddKernel(kernel), std::invalid_argument);
+    EXPECT_THROW(checkSquareAndOddKernel(kernel), std::invalid_argument);
 }
 
-TEST(UtilsValidationTest, RequireSquareAndOddKernelRejectsEvenVectorKernel) {
+TEST(UtilsValidationTest, CheckSquareAndOddKernelRejectsEvenVectorKernel) {
     const std::vector<std::vector<float>> kernel = {{1.0f, 2.0f}, {2.0f, 1.0f}};
 
-    EXPECT_THROW(requireSquareAndOddKernel(kernel), std::invalid_argument);
+    EXPECT_THROW(checkSquareAndOddKernel(kernel), std::invalid_argument);
 }
 
 TEST(UtilsValidationTest, CheckMatchingImageMetadataAcceptsMatchingImages) {
