@@ -90,7 +90,7 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
     const KernelType* h_kernel, size_t h_kernelSize) {
     checkSingleChannelImage(d_input);
     checkMatchingImageMetadata(d_input, d_output);
-    requireOddKernelSize(h_kernelSize);
+    checkOddKernelSize(h_kernelSize);
 
     dim3 threads(16, 16);
     dim3 blocks(
@@ -112,7 +112,7 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
     const KernelType* h_kernel, size_t h_kernelSize, KernelType divisor) {
     checkSingleChannelImage(d_input);
     checkMatchingImageMetadata(d_input, d_output);
-    requireOddKernelSize(h_kernelSize);
+    checkOddKernelSize(h_kernelSize);
 
     if (divisor == KernelType{0}) {
         throw std::invalid_argument("Divisor must not be zero");
@@ -196,7 +196,7 @@ void medianFilter(
     const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, size_t kernelSize) {
     checkSingleChannelImage(d_input);
     checkMatchingImageMetadata(d_input, d_output);
-    requireOddKernelSize(kernelSize);
+    checkOddKernelSize(kernelSize);
 
     if (kernelSize <= 1) {
         throw std::invalid_argument("Kernel size must be greater than 1 and odd");

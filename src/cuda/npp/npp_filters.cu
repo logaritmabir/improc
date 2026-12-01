@@ -22,7 +22,7 @@ void convolution(const cuda::GpuImage<uint8_t>& d_input, cuda::GpuImage<uint8_t>
     const float* h_kernel, size_t h_kernelSize) {
     cuda::checkSingleChannelImage(d_input);
     cuda::checkMatchingImageMetadata(d_input, d_output);
-    cuda::requireOddKernelSize(h_kernelSize);
+    cuda::checkOddKernelSize(h_kernelSize);
 
     float* d_kernel = nullptr;
     CUDA_CHECK(cudaMalloc(

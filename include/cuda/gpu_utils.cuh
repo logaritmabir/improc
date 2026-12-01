@@ -27,12 +27,12 @@ template<typename ValueType>
 __device__ __forceinline__ ValueType clamp(ValueType value, ValueType min, ValueType max);
 
 /**
- * @brief Requires that the provided kernel size is odd.
+ * @brief Checks that the provided kernel size is odd.
  *
  * @param kernelSize The kernel size to validate
  * @throws std::invalid_argument If @p kernelSize is even
  */
-void requireOddKernelSize(size_t kernelSize);
+void checkOddKernelSize(size_t kernelSize);
 
 /**
  * @brief Checks that two images have matching metadata.

@@ -108,7 +108,7 @@ template<typename PixelType, typename KernelFunction>
 void launchMorphKernel(const GpuImage<PixelType>& input, GpuImage<PixelType>& output,
     size_t kernelSize, KernelFunction kernel) {
     checkSingleChannelImages(input, output);
-    requireOddKernelSize(kernelSize);
+    checkOddKernelSize(kernelSize);
 
     const size_t total = input.rows() * input.cols();
     const int threads = 256;
