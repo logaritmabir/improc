@@ -202,3 +202,11 @@ TEST_F(PointOpsTest, HistogramEqualizationRejectsMismatchedDimensions) {
 
     EXPECT_THROW(histogramEqualization(img1, output), std::invalid_argument);
 }
+
+TEST_F(PointOpsTest, HistogramEqualizationRejectsMultiChannelImages) {
+    Image<uint8_t> input(3, 3, 3);
+    input.fill(100);
+    Image<uint8_t> output(3, 3, 3);
+
+    EXPECT_THROW(histogramEqualization(input, output), std::invalid_argument);
+}

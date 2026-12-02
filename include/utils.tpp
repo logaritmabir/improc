@@ -36,16 +36,8 @@ void checkMatchingImageMetadata(const Image<PixelType>& first, const Image<Pixel
     }
 }
 
-template<typename PixelType>
-void checkMatchingSingleChannelImageMetadata(
-    const Image<PixelType>& input, const Image<PixelType>& output) {
-    if (input.channels() != 1) {
-        throw std::invalid_argument("Input image must be single-channel");
+template<typename PixelType> void checkSingleChannelImage(const Image<PixelType>& image) {
+    if (image.channels() != 1) {
+        throw std::invalid_argument("Image must be single-channel");
     }
-
-    if (output.channels() != 1) {
-        throw std::invalid_argument("Output image must be single-channel");
-    }
-
-    checkMatchingImageMetadata(input, output);
 }

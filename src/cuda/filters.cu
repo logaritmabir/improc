@@ -218,8 +218,8 @@ void medianFilter(
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void gaussianBlur(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, float sigma) {
-    if (sigma <= 0.0f) {
-        throw std::invalid_argument("Sigma must be greater than 0");
+    if (!std::isfinite(sigma) || sigma <= 0.0f) {
+        throw std::invalid_argument("Sigma must be finite and greater than 0");
     }
 
     const size_t kernelSize = static_cast<size_t>(static_cast<int>(std::ceil(sigma * 6.0f)) | 1);

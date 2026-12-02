@@ -117,10 +117,10 @@ void close(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
  * @param kernel_size The size of the square structuring element (must be odd, e.g., 3, 5, 7)
  *
  * @pre Input and output images must have the same dimensions and exactly one
- * channel. The output dimensions are not checked by this operation.
+ * channel.
  *
- * @throws std::invalid_argument If kernel_size is even or the input is not
- * single-channel
+ * @throws std::invalid_argument If kernel_size is even, image metadata differs,
+ * or either image is not single-channel
  *
  * @see dilate() for dilation operation
  * @see erode() for erosion operation
@@ -143,10 +143,10 @@ void morphologicalGradient(
  * @param kernel_size The size of the square structuring element (must be odd, e.g., 3, 5, 7)
  *
  * @pre Input and output images must have the same dimensions and exactly one
- * channel. The output dimensions are not checked by this operation.
+ * channel.
  *
- * @throws std::invalid_argument If kernel_size is even or the input is not
- * single-channel
+ * @throws std::invalid_argument If kernel_size is even, image metadata differs,
+ * or either image is not single-channel
  *
  * @see open() for the opening operation
  * @see bottomHat() for extracting dark features
@@ -168,10 +168,10 @@ void topHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kern
  * @param kernel_size The size of the square structuring element (must be odd, e.g., 3, 5, 7)
  *
  * @pre Input and output images must have the same dimensions and exactly one
- * channel. The output dimensions are not checked by this operation.
+ * channel.
  *
- * @throws std::invalid_argument If kernel_size is even or the input is not
- * single-channel
+ * @throws std::invalid_argument If kernel_size is even, image metadata differs,
+ * or either image is not single-channel
  *
  * @see close() for the closing operation
  * @see topHat() for extracting bright features

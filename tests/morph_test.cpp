@@ -121,6 +121,21 @@ TEST_F(MorphTest, DilateMultiChannelOutput) {
     EXPECT_THROW(dilate(img, output, 3), std::invalid_argument);
 }
 
+TEST_F(MorphTest, MorphologicalGradientRejectsMismatchedOutputMetadata) {
+    Image<uint8_t> output(2, 2, 1);
+    EXPECT_THROW(morphologicalGradient(img, output, 3), std::invalid_argument);
+}
+
+TEST_F(MorphTest, TopHatRejectsMismatchedOutputMetadata) {
+    Image<uint8_t> output(2, 2, 1);
+    EXPECT_THROW(topHat(img, output, 3), std::invalid_argument);
+}
+
+TEST_F(MorphTest, BottomHatRejectsMismatchedOutputMetadata) {
+    Image<uint8_t> output(2, 2, 1);
+    EXPECT_THROW(bottomHat(img, output, 3), std::invalid_argument);
+}
+
 TEST_F(MorphTest, ErodeLargerKernel) {
     Image<uint8_t> largerImg(5, 5, 1);
     largerImg.fill(100);

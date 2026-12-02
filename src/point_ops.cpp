@@ -13,6 +13,8 @@
 #include "utils.hpp"
 
 void histogramEqualization(const Image<uint8_t>& input, Image<uint8_t>& output) {
+    checkSingleChannelImage(input);
+    checkSingleChannelImage(output);
     checkMatchingImageMetadata(input, output);
 
     int cols = static_cast<int>(input.cols());

@@ -67,20 +67,13 @@ template<typename PixelType>
 void checkMatchingImageMetadata(const Image<PixelType>& first, const Image<PixelType>& second);
 
 /**
- * @brief Requires two matching single-channel images.
- *
- * Checks that both images have exactly one channel and that their metadata
- * matches.
+ * @brief Checks that an image has exactly one channel.
  *
  * @tparam PixelType The data type of the image pixels
- * @param input Source image to validate
- * @param output Destination image to validate
- * @throws std::invalid_argument If either image is not single-channel or
- * their metadata differs
+ * @param image Image to validate
+ * @throws std::invalid_argument If @p image is not single-channel
  */
-template<typename PixelType>
-void checkMatchingSingleChannelImageMetadata(
-    const Image<PixelType>& input, const Image<PixelType>& output);
+template<typename PixelType> void checkSingleChannelImage(const Image<PixelType>& image);
 
 /**
  * @brief Checks that the provided kernel size is odd.

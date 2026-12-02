@@ -8,8 +8,9 @@
 template<typename PixelType>
 void erode(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
     checkOddKernelSize(kernel_size);
-
-    checkMatchingSingleChannelImageMetadata(input, output);
+    checkSingleChannelImage(input);
+    checkSingleChannelImage(output);
+    checkMatchingImageMetadata(input, output);
 
     int filterRadius = static_cast<int>(kernel_size / 2);
     int cols = static_cast<int>(input.cols());
@@ -17,8 +18,7 @@ void erode(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
 
     for (int r = 0; r < rows; ++r) {
         for (int c = 0; c < cols; ++c) {
-            PixelType minVal = std::numeric_limits<PixelType>::max();
-
+            PixelType minVal = input(r, c, 0);
             for (int i = -filterRadius; i <= filterRadius; ++i) {
                 for (int j = -filterRadius; j <= filterRadius; ++j) {
                     int neighborRow = r + i;
@@ -31,7 +31,6 @@ void erode(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
                     }
                 }
             }
-
             output(r, c, 0) = minVal;
         }
     }
@@ -40,8 +39,9 @@ void erode(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
 template<typename PixelType>
 void dilate(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
     checkOddKernelSize(kernel_size);
-
-    checkMatchingSingleChannelImageMetadata(input, output);
+    checkSingleChannelImage(input);
+    checkSingleChannelImage(output);
+    checkMatchingImageMetadata(input, output);
 
     int filterRadius = static_cast<int>(kernel_size / 2);
     int cols = static_cast<int>(input.cols());
@@ -49,7 +49,7 @@ void dilate(const Image<PixelType>& input, Image<PixelType>& output, size_t kern
 
     for (int r = 0; r < rows; ++r) {
         for (int c = 0; c < cols; ++c) {
-            PixelType maxVal = std::numeric_limits<PixelType>::min();
+            PixelType maxVal = input(r, c, 0);
             for (int i = -filterRadius; i <= filterRadius; ++i) {
                 for (int j = -filterRadius; j <= filterRadius; ++j) {
                     int neighborRow = r + i;
@@ -62,7 +62,6 @@ void dilate(const Image<PixelType>& input, Image<PixelType>& output, size_t kern
                     }
                 }
             }
-
             output(r, c, 0) = maxVal;
         }
     }
@@ -85,6 +84,10 @@ void close(const Image<PixelType>& input, Image<PixelType>& output, size_t kerne
 template<typename PixelType>
 void morphologicalGradient(
     const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
+    checkSingleChannelImage(input);
+    checkSingleChannelImage(output);
+    checkMatchingImageMetadata(input, output);
+
     Image<PixelType> dilated(input.rows(), input.cols(), input.channels());
     Image<PixelType> eroded(input.rows(), input.cols(), input.channels());
 
@@ -103,6 +106,10 @@ void morphologicalGradient(
 
 template<typename PixelType>
 void topHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
+    checkSingleChannelImage(input);
+    checkSingleChannelImage(output);
+    checkMatchingImageMetadata(input, output);
+
     Image<PixelType> opened(input.rows(), input.cols(), input.channels());
     open(input, opened, kernel_size);
 
@@ -118,6 +125,10 @@ void topHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kern
 
 template<typename PixelType>
 void bottomHat(const Image<PixelType>& input, Image<PixelType>& output, size_t kernel_size) {
+    checkSingleChannelImage(input);
+    checkSingleChannelImage(output);
+    checkMatchingImageMetadata(input, output);
+
     Image<PixelType> closed(input.rows(), input.cols(), input.channels());
     close(input, closed, kernel_size);
 

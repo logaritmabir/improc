@@ -77,6 +77,7 @@ template<typename PixelType> class GpuImage {
      * Does NOT copy pixel data - use upload() to transfer data.
      *
      * @param img Source CPU-side Image to copy dimensions from
+     * @throws std::invalid_argument If @p img is empty
      * @throws std::runtime_error If CUDA memory allocation fails
      */
     explicit GpuImage(const Image<PixelType>& img);

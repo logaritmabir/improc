@@ -164,7 +164,7 @@ void medianFilter(
  * @param d_input Source image on the GPU
  * @param d_output Destination image on the GPU
  * @param sigma Standard deviation used to build the Gaussian kernel
- * @throws std::invalid_argument If @p sigma is not positive, image
+ * @throws std::invalid_argument If @p sigma is non-finite or not positive, image
  * metadata differs, or the input is not single-channel
  * @throws std::runtime_error If a CUDA operation fails
  */
