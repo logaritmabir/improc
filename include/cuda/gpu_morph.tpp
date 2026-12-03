@@ -1,5 +1,7 @@
+#pragma once
+
 /**
- * @file morph.cu
+ * @file gpu_morph.tpp
  * @brief Implementation of GPU-accelerated morphological image operations.
  *
  * This file contains CUDA kernel implementations for morphological operations
@@ -7,14 +9,11 @@
  * and top/bottom-hat transformations. All operations are optimized for
  * GPU execution on single-channel images.
  *
- * @see morph.cuh for the function declarations and detailed documentation
+ * @see gpu_morph.cuh for the function declarations and detailed documentation
  * @note All morphological operations check single-channel (grayscale) GPU images
  */
 
-#include "cuda/morph.cuh"
 #include "cuda/gpu_utils.cuh"
-
-#include <stdexcept>
 
 namespace cuda {
 template<typename PixelType>
@@ -184,18 +183,4 @@ void bottomHat(
     subtractImages(closed, d_input, d_output);
 }
 
-template void erode(
-    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
-template void dilate(
-    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
-template void open(
-    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
-template void close(
-    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
-template void morphologicalGradient(
-    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
-template void topHat(
-    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
-template void bottomHat(
-    const GpuImage<uint8_t>& d_input, GpuImage<uint8_t>& d_output, size_t kernelSize);
 } // namespace cuda

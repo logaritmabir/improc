@@ -87,7 +87,7 @@
 #ifdef BUILD_WITH_CUDA
 #include "cuda/gpu_image.cuh"
 #include "cuda/filters.cuh"
-#include "cuda/morph.cuh"
+#include "cuda/gpu_morph.cuh"
 #include "cuda/npp/npp_filters.cuh"
 #endif
 #include "point_ops.hpp"

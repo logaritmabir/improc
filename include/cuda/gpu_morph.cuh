@@ -1,13 +1,12 @@
 #pragma once
 
 /**
- * @file morph.cuh
+ * @file gpu_morph.cuh
  * @brief CUDA morphological image operations.
  *
  * Declares erosion, dilation, and higher-level morphology routines for
  * single-channel @ref cuda::GpuImage data.
- * The compiled operations are currently explicitly instantiated for uint8_t
- * images.
+ * Template implementations are provided by gpu_morph.tpp.
  */
 
 #include "cuda/gpu_image.cuh"
@@ -114,3 +113,5 @@ template<typename PixelType>
 void bottomHat(
     const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, size_t kernelSize);
 } // namespace cuda
+
+#include "cuda/gpu_morph.tpp"

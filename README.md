@@ -18,10 +18,10 @@
 ## CUDA notes
 
 - Build CUDA support with `make BUILD_WITH_CUDA=1`
-- The current CUDA implementations are explicitly instantiated for `uint8_t`
+- The CUDA filter wrappers are explicitly instantiated for `uint8_t`
 - CUDA morphology requires single-channel images
 - The CUDA median filter currently supports kernels up to `15x15`
-- CUDA support lives in [include/cuda/filters.cuh](/home/ben/improc/include/cuda/filters.cuh), [include/cuda/morph.cuh](/home/ben/improc/include/cuda/morph.cuh), [src/cuda/filters.cu](/home/ben/improc/src/cuda/filters.cu), and [src/cuda/morph.cu](/home/ben/improc/src/cuda/morph.cu)
+- CUDA support lives in [include/cuda/filters.cuh](/home/ben/improc/include/cuda/filters.cuh), [include/cuda/gpu_morph.cuh](/home/ben/improc/include/cuda/gpu_morph.cuh), [include/cuda/gpu_morph.tpp](/home/ben/improc/include/cuda/gpu_morph.tpp), and [src/cuda/filters.cu](/home/ben/improc/src/cuda/filters.cu)
 
 ## Build
 
@@ -68,7 +68,8 @@ include/
     gpu_image.tpp
     gpu_utils.cuh
     filters.cuh
-    morph.cuh
+    gpu_morph.cuh
+    gpu_morph.tpp
 src/
   filters.cpp
   morph.cpp
@@ -126,7 +127,7 @@ integral.
 ```cpp
 #include "cuda/filters.cuh"
 #include "cuda/gpu_image.cuh"
-#include "cuda/morph.cuh"
+#include "cuda/gpu_morph.cuh"
 
 Image<uint8_t> input;
 readPNM("images/sampleGRAY.pgm", input, PNMFormat::P5);
