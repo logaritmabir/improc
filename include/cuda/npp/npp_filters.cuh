@@ -12,6 +12,7 @@
 #include "cuda/gpu_image.cuh"
 #include "cuda/gpu_utils.cuh"
 
+namespace cuda {
 namespace npp {
 /**
  * @brief Applies an NPP convolution to a single-channel 8-bit GPU image.
@@ -29,3 +30,4 @@ namespace npp {
 void convolution(const cuda::GpuImage<uint8_t>& d_input, cuda::GpuImage<uint8_t>& d_output,
     const float* h_kernel, size_t h_kernelSize);
 } // namespace npp
+} // namespace cuda

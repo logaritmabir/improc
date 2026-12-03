@@ -89,6 +89,7 @@ template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
     const KernelType* h_kernel, size_t h_kernelSize) {
     checkSingleChannelImage(d_input);
+    checkSingleChannelImage(d_output);
     checkMatchingImageMetadata(d_input, d_output);
     checkOddKernelSize(h_kernelSize);
 
@@ -111,6 +112,7 @@ template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
     const KernelType* h_kernel, size_t h_kernelSize, KernelType divisor) {
     checkSingleChannelImage(d_input);
+    checkSingleChannelImage(d_output);
     checkMatchingImageMetadata(d_input, d_output);
     checkOddKernelSize(h_kernelSize);
 
@@ -195,6 +197,7 @@ template<typename PixelType>
 void medianFilter(
     const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, size_t kernelSize) {
     checkSingleChannelImage(d_input);
+    checkSingleChannelImage(d_output);
     checkMatchingImageMetadata(d_input, d_output);
     checkOddKernelSize(kernelSize);
 
@@ -256,8 +259,9 @@ template<typename PixelType, typename KernelType, typename AccumulatorType>
 void sobelFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output) {
     static_assert(std::is_same<PixelType, uint8_t>::value,
         "CUDA sobelFilter is currently instantiated for uint8_t only");
-    checkMatchingImageMetadata(d_input, d_output);
     checkSingleChannelImage(d_input);
+    checkSingleChannelImage(d_output);
+    checkMatchingImageMetadata(d_input, d_output);
 
     static const std::array<KernelType, 9> gx = {KernelType{-1.0}, KernelType{0.0}, KernelType{1.0},
         KernelType{-2.0}, KernelType{0.0}, KernelType{2.0}, KernelType{-1.0}, KernelType{0.0},

@@ -17,7 +17,6 @@
 #include <stdexcept>
 
 namespace cuda {
-namespace {
 template<typename PixelType>
 __global__ void erosionKernel(const PixelType* input, PixelType* output, size_t rows, size_t cols,
     size_t stride, size_t kernelSize) {
@@ -96,18 +95,12 @@ __global__ void subtractKernel(const PixelType* left, const PixelType* right, Pi
         left[linearIndex2D(stride, row, col)] - right[linearIndex2D(stride, row, col)]);
 }
 
-template<typename PixelType>
-void checkSingleChannelImages(const GpuImage<PixelType>& input, const GpuImage<PixelType>& output) {
-    checkMatchingImageMetadata(input, output);
-    if (input.channels() != 1 || output.channels() != 1) {
-        throw std::invalid_argument("Morphological CUDA operations check single-channel images");
-    }
-}
-
 template<typename PixelType, typename KernelFunction>
 void launchMorphKernel(const GpuImage<PixelType>& input, GpuImage<PixelType>& output,
     size_t kernelSize, KernelFunction kernel) {
-    checkSingleChannelImages(input, output);
+    checkSingleChannelImage(input);
+    checkSingleChannelImage(output);
+    checkMatchingImageMetadata(input, output);
     checkOddKernelSize(kernelSize);
 
     const size_t total = input.rows() * input.cols();
@@ -124,8 +117,11 @@ void launchMorphKernel(const GpuImage<PixelType>& input, GpuImage<PixelType>& ou
 template<typename PixelType>
 void subtractImages(const GpuImage<PixelType>& left, const GpuImage<PixelType>& right,
     GpuImage<PixelType>& output) {
-    checkSingleChannelImages(left, output);
-    checkSingleChannelImages(right, output);
+    checkSingleChannelImage(left);
+    checkSingleChannelImage(right);
+    checkSingleChannelImage(output);
+    checkMatchingImageMetadata(left, output);
+    checkMatchingImageMetadata(right, output);
 
     const size_t total = left.rows() * left.cols();
     const int threads = 256;
@@ -137,7 +133,6 @@ void subtractImages(const GpuImage<PixelType>& left, const GpuImage<PixelType>& 
     CUDA_CHECK(cudaGetLastError());
     CUDA_CHECK(cudaDeviceSynchronize());
 }
-} // namespace
 
 template<typename PixelType>
 void erode(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, size_t kernelSize) {

@@ -185,7 +185,7 @@ int main() {
     cuda::GpuImage<uint8_t> d_npp_output(h_npp_convolution_img);
     d_npp_input.upload(h_npp_convolution_img);
 
-    npp::convolution(d_npp_input, d_npp_output, h_kernel, 3);
+    cuda::npp::convolution(d_npp_input, d_npp_output, h_kernel, 3);
     d_npp_output.download(h_npp_convolution_img);
 
 #endif

@@ -16,13 +16,14 @@
 #include <stdexcept>
 #include <string>
 
-// relocate npp namespace under cuda namespace MAYBE!!!!!
+namespace cuda {
 namespace npp {
 void convolution(const cuda::GpuImage<uint8_t>& d_input, cuda::GpuImage<uint8_t>& d_output,
     const float* h_kernel, size_t h_kernelSize) {
-    cuda::checkSingleChannelImage(d_input);
-    cuda::checkMatchingImageMetadata(d_input, d_output);
-    cuda::checkOddKernelSize(h_kernelSize);
+    checkSingleChannelImage(d_input);
+    checkSingleChannelImage(d_output);
+    checkMatchingImageMetadata(d_input, d_output);
+    checkOddKernelSize(h_kernelSize);
 
     float* d_kernel = nullptr;
     CUDA_CHECK(cudaMalloc(
@@ -49,3 +50,4 @@ void convolution(const cuda::GpuImage<uint8_t>& d_input, cuda::GpuImage<uint8_t>
     CUDA_CHECK(cudaDeviceSynchronize());
 }
 } // namespace npp
+} // namespace cuda
