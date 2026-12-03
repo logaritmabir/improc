@@ -1,7 +1,7 @@
 #pragma once
 
 /**
- * @file filters.cuh
+ * @file gpu_filters.cuh
  * @brief CUDA image filtering primitives and convenience wrappers.
  *
  * Declares convolution-based CUDA kernels together with host-side wrappers for

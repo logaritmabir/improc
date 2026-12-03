@@ -1,5 +1,5 @@
 /**
- * @file filters.cu
+ * @file gpu_filters.cu
  * @brief Implementation of CUDA-accelerated image filtering operations.
  *
  * This file contains CUDA kernel implementations and host-side wrappers for
@@ -7,12 +7,12 @@
  * detection, sharpening, Laplacian, and median filtering. Operations use
  * device global memory.
  *
- * @see filters.cuh for the function declarations and detailed documentation
+ * @see gpu_filters.cuh for the function declarations and detailed documentation
  * @note The library currently explicitly instantiates the public wrappers for
  * uint8_t images.
  */
 
-#include "cuda/filters.cuh"
+#include "cuda/gpu_filters.cuh"
 #include "cuda/gpu_utils.cuh"
 
 #include <array>

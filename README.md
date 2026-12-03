@@ -21,7 +21,7 @@
 - The CUDA filter wrappers are explicitly instantiated for `uint8_t`
 - CUDA morphology requires single-channel images
 - The CUDA median filter currently supports kernels up to `15x15`
-- CUDA support lives in [include/cuda/filters.cuh](/home/ben/improc/include/cuda/filters.cuh), [include/cuda/gpu_morph.cuh](/home/ben/improc/include/cuda/gpu_morph.cuh), [include/cuda/gpu_morph.tpp](/home/ben/improc/include/cuda/gpu_morph.tpp), and [src/cuda/filters.cu](/home/ben/improc/src/cuda/filters.cu)
+- CUDA support lives in [include/cuda/gpu_filters.cuh](/home/ben/improc/include/cuda/gpu_filters.cuh), [include/cuda/gpu_morph.cuh](/home/ben/improc/include/cuda/gpu_morph.cuh), [include/cuda/gpu_morph.tpp](/home/ben/improc/include/cuda/gpu_morph.tpp), and [src/cuda/gpu_filters.cu](/home/ben/improc/src/cuda/gpu_filters.cu)
 
 ## Build
 
@@ -67,7 +67,7 @@ include/
     gpu_image.cuh
     gpu_image.tpp
     gpu_utils.cuh
-    filters.cuh
+    gpu_filters.cuh
     gpu_morph.cuh
     gpu_morph.tpp
 src/
@@ -79,7 +79,7 @@ src/
   main.cpp
   cuda/
     gpu_utils.cu
-    filters.cu
+    gpu_filters.cu
     morph.cu
 tests/
 images/
@@ -125,7 +125,7 @@ integral.
 ## Minimal CUDA example
 
 ```cpp
-#include "cuda/filters.cuh"
+#include "cuda/gpu_filters.cuh"
 #include "cuda/gpu_image.cuh"
 #include "cuda/gpu_morph.cuh"
 

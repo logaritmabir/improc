@@ -33,7 +33,7 @@
  * @subsection cuda CUDA Example
  * @code
  * #include "cuda/gpu_image.cuh"
- * #include "cuda/filters.cuh"
+ * #include "cuda/gpu_filters.cuh"
  * #include "pnm_funcs.hpp"
  *
  * Image<uint8_t> img;
@@ -86,7 +86,7 @@
 #include "filters.hpp"
 #ifdef BUILD_WITH_CUDA
 #include "cuda/gpu_image.cuh"
-#include "cuda/filters.cuh"
+#include "cuda/gpu_filters.cuh"
 #include "cuda/gpu_morph.cuh"
 #include "cuda/npp/npp_filters.cuh"
 #endif
