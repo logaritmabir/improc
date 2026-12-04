@@ -67,7 +67,7 @@ all: $(BIN_DIR)/$(TARGET_NAME)
 
 ifeq ($(BUILD_WITH_CUDA),1)
 $(BIN_DIR)/$(TARGET_NAME): $(CXX_OBJS_NO_MAIN) $(CUDA_OBJS) $(CXX_MAIN_OBJ) | $(BIN_DIR)
-	$(NVCC) $(CXXFLAGS) $^ -o $@ $(CUDA_LDLIBS)
+	$(NVCC) $(NVCCFLAGS) $^ -o $@ $(CUDA_LDLIBS)
 else
 $(BIN_DIR)/$(TARGET_NAME): $(CXX_OBJS_NO_MAIN) $(CXX_MAIN_OBJ) | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@
@@ -80,7 +80,7 @@ test: $(BIN_DIR)/$(TEST_TARGET_NAME)
 
 ifeq ($(BUILD_WITH_CUDA),1)
 $(BIN_DIR)/$(TEST_TARGET_NAME): $(CXX_TEST_OBJS) $(CXX_OBJS_NO_MAIN) $(CUDA_OBJS) | $(BIN_DIR)
-	$(NVCC) $(CXXFLAGS) $^ -o $@ $(CUDA_LDLIBS) $(GTEST_LDLIBS)
+	$(NVCC) $(NVCCFLAGS) $^ -o $@ $(CUDA_LDLIBS) $(GTEST_LDLIBS)
 else
 $(BIN_DIR)/$(TEST_TARGET_NAME): $(CXX_TEST_OBJS) $(CXX_OBJS_NO_MAIN) | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS) $^ -o $@ $(GTEST_LDLIBS)
@@ -93,7 +93,7 @@ $(OBJ_DIR)/%.o: $(SRC_DIR)/%.cpp
 $(OBJ_DIR)/main.o: $(SRC_DIR)/main.cpp
 	mkdir -p $(dir $@)
 ifeq ($(BUILD_WITH_CUDA),1)
-	$(NVCC) $(NVCCFLAGS) -c $< -o $@
+	$(NVCC) -x cu $(NVCCFLAGS) -c $< -o $@
 else
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 endif

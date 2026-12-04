@@ -7,8 +7,7 @@
  * Declares convolution-based CUDA kernels together with host-side wrappers for
  * common spatial filters such as Gaussian blur, Sobel, sharpening, Laplacian,
  * and median filtering on @ref cuda::GpuImage data.
- * The compiled host-side wrappers are currently explicitly instantiated for
- * uint8_t images.
+ * Template implementations are provided by gpu_filters.tpp.
  */
 
 #include "cuda/gpu_image.cuh"
@@ -231,3 +230,5 @@ void sharpeningFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void laplacianFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output);
 } // namespace cuda
+
+#include "cuda/gpu_filters.tpp"

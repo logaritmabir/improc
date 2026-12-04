@@ -1,5 +1,5 @@
 /**
- * @file gpu_filters.cu
+ * @file gpu_filters.tpp
  * @brief Implementation of CUDA-accelerated image filtering operations.
  *
  * This file contains CUDA kernel implementations and host-side wrappers for
@@ -8,11 +8,10 @@
  * device global memory.
  *
  * @see gpu_filters.cuh for the function declarations and detailed documentation
- * @note The library currently explicitly instantiates the public wrappers for
- * uint8_t images.
  */
 
-#include "cuda/gpu_filters.cuh"
+#pragma once
+
 #include "cuda/gpu_utils.cuh"
 
 #include <array>
@@ -311,27 +310,4 @@ void laplacianFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_
     convolve<PixelType, KernelType, AccumulatorType>(d_input, d_output, kernel.data(), 3);
 }
 
-template void convolve<uint8_t, float, float>(const GpuImage<uint8_t>& input,
-    GpuImage<uint8_t>& output, const float* kernel, size_t kernelSize);
-template void convolve<uint8_t, uint8_t, float>(const GpuImage<uint8_t>& input,
-    GpuImage<uint8_t>& output, const uint8_t* kernel, size_t kernelSize, uint8_t divisor);
-template void convolve<uint8_t, uint8_t, uint32_t>(const GpuImage<uint8_t>& input,
-    GpuImage<uint8_t>& output, const uint8_t* kernel, size_t kernelSize, uint8_t divisor);
-template void convolve<uint8_t, float, float>(const GpuImage<uint8_t>& input,
-    GpuImage<uint8_t>& output, const std::vector<float>& kernel, size_t kernelSize);
-template void convolve<uint8_t, uint8_t, float>(const GpuImage<uint8_t>& input,
-    GpuImage<uint8_t>& output, const std::vector<uint8_t>& kernel, size_t kernelSize,
-    uint8_t divisor);
-template void medianFilter(
-    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output, size_t kernelSize);
-template void gaussianBlur<uint8_t, float, float>(
-    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output, float sigma);
-template void gaussianBlur<uint8_t, float, float>(
-    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output);
-template void sobelFilter<uint8_t, float, float>(
-    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output);
-template void sharpeningFilter<uint8_t, float, float>(
-    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output);
-template void laplacianFilter<uint8_t, float, float>(
-    const GpuImage<uint8_t>& input, GpuImage<uint8_t>& output);
 } // namespace cuda

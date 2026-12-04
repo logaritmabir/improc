@@ -18,10 +18,10 @@
 ## CUDA notes
 
 - Build CUDA support with `make BUILD_WITH_CUDA=1`
-- The CUDA filter wrappers are explicitly instantiated for `uint8_t`
+- CUDA Sobel currently supports `uint8_t` images only
 - CUDA morphology requires single-channel images
 - The CUDA median filter currently supports kernels up to `15x15`
-- CUDA support lives in [include/cuda/gpu_filters.cuh](/home/ben/improc/include/cuda/gpu_filters.cuh), [include/cuda/gpu_morph.cuh](/home/ben/improc/include/cuda/gpu_morph.cuh), [include/cuda/gpu_morph.tpp](/home/ben/improc/include/cuda/gpu_morph.tpp), and [src/cuda/gpu_filters.cu](/home/ben/improc/src/cuda/gpu_filters.cu)
+- CUDA support lives in [include/cuda/gpu_filters.cuh](/home/ben/improc/include/cuda/gpu_filters.cuh), [include/cuda/gpu_filters.tpp](/home/ben/improc/include/cuda/gpu_filters.tpp), [include/cuda/gpu_morph.cuh](/home/ben/improc/include/cuda/gpu_morph.cuh), and [include/cuda/gpu_morph.tpp](/home/ben/improc/include/cuda/gpu_morph.tpp)
 
 ## Build
 
@@ -68,6 +68,7 @@ include/
     gpu_image.tpp
     gpu_utils.cuh
     gpu_filters.cuh
+    gpu_filters.tpp
     gpu_morph.cuh
     gpu_morph.tpp
 src/
@@ -79,8 +80,6 @@ src/
   main.cpp
   cuda/
     gpu_utils.cu
-    gpu_filters.cu
-    morph.cu
 tests/
 images/
 Makefile
