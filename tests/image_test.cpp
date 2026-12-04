@@ -219,7 +219,8 @@ TEST_F(ImageTest, MoveAssignmentSelf) {
     Image<uint8_t> img1(3, 3, 1);
     img1.fill(55);
 
-    img1 = std::move(img1);
+    Image<uint8_t>& self = img1;
+    img1 = std::move(self);
     EXPECT_EQ(img1.rows(), 3u);
     EXPECT_EQ(img1.cols(), 3u);
 }
