@@ -9,7 +9,7 @@
 
 #include "utils.hpp"
 
-template<typename PixelType, typename KernelType, typename AccumulatorType = double>
+template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const Image<PixelType>& input, Image<PixelType>& output,
     const std::vector<std::vector<KernelType>>& kernel) {
     checkSquareAndOddKernel(kernel);
@@ -45,8 +45,7 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
     }
 }
 
-template<typename PixelType, typename KernelType, size_t KernelSize,
-    typename AccumulatorType = double>
+template<typename PixelType, typename KernelType, size_t KernelSize, typename AccumulatorType>
 void convolve(const Image<PixelType>& input, Image<PixelType>& output,
     const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel) {
     checkSquareAndOddKernel(kernel);

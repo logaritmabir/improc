@@ -4,6 +4,7 @@ TabWidth: 4
 UseTab: Never
 ColumnLimit: 100
 BreakBeforeBraces: Attach
+AlignAfterOpenBracket: DontAlign
 BinPackParameters: true
 BinPackArguments: true
 PointerAlignment: Left
