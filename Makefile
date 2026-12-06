@@ -59,7 +59,7 @@ endif
 
 ALL_DEPS = $(CXX_OBJS_NO_MAIN:.o=.d) $(CXX_MAIN_OBJ:.o=.d) $(CXX_TEST_OBJS:.o=.d) $(CUDA_OBJS:.o=.d)
 
-.PHONY: default all test static_lib static_analysis install help clean
+.PHONY: default all test static_lib static_analysis dynamic_analysis install help clean
 
 default: all
 
@@ -126,12 +126,16 @@ static_analysis:
 	cppcheck --version
 	cppcheck --enable=warning --error-exitcode=1 --inconclusive --std=c++11 -UBUILD_WITH_CUDA -I $(INCLUDE_DIR) $(SRC_DIR) 
 
+dynamic_analysis: $(BIN_DIR)/$(TEST_TARGET_NAME)
+	valgrind --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=definite,possible --error-exitcode=1 $(BIN_DIR)/$(TEST_TARGET_NAME)
+
 help:
 	@echo "Targets:"
 	@echo "  all              Build the improc executable (default)"
 	@echo "  test             Build the test binary"
 	@echo "  static_lib       Build static library libimproc.a"
 	@echo "  static_analysis  Run cppcheck on src/ and tests/"
+	@echo "  dynamic_analysis Run tests with Valgrind Memcheck"
 	@echo "  clean            Remove build outputs"
 	@echo "  help             Show this message"
 

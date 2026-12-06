@@ -18,8 +18,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y g++
-          sudo apt install -y cppcheck
+          sudo apt-get install -y g++ cppcheck valgrind
 
       - name: Build
         run: make BUILD_WITH_CUDA=0
@@ -29,6 +28,9 @@ jobs:
 
       - name: Run tests
         run: ./bin/test
+
+      - name: Dynamic analysis
+        run: make dynamic_analysis BUILD_WITH_CUDA=0
       
       - name: Static analysis
         run: make static_analysis
