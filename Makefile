@@ -127,6 +127,7 @@ static_analysis:
 	cppcheck --enable=warning --error-exitcode=1 --inconclusive --std=c++11 -UBUILD_WITH_CUDA -I $(INCLUDE_DIR) $(SRC_DIR) 
 
 dynamic_analysis: $(BIN_DIR)/$(TEST_TARGET_NAME)
+	valgrind --version
 	valgrind --leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=definite,possible --error-exitcode=1 $(BIN_DIR)/$(TEST_TARGET_NAME)
 
 help:
