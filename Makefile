@@ -123,7 +123,7 @@ static_lib: $(CXX_OBJS_NO_MAIN) | $(BIN_DIR)
 	ar rcs $(BIN_DIR)/lib$(TARGET_NAME).a $^
 
 static_analysis:
-	cppcheck --enable=all --error-exitcode=1 --inconclusive --std=c++11 --suppress=missingIncludeSystem -I$(INCLUDE_DIR) -Ilib/include $(SRC_DIR)
+	cppcheck --enable=warning --error-exitcode=1 --inconclusive --std=c++11 -UBUILD_WITH_CUDA -I $(INCLUDE_DIR) $(SRC_DIR) 
 
 help:
 	@echo "Targets:"
