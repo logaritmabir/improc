@@ -143,11 +143,15 @@ void gaussianBlur(const Image<PixelType>& input, Image<PixelType>& output);
  * using two 3x3 kernels (Gx for horizontal, Gy for vertical).
  * The gradient magnitude is: sqrt(Gx^2 + Gy^2)
  *
- * @tparam PixelType The pixel data type (typically uint8_t)
+ * @tparam PixelType The pixel data type
  * @param input Source image; each channel is processed independently
  * @param output Destination image for edge result (must have matching
  * dimensions, channels, and stride)
+ * @param maxIntensity Maximum value for the output gradient magnitude
+ * @pre @p maxIntensity must be non-negative
  * @throws std::invalid_argument if input and output metadata don't match
+ *
+ * @note Output magnitudes are clamped to [0, @p maxIntensity].
  *
  * @note For conventional edge detection, apply to grayscale images.
  * @note The Sobel kernels used are:
@@ -158,7 +162,7 @@ void gaussianBlur(const Image<PixelType>& input, Image<PixelType>& output);
  * @see rgbToGrayscale() in image_conversion.hpp to convert color images to grayscale
  */
 template<typename PixelType>
-void sobelFilter(const Image<PixelType>& input, Image<PixelType>& output);
+void sobelFilter(const Image<PixelType>& input, Image<PixelType>& output, PixelType maxIntensity);
 
 /**
  * @brief Applies a sharpening filter to enhance image details.

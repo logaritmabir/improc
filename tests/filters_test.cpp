@@ -151,7 +151,7 @@ TEST_F(FiltersTest, GaussianBlurInvalidSigma) {
 
 TEST_F(FiltersTest, SobelFilter) {
     Image<uint8_t> output(3, 3, 1);
-    sobelFilter(img, output);
+    sobelFilter(img, output, uint8_t{255});
 
     EXPECT_EQ(output.rows(), img.rows());
     EXPECT_EQ(output.cols(), img.cols());
@@ -171,12 +171,25 @@ TEST_F(FiltersTest, SobelFilterDetectsVerticalEdge) {
     edgeImg(2, 1, 0) = 0;
     edgeImg(2, 2, 0) = 255;
 
-    sobelFilter(edgeImg, output);
+    sobelFilter(edgeImg, output, uint8_t{255});
 
     EXPECT_GT(output(1, 1, 0), 0);
 }
 
+TEST_F(FiltersTest, SobelFilterClampsToMaximumIntensity) {
+    Image<uint8_t> edgeImg(3, 3, 1);
+    Image<uint8_t> output(3, 3, 1);
+    edgeImg.fill(0);
+    for (size_t row = 0; row < edgeImg.rows(); ++row) {
+        edgeImg(row, 2) = 255;
+    }
+
+    sobelFilter(edgeImg, output, uint8_t{100});
+
+    EXPECT_EQ(output(1, 1, 0), 100);
+}
+
 TEST_F(FiltersTest, SobelFilterDimensionMismatch) {
     Image<uint8_t> wrongSize(2, 2, 1);
-    EXPECT_THROW(sobelFilter(img, wrongSize), std::invalid_argument);
+    EXPECT_THROW(sobelFilter(img, wrongSize, uint8_t{255}), std::invalid_argument);
 }

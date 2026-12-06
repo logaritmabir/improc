@@ -163,7 +163,7 @@ void gaussianBlur(const Image<PixelType>& input, Image<PixelType>& output) {
 }
 
 template<typename PixelType>
-void sobelFilter(const Image<PixelType>& input, Image<PixelType>& output) {
+void sobelFilter(const Image<PixelType>& input, Image<PixelType>& output, PixelType maxIntensity) {
     checkMatchingImageMetadata(input, output);
 
     constexpr std::array<std::array<float, 3>, 3> Gx = {
@@ -196,7 +196,7 @@ void sobelFilter(const Image<PixelType>& input, Image<PixelType>& output) {
                 }
 
                 const float magnitude = std::sqrt(sumX * sumX + sumY * sumY);
-                output(r, c, ch) = static_cast<PixelType>(clamp<float>(magnitude, 0.0f, 255.0f));
+                output(r, c, ch) = static_cast<PixelType>(clamp<float>(magnitude, 0.0f, maxIntensity));
             }
         }
     }

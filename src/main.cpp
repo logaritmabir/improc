@@ -118,7 +118,7 @@ int main() {
 
     // Sobel filter test
     Image<uint8_t> sobelFilter_img = sample_img;
-    sobelFilter(sample_img, sobelFilter_img);
+    sobelFilter(sample_img, sobelFilter_img, uint8_t{255});
 
     // Invert test
     Image<uint8_t> inverted_img = sample_img;
