@@ -39,8 +39,8 @@ void invert(const Image<PixelType>& input, Image<PixelType>& output, PixelType m
 /**
  * @brief Applies binary thresholding independently to each image channel.
  *
- * Each pixel is set to @p maxOutputValue if its value is >= @p thresholdValue,
- * otherwise it is set to @p minOutputValue. Multi-channel images are
+ * Each pixel is set to @p maxIntensity if its value is >= @p thresholdValue,
+ * otherwise it is set to @p minIntensity. Multi-channel images are
  * processed one channel at a time; channels are not combined before thresholding.
  *
  * @tparam PixelType The pixel data type
@@ -48,14 +48,14 @@ void invert(const Image<PixelType>& input, Image<PixelType>& output, PixelType m
  * @param output Destination image; must have matching dimensions, channels,
  * and stride
  * @param thresholdValue The input threshold value
- * @param minOutputValue Output value for pixels below the threshold
- * @param maxOutputValue Output value for pixels greater than or equal to the threshold
- * @pre @p minOutputValue < @p maxOutputValue.
+ * @param minIntensity Output intensity for pixels below the threshold
+ * @param maxIntensity Output intensity for pixels greater than or equal to the threshold
+ * @pre @p minIntensity < @p maxIntensity.
  * @throws std::invalid_argument if input and output metadata do not match
  */
 template<typename PixelType>
 void threshold(const Image<PixelType>& input, Image<PixelType>& output, PixelType thresholdValue,
-    PixelType minOutputValue, PixelType maxOutputValue);
+    PixelType minIntensity, PixelType maxIntensity);
 
 /**
  * @brief Applies histogram equalization to an 8-bit grayscale image.
