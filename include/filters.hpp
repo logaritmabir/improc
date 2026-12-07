@@ -34,14 +34,14 @@
  * @throws std::invalid_argument if the kernel is empty, not square, or even,
  * or the image metadata does not match
  *
- * @note @p AccumulatorType cannot be deduced and must be specified explicitly.
+ * @note @p AccumulatorType defaults to @c double.
  * @note The kernel values are NOT normalized by this function.
  * @note In-place operation is not supported; @p input and @p output must refer
  * to distinct images.
  * @note The accumulated result is clamped to the default intensity range of
  * @p PixelType, then cast to @p PixelType. Floating-point types use [0, 1].
  */
-template<typename PixelType, typename KernelType, typename AccumulatorType>
+template<typename PixelType, typename KernelType, typename AccumulatorType = double>
 void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std::vector<std::vector<KernelType>>& kernel);
 
 /**
@@ -60,13 +60,13 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std
  * @throws std::invalid_argument if KernelSize is even or the image metadata
  * does not match
  *
- * @note @p AccumulatorType cannot be deduced and must be specified explicitly.
+ * @note @p AccumulatorType defaults to @c double.
  * @note In-place operation is not supported; @p input and @p output must refer
  * to distinct images.
  * @note The accumulated result is clamped to the default intensity range of
  * @p PixelType, then cast to @p PixelType. Floating-point types use [0, 1].
  */
-template<typename PixelType, typename KernelType, size_t KernelSize, typename AccumulatorType>
+template<typename PixelType, typename KernelType, size_t KernelSize, typename AccumulatorType = double>
 void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel);
 
 /**
