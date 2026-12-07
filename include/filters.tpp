@@ -10,8 +10,7 @@
 #include "utils.hpp"
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
-void convolve(const Image<PixelType>& input, Image<PixelType>& output,
-    const std::vector<std::vector<KernelType>>& kernel) {
+void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std::vector<std::vector<KernelType>>& kernel) {
     checkSquareAndOddKernel(kernel);
     checkMatchingImageMetadata(input, output);
 
@@ -19,7 +18,6 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
     const AccumulatorType maxIntensity = static_cast<AccumulatorType>(PixelIntensityRange<PixelType>::maxIntensity());
 
     size_t kernelSize = kernel.size();
-
     int filterRadius = static_cast<int>(kernelSize / 2);
     int cols = static_cast<int>(input.cols());
     int rows = static_cast<int>(input.rows());
@@ -35,9 +33,7 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
                         int col = c + j;
 
                         if (row >= 0 && row < rows && col >= 0 && col < cols)
-                            sum += static_cast<AccumulatorType>(input(row, col, ch)) *
-                                   static_cast<AccumulatorType>(
-                                       kernel[i + filterRadius][j + filterRadius]);
+                            sum += static_cast<AccumulatorType>(input(row, col, ch)) * static_cast<AccumulatorType>(kernel[i + filterRadius][j + filterRadius]);
                     }
                 }
                 output(r, c, ch) = static_cast<PixelType>(clamp<AccumulatorType>(sum, minIntensity, maxIntensity));
@@ -47,8 +43,7 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
 }
 
 template<typename PixelType, typename KernelType, size_t KernelSize, typename AccumulatorType>
-void convolve(const Image<PixelType>& input, Image<PixelType>& output,
-    const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel) {
+void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel) {
     checkSquareAndOddKernel(kernel);
     checkMatchingImageMetadata(input, output);
 
@@ -151,7 +146,7 @@ void gaussianBlur(const Image<PixelType>& input, Image<PixelType>& output, float
             kernel[i][j] /= sum;
         }
     }
-    convolve(input, output, kernel);
+    convolve<PixelType, float, double>(input, output, kernel);
 }
 
 template<typename PixelType>
@@ -161,7 +156,7 @@ void gaussianBlur(const Image<PixelType>& input, Image<PixelType>& output) {
     constexpr std::array<std::array<float, 3>, 3> kernel = {{{{0.0625f, 0.1250f, 0.0625f}},
         {{0.1250f, 0.2500f, 0.1250f}}, {{0.0625f, 0.1250f, 0.0625f}}}};
 
-    convolve(input, output, kernel);
+    convolve<PixelType, float, 3, double>(input, output, kernel);
 }
 
 template<typename PixelType>
@@ -171,7 +166,7 @@ void sharpeningFilter(const Image<PixelType>& input, Image<PixelType>& output) {
     constexpr std::array<std::array<float, 3>, 3> kernel = {
         {{{0.0f, -1.0f, 0.0f}}, {{-1.0f, 5.0f, -1.0f}}, {{0.0f, -1.0f, 0.0f}}}};
 
-    convolve(input, output, kernel);
+    convolve<PixelType, float, 3, double>(input, output, kernel);
 }
 
 template<typename PixelType>
@@ -181,5 +176,5 @@ void laplacianFilter(const Image<PixelType>& input, Image<PixelType>& output) {
     constexpr std::array<std::array<float, 3>, 3> kernel = {
         {{{0.0f, 1.0f, 0.0f}}, {{1.0f, -4.0f, 1.0f}}, {{0.0f, 1.0f, 0.0f}}}};
 
-    convolve(input, output, kernel);
+    convolve<PixelType, float, 3, double>(input, output, kernel);
 }

@@ -20,7 +20,7 @@ TEST_F(FiltersTest, ConvolveBoxBlur) {
         {1.0f / 9, 1.0f / 9, 1.0f / 9}, {1.0f / 9, 1.0f / 9, 1.0f / 9}};
 
     Image<uint8_t> output(3, 3, 1);
-    convolve(img, output, kernel);
+    convolve<uint8_t, float, double>(img, output, kernel);
 
     EXPECT_EQ(output.rows(), img.rows());
     EXPECT_EQ(output.cols(), img.cols());
@@ -33,7 +33,7 @@ TEST_F(FiltersTest, ConvolveBoxBlurWithArray) {
         {{1.0f / 9, 1.0f / 9, 1.0f / 9}}, {{1.0f / 9, 1.0f / 9, 1.0f / 9}}}};
 
     Image<uint8_t> output(3, 3, 1);
-    convolve(img, output, kernel);
+    convolve<uint8_t, float, 3, double>(img, output, kernel);
 
     EXPECT_EQ(output.rows(), img.rows());
     EXPECT_EQ(output.cols(), img.cols());
@@ -47,11 +47,11 @@ TEST_F(FiltersTest, ConvolveClampsIntegerOutputToPixelRange) {
     input(0, 0, 0) = 10;
 
     const std::vector<std::vector<float>> negativeKernel = {{-2.0f}};
-    convolve(input, output, negativeKernel);
+    convolve<uint8_t, float, double>(input, output, negativeKernel);
     EXPECT_EQ(output(0, 0, 0), 0);
 
     const std::vector<std::vector<float>> largeKernel = {{30.0f}};
-    convolve(input, output, largeKernel);
+    convolve<uint8_t, float, double>(input, output, largeKernel);
     EXPECT_EQ(output(0, 0, 0), 255);
 }
 
@@ -61,11 +61,11 @@ TEST_F(FiltersTest, ConvolveArrayClampsIntegerOutputToPixelRange) {
     input(0, 0, 0) = 10;
 
     const std::array<std::array<float, 1>, 1> negativeKernel = {{{-2.0f}}};
-    convolve(input, output, negativeKernel);
+    convolve<uint8_t, float, 1, double>(input, output, negativeKernel);
     EXPECT_EQ(output(0, 0, 0), 0);
 
     const std::array<std::array<float, 1>, 1> largeKernel = {{{30.0f}}};
-    convolve(input, output, largeKernel);
+    convolve<uint8_t, float, 1, double>(input, output, largeKernel);
     EXPECT_EQ(output(0, 0, 0), 255);
 }
 
@@ -75,7 +75,7 @@ TEST_F(FiltersTest, ConvolveSupportsPixelRangeAboveUint8) {
     input(0, 0, 0) = 1000;
 
     const std::vector<std::vector<float>> identityKernel = {{1.0f}};
-    convolve(input, output, identityKernel);
+    convolve<uint16_t, float, double>(input, output, identityKernel);
 
     EXPECT_EQ(output(0, 0, 0), 1000);
 }
@@ -86,12 +86,12 @@ TEST_F(FiltersTest, ConvolveClampsFloatingPointOutputToNormalizedRange) {
     input(0, 0, 0) = 0.75f;
 
     const std::vector<std::vector<float>> negativeKernel = {{-2.0f}};
-    convolve(input, output, negativeKernel);
+    convolve<float, float, double>(input, output, negativeKernel);
 
     EXPECT_FLOAT_EQ(output(0, 0, 0), 0.0f);
 
     const std::array<std::array<float, 1>, 1> largeKernel = {{{2.0f}}};
-    convolve(input, output, largeKernel);
+    convolve<float, float, 1, double>(input, output, largeKernel);
 
     EXPECT_FLOAT_EQ(output(0, 0, 0), 1.0f);
 }
@@ -99,25 +99,29 @@ TEST_F(FiltersTest, ConvolveClampsFloatingPointOutputToNormalizedRange) {
 TEST_F(FiltersTest, ConvolveEmptyKernel) {
     Image<uint8_t> output(3, 3, 1);
     std::vector<std::vector<float>> emptyKernel;
-    EXPECT_THROW(convolve(img, output, emptyKernel), std::invalid_argument);
+    EXPECT_THROW(
+        (convolve<uint8_t, float, double>(img, output, emptyKernel)), std::invalid_argument);
 }
 
 TEST_F(FiltersTest, ConvolveNonSquareKernel) {
     Image<uint8_t> output(3, 3, 1);
     std::vector<std::vector<float>> nonSquare = {{1, 2, 3}, {4, 5, 6}};
-    EXPECT_THROW(convolve(img, output, nonSquare), std::invalid_argument);
+    EXPECT_THROW(
+        (convolve<uint8_t, float, double>(img, output, nonSquare)), std::invalid_argument);
 }
 
 TEST_F(FiltersTest, ConvolveEvenKernelSize) {
     Image<uint8_t> output(3, 3, 1);
     std::vector<std::vector<float>> evenKernel = {{1, 2}, {3, 4}};
-    EXPECT_THROW(convolve(img, output, evenKernel), std::invalid_argument);
+    EXPECT_THROW(
+        (convolve<uint8_t, float, double>(img, output, evenKernel)), std::invalid_argument);
 }
 
 TEST_F(FiltersTest, ConvolveDimensionMismatch) {
     Image<uint8_t> wrongSize(2, 2, 1);
     std::vector<std::vector<float>> kernel = {{1, 1}, {1, 1}};
-    EXPECT_THROW(convolve(img, wrongSize, kernel), std::invalid_argument);
+    EXPECT_THROW(
+        (convolve<uint8_t, float, double>(img, wrongSize, kernel)), std::invalid_argument);
 }
 
 TEST_F(FiltersTest, MedianFilter) {

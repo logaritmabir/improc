@@ -34,13 +34,15 @@
  * @throws std::invalid_argument if the kernel is empty, not square, or even,
  * or the image metadata does not match
  *
+ * @note @p AccumulatorType cannot be deduced and must be specified explicitly.
  * @note The kernel values are NOT normalized by this function.
+ * @note In-place operation is not supported; @p input and @p output must refer
+ * to distinct images.
  * @note The accumulated result is clamped to the default intensity range of
  * @p PixelType, then cast to @p PixelType. Floating-point types use [0, 1].
  */
-template<typename PixelType, typename KernelType, typename AccumulatorType = double>
-void convolve(const Image<PixelType>& input, Image<PixelType>& output,
-    const std::vector<std::vector<KernelType>>& kernel);
+template<typename PixelType, typename KernelType, typename AccumulatorType>
+void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std::vector<std::vector<KernelType>>& kernel);
 
 /**
  * @brief Applies a generic convolution kernel to an image (std::array version).
@@ -58,13 +60,14 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
  * @throws std::invalid_argument if KernelSize is even or the image metadata
  * does not match
  *
+ * @note @p AccumulatorType cannot be deduced and must be specified explicitly.
+ * @note In-place operation is not supported; @p input and @p output must refer
+ * to distinct images.
  * @note The accumulated result is clamped to the default intensity range of
  * @p PixelType, then cast to @p PixelType. Floating-point types use [0, 1].
  */
-template<typename PixelType, typename KernelType, size_t KernelSize,
-    typename AccumulatorType = double>
-void convolve(const Image<PixelType>& input, Image<PixelType>& output,
-    const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel);
+template<typename PixelType, typename KernelType, size_t KernelSize, typename AccumulatorType>
+void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std::array<std::array<KernelType, KernelSize>, KernelSize>& kernel);
 
 /**
  * @brief Applies a median filter to reduce noise.
