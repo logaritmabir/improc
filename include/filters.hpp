@@ -5,7 +5,7 @@
  * @brief Image filtering and convolution operations.
  *
  * This module provides various image filters including convolution,
- * median filtering, Gaussian blur, and edge detection (Sobel).
+ * median filtering, Gaussian blur, sharpening, and Laplacian edge detection.
  *
  * Template implementations are provided by filters.tpp.
  *
@@ -35,8 +35,8 @@
  * or the image metadata does not match
  *
  * @note The kernel values are NOT normalized by this function.
- * @note The accumulated result is clamped to the representable range of
- * PixelType, then cast to PixelType.
+ * @note The accumulated result is clamped to the default intensity range of
+ * @p PixelType, then cast to @p PixelType. Floating-point types use [0, 1].
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType = double>
 void convolve(const Image<PixelType>& input, Image<PixelType>& output,
@@ -58,8 +58,8 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
  * @throws std::invalid_argument if KernelSize is even or the image metadata
  * does not match
  *
- * @note The accumulated result is clamped to the representable range of
- * PixelType, then cast to PixelType.
+ * @note The accumulated result is clamped to the default intensity range of
+ * @p PixelType, then cast to @p PixelType. Floating-point types use [0, 1].
  */
 template<typename PixelType, typename KernelType, size_t KernelSize,
     typename AccumulatorType = double>
@@ -135,34 +135,6 @@ void gaussianBlur(const Image<PixelType>& input, Image<PixelType>& output, float
  */
 template<typename PixelType>
 void gaussianBlur(const Image<PixelType>& input, Image<PixelType>& output);
-
-/**
- * @brief Applies Sobel edge detection filter.
- *
- * The Sobel filter detects edges by computing the gradient magnitude
- * using two 3x3 kernels (Gx for horizontal, Gy for vertical).
- * The gradient magnitude is: sqrt(Gx^2 + Gy^2)
- *
- * @tparam PixelType The pixel data type
- * @param input Source image; each channel is processed independently
- * @param output Destination image for edge result (must have matching
- * dimensions, channels, and stride)
- * @param maxIntensity Maximum value for the output gradient magnitude
- * @pre @p maxIntensity must be non-negative
- * @throws std::invalid_argument if input and output metadata don't match
- *
- * @note Output magnitudes are clamped to [0, @p maxIntensity].
- *
- * @note For conventional edge detection, apply to grayscale images.
- * @note The Sobel kernels used are:
- *       Gx = [-1  0  1]    Gy = [ 1  2  1]
- *           [-2  0  2]          [ 0  0  0]
- *           [-1  0  1]          [-1 -2 -1]
- *
- * @see rgbToGrayscale() in image_conversion.hpp to convert color images to grayscale
- */
-template<typename PixelType>
-void sobelFilter(const Image<PixelType>& input, Image<PixelType>& output, PixelType maxIntensity);
 
 /**
  * @brief Applies a sharpening filter to enhance image details.

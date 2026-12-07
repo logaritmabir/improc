@@ -80,15 +80,20 @@ TEST_F(FiltersTest, ConvolveSupportsPixelRangeAboveUint8) {
     EXPECT_EQ(output(0, 0, 0), 1000);
 }
 
-TEST_F(FiltersTest, ConvolvePreservesNegativeFloatingPointOutput) {
+TEST_F(FiltersTest, ConvolveClampsFloatingPointOutputToNormalizedRange) {
     Image<float> input(1, 1, 1);
     Image<float> output(1, 1, 1);
-    input(0, 0, 0) = 10.0f;
+    input(0, 0, 0) = 0.75f;
 
     const std::vector<std::vector<float>> negativeKernel = {{-2.0f}};
     convolve(input, output, negativeKernel);
 
-    EXPECT_FLOAT_EQ(output(0, 0, 0), -20.0f);
+    EXPECT_FLOAT_EQ(output(0, 0, 0), 0.0f);
+
+    const std::array<std::array<float, 1>, 1> largeKernel = {{{2.0f}}};
+    convolve(input, output, largeKernel);
+
+    EXPECT_FLOAT_EQ(output(0, 0, 0), 1.0f);
 }
 
 TEST_F(FiltersTest, ConvolveEmptyKernel) {
@@ -147,49 +152,4 @@ TEST_F(FiltersTest, GaussianBlurInvalidSigma) {
     EXPECT_THROW(
         gaussianBlur(img, output, std::numeric_limits<float>::infinity()), std::invalid_argument);
     EXPECT_THROW(gaussianBlur(img, output, 6.0f), std::invalid_argument);
-}
-
-TEST_F(FiltersTest, SobelFilter) {
-    Image<uint8_t> output(3, 3, 1);
-    sobelFilter(img, output, uint8_t{255});
-
-    EXPECT_EQ(output.rows(), img.rows());
-    EXPECT_EQ(output.cols(), img.cols());
-}
-
-TEST_F(FiltersTest, SobelFilterDetectsVerticalEdge) {
-    Image<uint8_t> edgeImg(3, 3, 1);
-    Image<uint8_t> output(3, 3, 1);
-
-    edgeImg(0, 0, 0) = 0;
-    edgeImg(0, 1, 0) = 0;
-    edgeImg(0, 2, 0) = 255;
-    edgeImg(1, 0, 0) = 0;
-    edgeImg(1, 1, 0) = 0;
-    edgeImg(1, 2, 0) = 255;
-    edgeImg(2, 0, 0) = 0;
-    edgeImg(2, 1, 0) = 0;
-    edgeImg(2, 2, 0) = 255;
-
-    sobelFilter(edgeImg, output, uint8_t{255});
-
-    EXPECT_GT(output(1, 1, 0), 0);
-}
-
-TEST_F(FiltersTest, SobelFilterClampsToMaximumIntensity) {
-    Image<uint8_t> edgeImg(3, 3, 1);
-    Image<uint8_t> output(3, 3, 1);
-    edgeImg.fill(0);
-    for (size_t row = 0; row < edgeImg.rows(); ++row) {
-        edgeImg(row, 2) = 255;
-    }
-
-    sobelFilter(edgeImg, output, uint8_t{100});
-
-    EXPECT_EQ(output(1, 1, 0), 100);
-}
-
-TEST_F(FiltersTest, SobelFilterDimensionMismatch) {
-    Image<uint8_t> wrongSize(2, 2, 1);
-    EXPECT_THROW(sobelFilter(img, wrongSize, uint8_t{255}), std::invalid_argument);
 }

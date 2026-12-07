@@ -3,7 +3,7 @@
  * @brief Implementation of CUDA-accelerated image filtering operations.
  *
  * This file contains CUDA kernel implementations and host-side wrappers for
- * various spatial filters including convolution, Gaussian blur, Sobel edge
+ * various spatial filters including convolution, Gaussian blur,
  * detection, sharpening, Laplacian, and median filtering. Operations use
  * device global memory.
  *
@@ -252,46 +252,6 @@ void gaussianBlur(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_out
         KernelType{0.0625}, KernelType{0.1250}, KernelType{0.2500}, KernelType{0.1250},
         KernelType{0.0625}, KernelType{0.1250}, KernelType{0.0625}};
     convolve<PixelType, KernelType, AccumulatorType>(d_input, d_output, kernel.data(), 3);
-}
-
-template<typename PixelType, typename KernelType, typename AccumulatorType>
-void sobelFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output) {
-    static_assert(std::is_same<PixelType, uint8_t>::value,
-        "CUDA sobelFilter is currently instantiated for uint8_t only");
-    checkSingleChannelImage(d_input);
-    checkSingleChannelImage(d_output);
-    checkMatchingImageMetadata(d_input, d_output);
-
-    static const std::array<KernelType, 9> gx = {KernelType{-1.0}, KernelType{0.0}, KernelType{1.0},
-        KernelType{-2.0}, KernelType{0.0}, KernelType{2.0}, KernelType{-1.0}, KernelType{0.0},
-        KernelType{1.0}};
-    static const std::array<KernelType, 9> gy = {KernelType{1.0}, KernelType{2.0}, KernelType{1.0},
-        KernelType{0.0}, KernelType{0.0}, KernelType{0.0}, KernelType{-1.0}, KernelType{-2.0},
-        KernelType{-1.0}};
-
-    GpuImage<uint8_t> d_gradX(d_input.rows(), d_input.cols(), d_input.channels());
-    GpuImage<uint8_t> d_gradY(d_input.rows(), d_input.cols(), d_input.channels());
-
-    convolve<PixelType, KernelType, AccumulatorType>(d_input, d_gradX, gx.data(), 3);
-    convolve<PixelType, KernelType, AccumulatorType>(d_input, d_gradY, gy.data(), 3);
-
-    Image<uint8_t> h_gradX(d_input.rows(), d_input.cols(), d_input.channels());
-    Image<uint8_t> h_gradY(d_input.rows(), d_input.cols(), d_input.channels());
-    Image<uint8_t> h_output(d_output.rows(), d_output.cols(), d_output.channels());
-
-    d_gradX.download(h_gradX);
-    d_gradY.download(h_gradY);
-
-    for (size_t row = 0; row < h_output.rows(); ++row) {
-        for (size_t col = 0; col < h_output.cols(); ++col) {
-            const float gradX = static_cast<float>(h_gradX(row, col));
-            const float gradY = static_cast<float>(h_gradY(row, col));
-            const float magnitude = std::sqrt(gradX * gradX + gradY * gradY);
-            h_output(row, col) = static_cast<uint8_t>(std::min(std::max(magnitude, 0.0f), 255.0f));
-        }
-    }
-
-    d_output.upload(h_output);
 }
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>

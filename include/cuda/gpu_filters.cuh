@@ -5,7 +5,7 @@
  * @brief CUDA image filtering primitives and convenience wrappers.
  *
  * Declares convolution-based CUDA kernels together with host-side wrappers for
- * common spatial filters such as Gaussian blur, Sobel, sharpening, Laplacian,
+ * common spatial filters such as Gaussian blur, sharpening, Laplacian,
  * and median filtering on @ref cuda::GpuImage data.
  * Template implementations are provided by gpu_filters.tpp.
  */
@@ -184,21 +184,6 @@ void gaussianBlur(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_out
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void gaussianBlur(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output);
-
-/**
- * @brief Computes Sobel edge magnitude for a single-channel GPU image.
- *
- * @tparam PixelType Pixel type of the source and destination images
- * @tparam KernelType Kernel type (typically float)
- * @tparam AccumulatorType Type used for accumulating convolution results
- * @param d_input Source image on the GPU
- * @param d_output Destination image on the GPU
- * @throws std::invalid_argument If image metadata differs or the input is
- * not single-channel
- * @throws std::runtime_error If a CUDA operation fails
- */
-template<typename PixelType, typename KernelType, typename AccumulatorType>
-void sobelFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output);
 
 /**
  * @brief Applies a 3x3 sharpening filter.

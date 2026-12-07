@@ -15,6 +15,9 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
     checkSquareAndOddKernel(kernel);
     checkMatchingImageMetadata(input, output);
 
+    const AccumulatorType minIntensity = static_cast<AccumulatorType>(PixelIntensityRange<PixelType>::minIntensity());
+    const AccumulatorType maxIntensity = static_cast<AccumulatorType>(PixelIntensityRange<PixelType>::maxIntensity());
+
     size_t kernelSize = kernel.size();
 
     int filterRadius = static_cast<int>(kernelSize / 2);
@@ -37,9 +40,7 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
                                        kernel[i + filterRadius][j + filterRadius]);
                     }
                 }
-                output(r, c, ch) = static_cast<PixelType>(
-                    clamp<AccumulatorType>(sum, std::numeric_limits<PixelType>::lowest(),
-                        std::numeric_limits<PixelType>::max()));
+                output(r, c, ch) = static_cast<PixelType>(clamp<AccumulatorType>(sum, minIntensity, maxIntensity));
             }
         }
     }
@@ -51,6 +52,9 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
     checkSquareAndOddKernel(kernel);
     checkMatchingImageMetadata(input, output);
 
+    const AccumulatorType minIntensity = static_cast<AccumulatorType>(PixelIntensityRange<PixelType>::minIntensity());
+    const AccumulatorType maxIntensity = static_cast<AccumulatorType>(PixelIntensityRange<PixelType>::maxIntensity());
+    
     int filterRadius = static_cast<int>(KernelSize / 2);
     int cols = static_cast<int>(input.cols());
     int rows = static_cast<int>(input.rows());
@@ -71,9 +75,7 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output,
                                        kernel[i + filterRadius][j + filterRadius]);
                     }
                 }
-                output(r, c, ch) = static_cast<PixelType>(
-                    clamp<AccumulatorType>(sum, std::numeric_limits<PixelType>::lowest(),
-                        std::numeric_limits<PixelType>::max()));
+                output(r, c, ch) = static_cast<PixelType>(clamp<AccumulatorType>(sum, minIntensity, maxIntensity));
             }
         }
     }
@@ -160,46 +162,6 @@ void gaussianBlur(const Image<PixelType>& input, Image<PixelType>& output) {
         {{0.1250f, 0.2500f, 0.1250f}}, {{0.0625f, 0.1250f, 0.0625f}}}};
 
     convolve(input, output, kernel);
-}
-
-template<typename PixelType>
-void sobelFilter(const Image<PixelType>& input, Image<PixelType>& output, PixelType maxIntensity) {
-    checkMatchingImageMetadata(input, output);
-
-    constexpr std::array<std::array<float, 3>, 3> Gx = {
-        {{{-1.0f, 0.0f, 1.0f}}, {{-2.0f, 0.0f, 2.0f}}, {{-1.0f, 0.0f, 1.0f}}}};
-
-    constexpr std::array<std::array<float, 3>, 3> Gy = {
-        {{{1.0f, 2.0f, 1.0f}}, {{0.0f, 0.0f, 0.0f}}, {{-1.0f, -2.0f, -1.0f}}}};
-
-    int cols = static_cast<int>(input.cols());
-    int rows = static_cast<int>(input.rows());
-    int channels = static_cast<int>(input.channels());
-
-    for (int r = 0; r < rows; r++) {
-        for (int c = 0; c < cols; c++) {
-            for (int ch = 0; ch < channels; ch++) {
-                float sumX = 0.0f;
-                float sumY = 0.0f;
-
-                for (int i = -1; i <= 1; i++) {
-                    for (int j = -1; j <= 1; j++) {
-                        int row = r + i;
-                        int col = c + j;
-
-                        if (row >= 0 && row < rows && col >= 0 && col < cols) {
-                            const float pixel = static_cast<float>(input(row, col, ch));
-                            sumX += pixel * Gx[i + 1][j + 1];
-                            sumY += pixel * Gy[i + 1][j + 1];
-                        }
-                    }
-                }
-
-                const float magnitude = std::sqrt(sumX * sumX + sumY * sumY);
-                output(r, c, ch) = static_cast<PixelType>(clamp<float>(magnitude, 0.0f, maxIntensity));
-            }
-        }
-    }
 }
 
 template<typename PixelType>

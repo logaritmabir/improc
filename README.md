@@ -9,16 +9,15 @@
 - Image conversions: RGB channel extraction, RGB-to-grayscale, pixel-type
   conversion, and explicit value-range conversion
 - Point operations: `invert`, `threshold`, `histogramEqualization`
-- CPU filters: `convolve`, `medianFilter`, `gaussianBlur`, `sobelFilter`, `sharpeningFilter`, `laplacianFilter`
+- CPU filters: `convolve`, `medianFilter`, `gaussianBlur`, `sharpeningFilter`, `laplacianFilter`
 - CPU morphology: `erode`, `dilate`, `open`, `close`, `morphologicalGradient`, `topHat`, `bottomHat`
 - CUDA image container: `cuda::GpuImage<T>`
-- CUDA filters: `cuda::convolve`, `cuda::medianFilter`, `cuda::gaussianBlur`, `cuda::sobelFilter`, `cuda::sharpeningFilter`, `cuda::laplacianFilter`
+- CUDA filters: `cuda::convolve`, `cuda::medianFilter`, `cuda::gaussianBlur`, `cuda::sharpeningFilter`, `cuda::laplacianFilter`
 - CUDA morphology: `cuda::erode`, `cuda::dilate`, `cuda::open`, `cuda::close`, `cuda::morphologicalGradient`, `cuda::topHat`, `cuda::bottomHat`
 
 ## CUDA notes
 
 - Build CUDA support with `make BUILD_WITH_CUDA=1`
-- CUDA Sobel currently supports `uint8_t` images only
 - CUDA morphology requires single-channel images
 - The CUDA median filter currently supports kernels up to `15x15`
 - CUDA support lives in [include/cuda/gpu_filters.cuh](/home/ben/improc/include/cuda/gpu_filters.cuh), [include/cuda/gpu_filters.tpp](/home/ben/improc/include/cuda/gpu_filters.tpp), [include/cuda/gpu_morph.cuh](/home/ben/improc/include/cuda/gpu_morph.cuh), and [include/cuda/gpu_morph.tpp](/home/ben/improc/include/cuda/gpu_morph.tpp)

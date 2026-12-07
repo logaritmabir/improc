@@ -8,8 +8,7 @@
  * Improc provides image processing operations including:
  * - Image container class with multi-channel support
  * - Point operations (inversion, thresholding, histogram equalization)
- * - Filtering operations (convolution, median filter, Gaussian blur, Sobel edge detection,
- * sharpening, Laplacian)
+ * - Filtering operations (convolution, median filter, Gaussian blur, sharpening, Laplacian)
  * - Morphological operations (erosion, dilation, opening, closing, gradient, top-/bottom-hat)
  * - PNM file format I/O (PGM for grayscale, PPM for RGB)
  * - CUDA image operations and NPP-backed convolution
@@ -116,10 +115,6 @@ int main() {
     Image<uint8_t> medianFilter_img = sample_img;
     medianFilter(sample_img, medianFilter_img, 3);
 
-    // Sobel filter test
-    Image<uint8_t> sobelFilter_img = sample_img;
-    sobelFilter(sample_img, sobelFilter_img, uint8_t{255});
-
     // Invert test
     Image<uint8_t> inverted_img = sample_img;
     invert(sample_img, inverted_img, uint8_t{0}, uint8_t{255});
@@ -195,7 +190,6 @@ int main() {
         savePNM("../images/outputs/gaussianBlur_without_sigma_img.pgm",
             gaussianBlur_without_sigma_img, PNMFormat::P5);
         savePNM("../images/outputs/medianFilter_img.pgm", medianFilter_img, PNMFormat::P5);
-        savePNM("../images/outputs/sobelFilter_img.pgm", sobelFilter_img, PNMFormat::P5);
         savePNM("../images/outputs/inverted_img.pgm", inverted_img, PNMFormat::P5);
         savePNM("../images/outputs/threshold_img.pgm", threshold_img, PNMFormat::P5);
         savePNM("../images/outputs/sharpening_img.pgm", sharpening_img, PNMFormat::P5);

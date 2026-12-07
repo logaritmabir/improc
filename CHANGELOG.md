@@ -29,11 +29,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Image<T>` template container with multi-channel support
 - PNM I/O (PGM/PPM read/write) via `pnm_funcs.hpp`
 - Point operations: `invert`, `threshold`, `histogramEqualization`
-- CPU filters: `convolve`, `medianFilter`, `gaussianBlur`, `sobelFilter`, `sharpeningFilter`, `laplacianFilter`
+- CPU filters: `convolve`, `medianFilter`, `gaussianBlur`, `sharpeningFilter`, `laplacianFilter`
 - CPU morphology: `erode`, `dilate`, `open`, `close`, `morphologicalGradient`, `topHat`, `bottomHat`
 - CUDA support (`BUILD_WITH_CUDA=1`):
   - `cuda::GpuImage<uint8_t>` container with upload/download
-  - CUDA filters: `convolve`, `medianFilter`, `gaussianBlur`, `sobelFilter`, `sharpeningFilter`, `laplacianFilter`
+  - CUDA filters: `convolve`, `medianFilter`, `gaussianBlur`, `sharpeningFilter`, `laplacianFilter`
   - CUDA morphology: `erode`, `dilate`, `open`, `close`, `morphologicalGradient`, `topHat`, `bottomHat`
   - NPP convolution wrapper (`npp::convolution`)
 - GoogleTest test suite (97 CPU tests passing)

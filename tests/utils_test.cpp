@@ -2,6 +2,7 @@
 #include "utils.hpp"
 #include "image.hpp"
 #include <cstdint>
+#include <limits>
 
 class ClampTest : public ::testing::Test {};
 
@@ -25,6 +26,20 @@ TEST_F(ClampTest, ClampUint8) {
     EXPECT_EQ(clamp<uint8_t>(100, 0, 255), 100);
     EXPECT_EQ(clamp<uint8_t>(0, 0, 255), 0);
     EXPECT_EQ(clamp<uint8_t>(255, 0, 255), 255);
+}
+
+TEST(PixelIntensityRangeTest, UsesRepresentableRangeForIntegerPixels) {
+    EXPECT_EQ(PixelIntensityRange<uint8_t>::minIntensity(), 0);
+    EXPECT_EQ(PixelIntensityRange<uint8_t>::maxIntensity(), 255);
+    EXPECT_EQ(PixelIntensityRange<int16_t>::minIntensity(), std::numeric_limits<int16_t>::lowest());
+    EXPECT_EQ(PixelIntensityRange<int16_t>::maxIntensity(), std::numeric_limits<int16_t>::max());
+}
+
+TEST(PixelIntensityRangeTest, UsesNormalizedRangeForFloatingPointPixels) {
+    EXPECT_FLOAT_EQ(PixelIntensityRange<float>::minIntensity(), 0.0f);
+    EXPECT_FLOAT_EQ(PixelIntensityRange<float>::maxIntensity(), 1.0f);
+    EXPECT_DOUBLE_EQ(PixelIntensityRange<double>::minIntensity(), 0.0);
+    EXPECT_DOUBLE_EQ(PixelIntensityRange<double>::maxIntensity(), 1.0);
 }
 
 TEST(UtilsValidationTest, CheckOddSizeAcceptsOddValues) {

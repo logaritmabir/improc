@@ -22,7 +22,22 @@
  * @param max The maximum bound (inclusive)
  * @return The clamped value within [min, max]
  */
-template<typename ValueType> ValueType clamp(ValueType value, ValueType min, ValueType max);
+template<typename ValueType> 
+ValueType clamp(ValueType value, ValueType min, ValueType max);
+
+/**
+ * @brief Provides the default intensity range for a pixel type.
+ *
+ * Floating-point types use the normalized intensity range [0, 1]. Other
+ * arithmetic types use their representable range.
+ *
+ * @tparam PixelType Arithmetic pixel data type
+ */
+template<typename PixelType> 
+struct PixelIntensityRange {
+    static PixelType minIntensity();
+    static PixelType maxIntensity();
+};
 
 /**
  * @brief Checks that the provided dynamic kernel is square and has odd width.
