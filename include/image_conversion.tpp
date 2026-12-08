@@ -41,8 +41,7 @@ template<typename SourcePixelType, typename DestinationPixelType>
 void convertImageType(const Image<SourcePixelType>& input, Image<DestinationPixelType>& output) {
     if (input.rows() != output.rows() || input.cols() != output.cols() ||
         input.channels() != output.channels()) {
-        throw std::invalid_argument(
-            "Input and output images must have matching dimensions and channels");
+        throw std::invalid_argument("Input and output images must have matching dimensions and channels");
     }
 
     for (size_t row = 0; row < input.rows(); row++) {
@@ -57,14 +56,11 @@ void convertImageType(const Image<SourcePixelType>& input, Image<DestinationPixe
 template<typename SourcePixelType, typename DestinationPixelType>
 void convertImageRange(const Image<SourcePixelType>& input, Image<DestinationPixelType>& output,
     double sourceMin, double sourceMax, double destinationMin, double destinationMax) {
-    static_assert(
-        std::is_arithmetic<SourcePixelType>::value, "Source pixel type must be arithmetic");
-    static_assert(std::is_arithmetic<DestinationPixelType>::value,
-        "Destination pixel type must be arithmetic");
+    static_assert(std::is_arithmetic<SourcePixelType>::value, "Source pixel type must be arithmetic");
+    static_assert(std::is_arithmetic<DestinationPixelType>::value, "Destination pixel type must be arithmetic");
 
     if (!std::isfinite(sourceMin) || !std::isfinite(sourceMax) || !std::isfinite(destinationMin) ||
-        !std::isfinite(destinationMax) || sourceMin >= sourceMax ||
-        destinationMin >= destinationMax) {
+        !std::isfinite(destinationMax) || sourceMin >= sourceMax || destinationMin >= destinationMax) {
         throw std::invalid_argument("Image conversion ranges must be finite and ascending");
     }
 
@@ -104,8 +100,7 @@ void convertImageRange(const Image<SourcePixelType>& input, Image<DestinationPix
                     value = sourceMax;
                 }
 
-                double convertedValue =
-                    destinationMin + ((value - sourceMin) / sourceRange) * destinationRange;
+                double convertedValue = destinationMin + ((value - sourceMin) / sourceRange) * destinationRange;
                 if (convertedValue < destinationMin) {
                     convertedValue = destinationMin;
                 } else if (convertedValue > destinationMax) {

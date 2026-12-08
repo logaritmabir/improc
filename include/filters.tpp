@@ -65,9 +65,7 @@ void convolve(const Image<PixelType>& input, Image<PixelType>& output, const std
                         int col = c + j;
 
                         if (row >= 0 && row < rows && col >= 0 && col < cols)
-                            sum += static_cast<AccumulatorType>(input(row, col, ch)) *
-                                   static_cast<AccumulatorType>(
-                                       kernel[i + filterRadius][j + filterRadius]);
+                            sum += static_cast<AccumulatorType>(input(row, col, ch)) * static_cast<AccumulatorType>(kernel[i + filterRadius][j + filterRadius]);
                     }
                 }
                 output(r, c, ch) = static_cast<PixelType>(clamp<AccumulatorType>(sum, minIntensity, maxIntensity));
