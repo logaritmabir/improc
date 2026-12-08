@@ -1,3 +1,5 @@
+#ifdef BUILD_WITH_CUDA
+
 #include "gpu_demos.hpp"
 
 #include "cuda/gpu_filters.cuh"
@@ -27,3 +29,4 @@ void runGpuDemos(const Image<uint8_t>& sampleImage) {
     savePNM("../images/outputs/h_convolution_img.pgm", convolutionImage, PNMFormat::P5);
     savePNM("../images/outputs/h_npp_convolution_img.pgm", nppConvolutionImage, PNMFormat::P5);
 }
+#endif  // BUILD_WITH_CUDA
