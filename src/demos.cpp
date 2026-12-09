@@ -5,6 +5,7 @@
 #include "filters.hpp"
 #include "image_conversion.hpp"
 #include "morph.hpp"
+#include "pfm_funcs.hpp"
 #include "pnm_funcs.hpp"
 #include "point_ops.hpp"
 
@@ -133,6 +134,8 @@ void runFloatConvolutionDemo(const Image<uint8_t>& input) {
         {{0.0625f, 0.1250f, 0.0625f}},
     }};
     convolve<float, float, 3, double>(normalized, filtered, kernel);
+
+    savePFM("../images/outputs/converted_float_convolution_img.pfm", filtered);
 
     Image<uint8_t> output = input;
     convertImageRange(filtered, output, 0, 1, 0, 255);
