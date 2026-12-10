@@ -77,29 +77,28 @@ TEST(ImageConversionTest, ConvertImageTypeRejectsMismatchedChannels) {
     EXPECT_THROW(convertImageType(input, output), std::invalid_argument);
 }
 
-TEST(ImageConversionTest, ConvertImageRangeNormalizesUint8ToUnitFloatRange) {
+TEST(ImageConversionTest, ConvertImageTypeAndRangeNormalizesUint8ToUnitFloatRange) {
     Image<uint8_t> input(1, 3, 1);
     input(0, 0) = 0;
     input(0, 1) = 128;
     input(0, 2) = 255;
-    Image<float> output(1, 3, 1);
+    Image<float> output = convertImageTypeAndRange<uint8_t, float>(input, 0, 255, 0, 1);
 
-    convertImageRange(input, output, 0, 255, 0, 1);
-
+    EXPECT_EQ(output.rows(), input.rows());
+    EXPECT_EQ(output.cols(), input.cols());
+    EXPECT_EQ(output.channels(), input.channels());
     EXPECT_FLOAT_EQ(output(0, 0), 0.0f);
     EXPECT_NEAR(output(0, 1), 128.0f / 255.0f, 1e-6f);
     EXPECT_FLOAT_EQ(output(0, 2), 1.0f);
 }
 
-TEST(ImageConversionTest, ConvertImageRangeDenormalizesAndClampsToUint8) {
+TEST(ImageConversionTest, ConvertImageTypeAndRangeDenormalizesAndClampsToUint8) {
     Image<float> input(1, 4, 1);
     input(0, 0) = 0.0f;
     input(0, 1) = 0.5f;
     input(0, 2) = 1.5f;
     input(0, 3) = -0.5f;
-    Image<uint8_t> output(1, 4, 1);
-
-    convertImageRange(input, output, 0, 1, 0, 255);
+    Image<uint8_t> output = convertImageTypeAndRange<float, uint8_t>(input, 0, 1, 0, 255);
 
     EXPECT_EQ(output(0, 0), 0);
     EXPECT_EQ(output(0, 1), 128);
@@ -107,35 +106,36 @@ TEST(ImageConversionTest, ConvertImageRangeDenormalizesAndClampsToUint8) {
     EXPECT_EQ(output(0, 3), 0);
 }
 
-TEST(ImageConversionTest, ConvertImageRangeRejectsInvalidRangesBeforeWriting) {
+TEST(ImageConversionTest, ConvertImageTypeAndRangeRejectsInvalidRanges) {
     Image<uint8_t> input(1, 1, 1);
     input(0, 0) = 128;
-    Image<float> output(1, 1, 1);
-    output(0, 0) = 42.0f;
-
-    EXPECT_THROW(convertImageRange(input, output, 1, 1, 0, 1), std::invalid_argument);
-    EXPECT_FLOAT_EQ(output(0, 0), 42.0f);
+    EXPECT_THROW(
+        (convertImageTypeAndRange<uint8_t, float>(input, 1, 1, 0, 1)), std::invalid_argument);
 }
 
-TEST(ImageConversionTest, ConvertImageRangeRejectsMismatchedDimensionsBeforeWriting) {
-    Image<uint8_t> input(2, 2, 1);
+TEST(ImageConversionTest, ConvertImageTypeAndRangePreservesInputMetadata) {
+    Image<uint8_t> input(2, 3, 2);
     input.fill(128);
-    Image<float> output(1, 2, 1);
-    output.fill(42.0f);
 
-    EXPECT_THROW(convertImageRange(input, output, 0, 255, 0, 1), std::invalid_argument);
-    EXPECT_FLOAT_EQ(output(0, 0), 42.0f);
-    EXPECT_FLOAT_EQ(output(0, 1), 42.0f);
+    Image<float> output = convertImageTypeAndRange<uint8_t, float>(input, 0, 255, 0, 1);
+
+    EXPECT_EQ(output.rows(), input.rows());
+    EXPECT_EQ(output.cols(), input.cols());
+    EXPECT_EQ(output.channels(), input.channels());
 }
 
-TEST(ImageConversionTest, ConvertImageRangeRejectsNaNForIntegerOutputBeforeWriting) {
+TEST(ImageConversionTest, ConvertImageTypeAndRangePreservesEmptyInput) {
+    Image<uint8_t> input;
+
+    Image<float> output = convertImageTypeAndRange<uint8_t, float>(input, 0, 255, 0, 1);
+
+    EXPECT_TRUE(output.empty());
+}
+
+TEST(ImageConversionTest, ConvertImageTypeAndRangeRejectsNaNForIntegerOutput) {
     Image<float> input(1, 2, 1);
     input(0, 0) = 0.5f;
     input(0, 1) = std::numeric_limits<float>::quiet_NaN();
-    Image<uint8_t> output(1, 2, 1);
-    output.fill(42);
-
-    EXPECT_THROW(convertImageRange(input, output, 0, 1, 0, 255), std::invalid_argument);
-    EXPECT_EQ(output(0, 0), 42);
-    EXPECT_EQ(output(0, 1), 42);
+    EXPECT_THROW(
+        (convertImageTypeAndRange<float, uint8_t>(input, 0, 1, 0, 255)), std::invalid_argument);
 }

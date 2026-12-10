@@ -19,7 +19,6 @@
 #include <stdexcept>
 #include <vector>
 
-// todo accumulators
 namespace cuda {
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 __global__ void convolution(const PixelType* __restrict__ input, PixelType* __restrict__ output,

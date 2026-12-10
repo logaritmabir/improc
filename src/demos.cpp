@@ -11,11 +11,6 @@
 
 namespace {
 
-template<typename PixelType>
-Image<PixelType> makeImageLike(const Image<PixelType>& source) {
-    return Image<PixelType>(source.rows(), source.cols(), source.channels());
-}
-
 void saveDemoImage(const char* path, const Image<uint8_t>& image) {
     savePNM(path, image, PNMFormat::P5);
 }
@@ -113,15 +108,12 @@ void runHistogramEqualizationDemo(const Image<uint8_t>& input) {
 }
 
 Image<float> convertToNormalizedFloat(const Image<uint8_t>& input) {
-    Image<float> output(input.rows(), input.cols(), input.channels());
-    convertImageRange(input, output, 0, 255, 0, 1);
-    return output;
+    return convertImageTypeAndRange<uint8_t, float>(input, 0, 255, 0, 1);
 }
 
 void runImageRangeConversionDemo(const Image<uint8_t>& input) {
     Image<float> normalized = convertToNormalizedFloat(input);
-    Image<uint8_t> output = makeImageLike(input);
-    convertImageRange(normalized, output, 0, 1, 0, 255);
+    Image<uint8_t> output = convertImageTypeAndRange<float, uint8_t>(normalized, 0, 1, 0, 255);
     saveDemoImage("../images/outputs/convertion_img.pgm", output);
 }
 
@@ -137,8 +129,7 @@ void runFloatConvolutionDemo(const Image<uint8_t>& input) {
 
     savePFM("../images/outputs/converted_float_convolution_img.pfm", filtered);
 
-    Image<uint8_t> output = input;
-    convertImageRange(filtered, output, 0, 1, 0, 255);
+    Image<uint8_t> output = convertImageTypeAndRange<float, uint8_t>(filtered, 0, 1, 0, 255);
     saveDemoImage("../images/outputs/converted_float_convolution_img.pgm", output);
 }
 

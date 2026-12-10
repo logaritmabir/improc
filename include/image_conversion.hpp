@@ -77,22 +77,21 @@ void convertImageType(const Image<SourcePixelType>& input, Image<DestinationPixe
  * @tparam SourcePixelType Source image pixel type
  * @tparam DestinationPixelType Destination image pixel type
  * @param input Source image
- * @param output Destination image; must match the source dimensions and channels
  * @param sourceMin Minimum value of the source range
  * @param sourceMax Maximum value of the source range
  * @param destinationMin Minimum value of the destination range
  * @param destinationMax Maximum value of the destination range
- * @pre The input and output images have matching dimensions and channel counts.
- * The ranges are finite and ascending, and the destination range is
+ * @return A converted image with the same dimensions and channel count as @p input
+ * @pre The ranges are finite and ascending, and the destination range is
  * representable by @p DestinationPixelType.
  * @note Range calculations use `double` precision. Large integer values may
  * not be represented exactly.
  * @throws std::invalid_argument If either range is non-finite or not ascending,
- * image metadata differs, a range width overflows, or a NaN source value is
- * converted to an integer type
+ * a range width overflows, or a NaN source value is converted to an integer type
  */
 template<typename SourcePixelType, typename DestinationPixelType>
-void convertImageRange(const Image<SourcePixelType>& input, Image<DestinationPixelType>& output,
+Image<DestinationPixelType> convertImageTypeAndRange(
+    const Image<SourcePixelType>& input,
     double sourceMin, double sourceMax, double destinationMin, double destinationMax);
 
 #include "image_conversion.tpp"

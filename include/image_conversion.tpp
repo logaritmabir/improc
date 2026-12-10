@@ -54,7 +54,7 @@ void convertImageType(const Image<SourcePixelType>& input, Image<DestinationPixe
 }
 
 template<typename SourcePixelType, typename DestinationPixelType>
-void convertImageRange(const Image<SourcePixelType>& input, Image<DestinationPixelType>& output,
+Image<DestinationPixelType> convertImageTypeAndRange(const Image<SourcePixelType>& input,
     double sourceMin, double sourceMax, double destinationMin, double destinationMax) {
     static_assert(std::is_arithmetic<SourcePixelType>::value, "Source pixel type must be arithmetic");
     static_assert(std::is_arithmetic<DestinationPixelType>::value, "Destination pixel type must be arithmetic");
@@ -70,10 +70,8 @@ void convertImageRange(const Image<SourcePixelType>& input, Image<DestinationPix
         throw std::invalid_argument("Image conversion range widths must be finite");
     }
 
-    if (input.rows() != output.rows() || input.cols() != output.cols() ||
-        input.channels() != output.channels()) {
-        throw std::invalid_argument(
-            "Input and output images must have matching dimensions and channels");
+    if (input.empty()) {
+        return Image<DestinationPixelType>();
     }
 
     // TODO: Reconsider whether integral-specific NaN validation and rounding
@@ -90,6 +88,7 @@ void convertImageRange(const Image<SourcePixelType>& input, Image<DestinationPix
         }
     }
 
+    Image<DestinationPixelType> output(input.rows(), input.cols(), input.channels());
     for (size_t row = 0; row < input.rows(); row++) {
         for (size_t col = 0; col < input.cols(); col++) {
             for (size_t ch = 0; ch < input.channels(); ch++) {
@@ -114,4 +113,5 @@ void convertImageRange(const Image<SourcePixelType>& input, Image<DestinationPix
             }
         }
     }
+    return output;
 }
