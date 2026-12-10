@@ -116,9 +116,9 @@ RGB input and throw `std::invalid_argument` when that input requirement (or,
 for `extractChannel`, the channel index) is invalid.
 
 `convertImageType` changes the pixel type without scaling values.
-`convertImageRange` explicitly maps values between caller-provided ranges,
-clamps to the destination range, and rounds when the destination pixel type is
-integral.
+`convertImageTypeAndRange` maps values between caller-provided ranges,
+converts to the destination pixel type, clamps to the destination range, and
+rounds when that type is integral.
 
 ## Minimal CUDA example
 
