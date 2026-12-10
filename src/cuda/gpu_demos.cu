@@ -18,7 +18,7 @@ void runConvolutionDemo(const Image<uint8_t>& sampleImage) {
     const uint8_t kernel[] = {1, 2, 1, 2, 4, 2, 1, 2, 1};
     cuda::convolve<uint8_t, uint8_t, uint32_t>(input, output, kernel, 3, 16);
     output.download(convolutionImage);
-    savePNM("../images/outputs/h_convolution_img.pgm", convolutionImage, PNMFormat::P5);
+    savePNM("../images/outputs/ConvolutionDemo.pgm", convolutionImage, PNMFormat::P5);
 }
 
 void runNppConvolutionDemo(const Image<uint8_t>& sampleImage) {
@@ -30,7 +30,7 @@ void runNppConvolutionDemo(const Image<uint8_t>& sampleImage) {
     const float nppKernel[] = {0.0625f, 0.1250f, 0.0625f, 0.1250f, 0.2500f, 0.1250f, 0.0625f, 0.1250f, 0.0625f};
     cuda::npp::convolution(nppInput, nppOutput, nppKernel, 3);
     nppOutput.download(nppConvolutionImage);
-    savePNM("../images/outputs/h_npp_convolution_img.pgm", nppConvolutionImage, PNMFormat::P5);
+    savePNM("../images/outputs/NppConvolutionDemo.pgm", nppConvolutionImage, PNMFormat::P5);
 }
 
 void runConvolutionDemoFloat(const Image<uint8_t>& sampleImage){
@@ -43,7 +43,7 @@ void runConvolutionDemoFloat(const Image<uint8_t>& sampleImage){
     const float kernel[] = {0.0625f, 0.1250f, 0.0625f, 0.1250f, 0.2500f, 0.1250f, 0.0625f, 0.1250f, 0.0625f};
     cuda::convolve<float, float, double>(input, output,kernel, 3);
     output.download(convolutionImageFloat);
-    savePFM("../images/outputs/convolutionImageFloat.pfm", convolutionImageFloat);
+    savePFM("../images/outputs/ConvolutionDemoFloat.pfm", convolutionImageFloat);
 }
 
 

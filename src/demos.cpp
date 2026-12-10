@@ -18,93 +18,93 @@ void saveDemoImage(const char* path, const Image<uint8_t>& image) {
 void runGaussianBlurDemo(const Image<uint8_t>& input) {
     Image<uint8_t> output = input;
     gaussianBlur(input, output, 0.3f);
-    saveDemoImage("../images/outputs/gaussianBlur_img.pgm", output);
+    saveDemoImage("../images/outputs/GaussianBlurDemo.pgm", output);
 }
 
 void runDefaultGaussianBlurDemo(const Image<uint8_t>& input) {
     Image<uint8_t> output = input;
     gaussianBlur(input, output);
-    saveDemoImage("../images/outputs/gaussianBlur_without_sigma_img.pgm", output);
+    saveDemoImage("../images/outputs/DefaultGaussianBlurDemo.pgm", output);
 }
 
 void runMedianFilterDemo(const Image<uint8_t>& input) {
     Image<uint8_t> output = input;
     medianFilter(input, output, 3);
-    saveDemoImage("../images/outputs/medianFilter_img.pgm", output);
+    saveDemoImage("../images/outputs/MedianFilterDemo.pgm", output);
 }
 
 void runInvertDemo(const Image<uint8_t>& input) {
     Image<uint8_t> output = input;
     invert(input, output, uint8_t{0}, uint8_t{255});
-    saveDemoImage("../images/outputs/inverted_img.pgm", output);
+    saveDemoImage("../images/outputs/InvertDemo.pgm", output);
 }
 
 Image<uint8_t> runThresholdDemo(const Image<uint8_t>& input) {
     Image<uint8_t> output = input;
     threshold(input, output, uint8_t{128}, uint8_t{0}, uint8_t{255});
-    saveDemoImage("../images/outputs/threshold_img.pgm", output);
+    saveDemoImage("../images/outputs/ThresholdDemo.pgm", output);
     return output;
 }
 
 void runSharpeningDemo(const Image<uint8_t>& input) {
     Image<uint8_t> output = input;
     sharpeningFilter(input, output);
-    saveDemoImage("../images/outputs/sharpening_img.pgm", output);
+    saveDemoImage("../images/outputs/SharpeningDemo.pgm", output);
 }
 
 void runLaplacianDemo(const Image<uint8_t>& input) {
     Image<uint8_t> output = input;
     laplacianFilter(input, output);
-    saveDemoImage("../images/outputs/laplacian_img.pgm", output);
+    saveDemoImage("../images/outputs/LaplacianDemo.pgm", output);
 }
 
 void runErodeDemo(const Image<uint8_t>& input, const Image<uint8_t>& outputSeed) {
     Image<uint8_t> output = outputSeed;
     erode(input, output, 3);
-    saveDemoImage("../images/outputs/eroded_img.pgm", output);
+    saveDemoImage("../images/outputs/ErodeDemo.pgm", output);
 }
 
 void runDilateDemo(const Image<uint8_t>& input, const Image<uint8_t>& outputSeed) {
     Image<uint8_t> output = outputSeed;
     dilate(input, output, 3);
-    saveDemoImage("../images/outputs/dilated_img.pgm", output);
+    saveDemoImage("../images/outputs/DilateDemo.pgm", output);
 }
 
 void runOpenDemo(const Image<uint8_t>& input, const Image<uint8_t>& outputSeed) {
     Image<uint8_t> output = outputSeed;
     open(input, output, 3);
-    saveDemoImage("../images/outputs/opened_img.pgm", output);
+    saveDemoImage("../images/outputs/OpenDemo.pgm", output);
 }
 
 void runCloseDemo(const Image<uint8_t>& input, const Image<uint8_t>& outputSeed) {
     Image<uint8_t> output = outputSeed;
     close(input, output, 3);
-    saveDemoImage("../images/outputs/closed_img.pgm", output);
+    saveDemoImage("../images/outputs/CloseDemo.pgm", output);
 }
 
 void runMorphologicalGradientDemo(
     const Image<uint8_t>& input, const Image<uint8_t>& outputSeed) {
     Image<uint8_t> output = outputSeed;
     morphologicalGradient(input, output, 3);
-    saveDemoImage("../images/outputs/morphGradient_img.pgm", output);
+    saveDemoImage("../images/outputs/MorphologicalGradientDemo.pgm", output);
 }
 
 void runTopHatDemo(const Image<uint8_t>& input) {
     Image<uint8_t> output = input;
     topHat(input, output, 3);
-    saveDemoImage("../images/outputs/topHat_img.pgm", output);
+    saveDemoImage("../images/outputs/TopHatDemo.pgm", output);
 }
 
 void runBottomHatDemo(const Image<uint8_t>& input) {
     Image<uint8_t> output = input;
     bottomHat(input, output, 3);
-    saveDemoImage("../images/outputs/bottomHat_img.pgm", output);
+    saveDemoImage("../images/outputs/BottomHatDemo.pgm", output);
 }
 
 void runHistogramEqualizationDemo(const Image<uint8_t>& input) {
     Image<uint8_t> output = input;
     histogramEqualization(input, output);
-    saveDemoImage("../images/outputs/histogramEqualized_img.pgm", output);
+    saveDemoImage("../images/outputs/HistogramEqualizationDemo.pgm", output);
 }
 
 Image<float> convertToNormalizedFloat(const Image<uint8_t>& input) {
@@ -114,7 +114,7 @@ Image<float> convertToNormalizedFloat(const Image<uint8_t>& input) {
 void runImageRangeConversionDemo(const Image<uint8_t>& input) {
     Image<float> normalized = convertToNormalizedFloat(input);
     Image<uint8_t> output = convertImageTypeAndRange<float, uint8_t>(normalized, 0, 1, 0, 255);
-    saveDemoImage("../images/outputs/convertion_img.pgm", output);
+    saveDemoImage("../images/outputs/ImageRangeConversionDemo.pgm", output);
 }
 
 void runFloatConvolutionDemo(const Image<uint8_t>& input) {
@@ -127,10 +127,10 @@ void runFloatConvolutionDemo(const Image<uint8_t>& input) {
     }};
     convolve<float, float, 3, double>(normalized, filtered, kernel);
 
-    savePFM("../images/outputs/converted_float_convolution_img.pfm", filtered);
+    savePFM("../images/outputs/FloatConvolutionDemo.pfm", filtered);
 
     Image<uint8_t> output = convertImageTypeAndRange<float, uint8_t>(filtered, 0, 1, 0, 255);
-    saveDemoImage("../images/outputs/converted_float_convolution_img.pgm", output);
+    saveDemoImage("../images/outputs/FloatConvolutionDemo.pgm", output);
 }
 
 } // namespace
