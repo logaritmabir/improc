@@ -62,9 +62,7 @@ template<typename PixelType> size_t GpuImage<PixelType>::cols() const noexcept {
 
 template<typename PixelType> size_t GpuImage<PixelType>::rows() const noexcept { return rows_; }
 
-template<typename PixelType> size_t GpuImage<PixelType>::channels() const noexcept {
-    return channels_;
-}
+template<typename PixelType> size_t GpuImage<PixelType>::channels() const noexcept { return channels_; }
 
 template<typename PixelType> size_t GpuImage<PixelType>::stride() const noexcept { return stride_; }
 

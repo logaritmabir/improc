@@ -4,6 +4,7 @@
 
 #include "cuda/gpu_filters.cuh"
 #include "cuda/gpu_image.cuh"
+#include "cuda/llm_kernels.cuh"
 #include "cuda/npp/npp_filters.cuh"
 #include "pnm_funcs.hpp"
 #include "pfm_funcs.hpp"
@@ -33,6 +34,20 @@ void runNppConvolutionDemo(const Image<uint8_t>& sampleImage) {
     savePNM("../images/outputs/NppConvolutionDemo.pgm", nppConvolutionImage, PNMFormat::P5);
 }
 
+void runNppConvolutionDemoFloat(const Image<uint8_t>& sampleImage){
+    Image<float> nppConvolutionImageFloat = convertImageTypeAndRange<uint8_t, float>(sampleImage, 0, 255, 0, 1);
+
+    cuda::GpuImage<float> input(nppConvolutionImageFloat);
+    cuda::GpuImage<float> output(nppConvolutionImageFloat);
+    input.upload(nppConvolutionImageFloat);
+
+    const float kernel[] = {0.0625f, 0.1250f, 0.0625f, 0.1250f, 0.2500f, 0.1250f, 0.0625f, 0.1250f, 0.0625f};
+
+    cuda::npp::convolution(input, output, kernel, 3);
+    output.download(nppConvolutionImageFloat);
+    savePFM("../images/outputs/NppConvolutionDemoFloat.pfm", nppConvolutionImageFloat);
+}
+
 void runConvolutionDemoFloat(const Image<uint8_t>& sampleImage){
     Image<float> convolutionImageFloat = convertImageTypeAndRange<uint8_t, float>(sampleImage, 0, 255, 0, 1);
 
@@ -46,11 +61,28 @@ void runConvolutionDemoFloat(const Image<uint8_t>& sampleImage){
     savePFM("../images/outputs/ConvolutionDemoFloat.pfm", convolutionImageFloat);
 }
 
+void runLlmConvolutionDemo(const Image<uint8_t>& sampleImage) {
+    Image<float> convolutionImage =
+        convertImageTypeAndRange<uint8_t, float>(sampleImage, 0, 255, 0, 1);
+
+    cuda::GpuImage<float> input(convolutionImage);
+    cuda::GpuImage<float> output(convolutionImage);
+    input.upload(convolutionImage);
+
+    const float kernel[] = {
+        0.0625f, 0.1250f, 0.0625f, 0.1250f, 0.2500f, 0.1250f, 0.0625f, 0.1250f, 0.0625f};
+    llm::copilot::convolve<float, double>(input, output, kernel);
+    output.download(convolutionImage);
+    savePFM("../images/outputs/LlmConvolutionDemo.pfm", convolutionImage);
+}
+
 
 
 void runGpuDemos(const Image<uint8_t>& sampleImage) {
     runConvolutionDemo(sampleImage);
     runConvolutionDemoFloat(sampleImage);
+    runLlmConvolutionDemo(sampleImage);
     runNppConvolutionDemo(sampleImage);
+    runNppConvolutionDemoFloat(sampleImage);
 }
 #endif  // BUILD_WITH_CUDA
