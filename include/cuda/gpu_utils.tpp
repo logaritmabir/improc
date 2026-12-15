@@ -16,12 +16,12 @@ __device__ __forceinline__ size_t linearIndex2D(size_t cols, size_t row, size_t 
 
 template<typename PixelType>
 __device__ PixelType PixelIntensityRange<PixelType>::minIntensity() {
-    return cuda::std::is_floating_point<PixelType>::value ? PixelType{0} : cuda::std::numeric_limits<PixelType>::lowest();
+    return std::is_floating_point<PixelType>::value ? PixelType{0} : std::numeric_limits<PixelType>::lowest();
 }
 
 template<typename PixelType>
 __device__ PixelType PixelIntensityRange<PixelType>::maxIntensity() {
-    return cuda::std::is_floating_point<PixelType>::value ? PixelType{1} : cuda::std::numeric_limits<PixelType>::max();
+    return std::is_floating_point<PixelType>::value ? PixelType{1} : std::numeric_limits<PixelType>::max();
 }
 
 template<typename FirstImageType, typename SecondImageType>

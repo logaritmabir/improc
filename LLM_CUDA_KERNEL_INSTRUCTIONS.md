@@ -50,24 +50,29 @@ void <model_name>_convolution(
 - The wrapper name is the exact `<model_name>_convolution` form defined below;
   do not invent a different API.
 - Append only your model namespace and its convolution implementation.
-- Add a call to your model's convolution wrapper in the `runGpuDemos` function
-  in `src/cuda/gpu_demos.cu`, using the existing demo structure.
+- Add a dedicated, model-specific demo function at file scope in
+  `src/cuda/gpu_demos.cu`. The function must own the demo setup, invocation of
+  your convolution wrapper, and output handling.
+- Name the demo function `run_<model_name>_convolution_demo`, using the same
+  normalized model name as your convolution wrapper.
+- `runGpuDemos` must not contain model-specific setup, kernel parameters,
+  wrapper calls, downloads, or output handling. It must only call your
+  dedicated demo function, passing `sampleImage`.
 - Use this call pattern in `runGpuDemos`:
 
 ```cpp
-llm::<model_namespace>::<model_name>_convolution<
-    PixelType,
-    AccumulatorType
->(input, output, hostKernel, kernelWidth);
+run_<model_name>_convolution_demo(sampleImage);
 ```
 
-- Replace `<model_namespace>` and `<model_name>` with the exact values used by
-  your implementation. Do not create a separate demo function.
-- Add only the demo call required to run your kernel; do not modify unrelated
-  demo code or create a test file.
+- Inside the dedicated demo function, call your wrapper using the exact
+  `<model_name>_convolution` symbol from your model namespace.
+- Do not put the dedicated demo function in `runGpuDemos`, a header, or a new
+  source file.
+- Do not modify unrelated demo code or create a test file.
 - Do not implement unrelated image operations or refactor existing code.
-- Modify project files only in `include/cuda/llm_kernels.cuh` and in the
-  single `runGpuDemos` call-site change described above.
+- Modify project files only in `include/cuda/llm_kernels.cuh` and
+  `src/cuda/gpu_demos.cu`. In `gpu_demos.cu`, add only your dedicated
+  model-specific demo function and its single call from `runGpuDemos`.
 
 ## Mandatory Scope
 
@@ -76,8 +81,9 @@ llm::<model_namespace>::<model_name>_convolution<
 - Do not rename, move, or delete existing code.
 - Do not create another source/header file or a new folder.
 - Do not change build files, tests, or unrelated project files.
-- `src/cuda/gpu_demos.cu` may only receive the one `runGpuDemos` call-site
-  addition described above.
+- In `src/cuda/gpu_demos.cu`, do not add model-specific demo logic directly to
+  `runGpuDemos`; keep it in your dedicated demo function and add only one
+  function call to `runGpuDemos`.
 - Do not add an external dependency or a new CUDA library.
 - Add only one new model namespace and its convolution implementation.
 - Append the new namespace immediately before the final `} // namespace llm`.
@@ -121,8 +127,10 @@ instructions and stop instead of changing unrelated code.
    constant memory, streams, tensor cores, or another strategy, but it must not
    copy or alter another model's kernel merely to make it compile.
 
-7. Edit `src/cuda/gpu_demos.cu` only to add your model's demo call to
-   `runGpuDemos`. Do not modify unrelated demo code.
+7. In `src/cuda/gpu_demos.cu`, add a dedicated function named
+   `run_<model_name>_convolution_demo` to contain your model's demo logic, then
+   add exactly one call to it from `runGpuDemos`. Do not put the demo logic
+   directly in `runGpuDemos` or modify unrelated demo code.
 
 8. Record the model/runtime information and generation date in the model
    namespace or comments. Never claim that a model identifier is known when
