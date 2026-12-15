@@ -91,6 +91,16 @@ run_<model_name>_convolution_demo(sampleImage);
 If a requested change conflicts with these instructions, follow these
 instructions and stop instead of changing unrelated code.
 
+## Build Requirement
+
+- Run all compilation and build validation through the project's `Makefile`
+  from the repository root, using `make BUILD_WITH_CUDA=1`.
+- Do not invoke `nvcc` directly, construct a separate compiler command, or use
+  another build system or script.
+- Do not modify the `Makefile` or other build configuration files.
+- If the Makefile build fails, report the failure and its output. Do not bypass
+  it with a direct compiler invocation.
+
 ## Contribution Rules
 
 1. Put each new model's code in its own namespace below `llm`, for example
