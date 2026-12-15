@@ -98,8 +98,11 @@ instructions and stop instead of changing unrelated code.
 - Do not invoke `nvcc` directly, construct a separate compiler command, or use
   another build system or script.
 - Do not modify the `Makefile` or other build configuration files.
-- If the Makefile build fails, report the failure and its output. Do not bypass
-  it with a direct compiler invocation.
+- Do not speculate about WSL, Windows executables, `cl.exe`, UNC paths, working
+  directory translation, or path overrides. Do not change paths or create or
+  modify a build script to work around an assumed environment problem.
+- If the Makefile build fails, report the exact command and error output, then
+  stop. Do not attempt an alternate build or workaround.
 
 ## Contribution Rules
 
