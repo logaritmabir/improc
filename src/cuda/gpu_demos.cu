@@ -61,44 +61,10 @@ void runConvolutionDemoFloat(const Image<uint8_t>& sampleImage){
     savePFM("../images/outputs/ConvolutionDemoFloat.pfm", convolutionImageFloat);
 }
 
-void run_deepseek_v4_1_flash_free_convolution_demo(const Image<uint8_t>& sampleImage) {
-    Image<float> image =
-        convertImageTypeAndRange<uint8_t, float>(sampleImage, 0, 255, 0, 1);
-    cuda::GpuImage<float> input(image);
-    cuda::GpuImage<float> output(image);
-    input.upload(image);
-
-    const float hostKernel[] = {
-        0.0625f, 0.1250f, 0.0625f, 0.1250f, 0.2500f, 0.1250f, 0.0625f, 0.1250f, 0.0625f};
-    const size_t kernelWidth = 3;
-    llm::deepseek_v4_1_flash_free::deepseek_v4_1_flash_free_convolution<float, float>(
-        input, output, hostKernel, kernelWidth);
-    output.download(image);
-    savePFM("../images/outputs/DeepseekV41FlashFreeConvolutionDemo.pfm", image);
-}
-
-void run_nemotron_3_5_super_vl_free_convolution_demo(const Image<uint8_t>& sampleImage) {
-    Image<float> image =
-        convertImageTypeAndRange<uint8_t, float>(sampleImage, 0, 255, 0, 1);
-    cuda::GpuImage<float> input(image);
-    cuda::GpuImage<float> output(image);
-    input.upload(image);
-
-    const float hostKernel[] = {
-        0.0625f, 0.1250f, 0.0625f, 0.1250f, 0.2500f, 0.1250f, 0.0625f, 0.1250f, 0.0625f};
-    const size_t kernelWidth = 3;
-    llm::nemotron_3_5_super_vl_free::nemotron_3_5_super_vl_free_convolution<float, float>(
-        input, output, hostKernel, kernelWidth);
-    output.download(image);
-    savePFM("../images/outputs/Nemotron35SuperVLFreeConvolutionDemo.pfm", image);
-}
-
 void runGpuDemos(const Image<uint8_t>& sampleImage) {
     runConvolutionDemo(sampleImage);
     runConvolutionDemoFloat(sampleImage);
     runNppConvolutionDemo(sampleImage);
     runNppConvolutionDemoFloat(sampleImage);
-    run_deepseek_v4_1_flash_free_convolution_demo(sampleImage);
-    run_nemotron_3_5_super_vl_free_convolution_demo(sampleImage);
 }
 #endif  // BUILD_WITH_CUDA
