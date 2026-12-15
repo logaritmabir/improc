@@ -321,4 +321,194 @@ void deepseek_v4_1_flash_free_convolution(const cuda::GpuImage<PixelType>& input
 }
 
 } // namespace deepseek_v4_1_flash_free
+
+namespace nemotron_3_5_super_vl_free {
+
+// Generator metadata:
+// - Generator model: Nemotron 3.5 Super VL Free
+// - Generator runtime: OpenCode
+// - Underlying model identifier: Not exposed
+// - Generation date: 2026-12-13
+static const char* const kGeneratorModel = "Nemotron 3.5 Super VL Free";
+static const char* const kGeneratorRuntime = "OpenCode";
+static const char* const kUnderlyingModel = "Not exposed";
+static const char* const kGenerationDate = "2026-12-13";
+
+namespace nemotron_3_5_super_vl_free_detail {
+
+constexpr int kBlockWidth = 16;
+constexpr int kBlockHeight = 16;
+
+// Clamp an accumulated value to the representable range of an integral pixel
+// type, then convert. Floating-point pixel types are converted directly.
+template<typename PixelType, typename AccumulatorType>
+__device__ PixelType nemotronStoreResult(AccumulatorType value, std::true_type) {
+    const AccumulatorType lower =
+        static_cast<AccumulatorType>(std::numeric_limits<PixelType>::min());
+    const AccumulatorType upper =
+        static_cast<AccumulatorType>(std::numeric_limits<PixelType>::max());
+    AccumulatorType clamped = value;
+    if (clamped < lower) {
+        clamped = lower;
+    }
+    if (clamped > upper) {
+        clamped = upper;
+    }
+    return static_cast<PixelType>(clamped);
+}
+
+template<typename PixelType, typename AccumulatorType>
+__device__ PixelType nemotronStoreResult(AccumulatorType value, std::false_type) {
+    return static_cast<PixelType>(value);
+}
+
+// Independent convolution strategy: the filter is loaded once per block into
+// shared memory, and each thread gathers its input pixels directly from global
+// memory with zero-padding boundary handling. No input tile is used, which
+// keeps the design distinct from tiling-based approaches.
+template<typename PixelType, typename AccumulatorType>
+__global__ void nemotronConvolutionKernel(
+    const PixelType* __restrict__ input,
+    PixelType* __restrict__ output,
+    const float* __restrict__ filter,
+    int width,
+    int height,
+    size_t inputStride,
+    size_t outputStride,
+    int kernelWidth,
+    int radius) {
+    extern __shared__ float sharedFilter[];
+
+    const int filterElements = kernelWidth * kernelWidth;
+    const int threadIndex = static_cast<int>(threadIdx.y) * static_cast<int>(blockDim.x) +
+                            static_cast<int>(threadIdx.x);
+    const int threadCount = static_cast<int>(blockDim.x) * static_cast<int>(blockDim.y);
+
+    // Cooperatively load the filter into shared memory.
+    for (int index = threadIndex; index < filterElements; index += threadCount) {
+        sharedFilter[index] = filter[index];
+    }
+    __syncthreads();
+
+    const int outputX = static_cast<int>(blockIdx.x) * static_cast<int>(blockDim.x) +
+                        static_cast<int>(threadIdx.x);
+    const int outputY = static_cast<int>(blockIdx.y) * static_cast<int>(blockDim.y) +
+                        static_cast<int>(threadIdx.y);
+    if (outputX >= width || outputY >= height) {
+        return;
+    }
+
+    AccumulatorType sum = AccumulatorType(0);
+    for (int filterY = 0; filterY < kernelWidth; ++filterY) {
+        const int globalY = outputY - radius + filterY;
+        if (globalY < 0 || globalY >= height) {
+            continue;
+        }
+        const size_t inputRow = static_cast<size_t>(globalY) * inputStride;
+        const int filterRow = filterY * kernelWidth;
+        for (int filterX = 0; filterX < kernelWidth; ++filterX) {
+            const int globalX = outputX - radius + filterX;
+            if (globalX < 0 || globalX >= width) {
+                continue;
+            }
+            sum += static_cast<AccumulatorType>(
+                       input[inputRow + static_cast<size_t>(globalX)]) *
+                   static_cast<AccumulatorType>(sharedFilter[filterRow + filterX]);
+        }
+    }
+
+    output[static_cast<size_t>(outputY) * outputStride + static_cast<size_t>(outputX)] =
+        nemotronStoreResult<PixelType, AccumulatorType>(
+            sum, std::integral_constant<bool, std::is_integral<PixelType>::value>());
+}
+
+} // namespace nemotron_3_5_super_vl_free_detail
+
+template<typename PixelType, typename AccumulatorType>
+void nemotron_3_5_super_vl_free_convolution(const cuda::GpuImage<PixelType>& input,
+                                            cuda::GpuImage<PixelType>& output,
+                                            const float* hostKernel,
+                                            size_t kernelWidth) {
+    if (input.data() == nullptr || output.data() == nullptr) {
+        throw std::invalid_argument(
+            "nemotron_3_5_super_vl_free_convolution: input and output must have allocated data.");
+    }
+    if (input.channels() != 1 || output.channels() != 1) {
+        throw std::invalid_argument(
+            "nemotron_3_5_super_vl_free_convolution: only single-channel images are supported.");
+    }
+    if (input.rows() != output.rows() || input.cols() != output.cols()) {
+        throw std::invalid_argument(
+            "nemotron_3_5_super_vl_free_convolution: input and output dimensions must match.");
+    }
+    if (input.stride() != output.stride()) {
+        throw std::invalid_argument(
+            "nemotron_3_5_super_vl_free_convolution: input and output strides must match.");
+    }
+    if (input.rows() == 0 || input.cols() == 0) {
+        throw std::invalid_argument(
+            "nemotron_3_5_super_vl_free_convolution: image dimensions must be nonzero.");
+    }
+    if (hostKernel == nullptr) {
+        throw std::invalid_argument(
+            "nemotron_3_5_super_vl_free_convolution: hostKernel must not be null.");
+    }
+    if (kernelWidth == 0 || (kernelWidth % 2) == 0) {
+        throw std::invalid_argument(
+            "nemotron_3_5_super_vl_free_convolution: kernelWidth must be a positive odd number.");
+    }
+    if (input.rows() > static_cast<size_t>(std::numeric_limits<int>::max()) ||
+        input.cols() > static_cast<size_t>(std::numeric_limits<int>::max()) ||
+        kernelWidth > static_cast<size_t>(std::numeric_limits<int>::max())) {
+        throw std::invalid_argument(
+            "nemotron_3_5_super_vl_free_convolution: dimensions exceed the supported range.");
+    }
+
+    const int width = static_cast<int>(input.cols());
+    const int height = static_cast<int>(input.rows());
+    const int filterWidth = static_cast<int>(kernelWidth);
+    const int radius = filterWidth / 2;
+
+    const dim3 block(nemotron_3_5_super_vl_free_detail::kBlockWidth,
+                     nemotron_3_5_super_vl_free_detail::kBlockHeight);
+    const dim3 grid(static_cast<unsigned int>((width + block.x - 1) / block.x),
+                    static_cast<unsigned int>((height + block.y - 1) / block.y));
+
+    const size_t filterBytes =
+        static_cast<size_t>(filterWidth) * static_cast<size_t>(filterWidth) * sizeof(float);
+    const size_t requiredSharedBytes = filterBytes;
+
+    int device = 0;
+    CUDA_CHECK(cudaGetDevice(&device));
+    int maximumSharedBytes = 0;
+    CUDA_CHECK(cudaDeviceGetAttribute(&maximumSharedBytes,
+                                      cudaDevAttrMaxSharedMemoryPerBlock,
+                                      device));
+    if (requiredSharedBytes > static_cast<size_t>(maximumSharedBytes)) {
+        throw std::runtime_error(
+            "nemotron_3_5_super_vl_free_convolution: filter too large for device shared memory.");
+    }
+
+    float* deviceFilter = nullptr;
+    CUDA_CHECK(cudaMalloc(reinterpret_cast<void**>(&deviceFilter), filterBytes));
+    CUDA_CHECK(
+        cudaMemcpy(deviceFilter, hostKernel, filterBytes, cudaMemcpyHostToDevice));
+
+    nemotron_3_5_super_vl_free_detail::nemotronConvolutionKernel<
+        PixelType, AccumulatorType><<<grid, block, requiredSharedBytes>>>(
+        input.data(),
+        output.data(),
+        deviceFilter,
+        width,
+        height,
+        input.stride(),
+        output.stride(),
+        filterWidth,
+        radius);
+    CUDA_CHECK(cudaGetLastError());
+    CUDA_CHECK(cudaDeviceSynchronize());
+    CUDA_CHECK(cudaFree(deviceFilter));
+}
+
+} // namespace nemotron_3_5_super_vl_free
 } // namespace llm

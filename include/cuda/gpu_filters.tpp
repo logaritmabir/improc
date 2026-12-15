@@ -27,6 +27,9 @@ __global__ void convolution(const PixelType* __restrict__ input, PixelType* __re
     const int row = blockIdx.y * blockDim.y + threadIdx.y;
     const int filterRadius = static_cast<int>(kernelWidth / 2);
 
+    const AccumulatorType minIntensity = static_cast<AccumulatorType>(PixelIntensityRange<PixelType>::minIntensity());
+    const AccumulatorType maxIntensity = static_cast<AccumulatorType>(PixelIntensityRange<PixelType>::maxIntensity());
+
     if (col < cols && row < rows) {
         AccumulatorType sum = AccumulatorType{0};
 
@@ -47,7 +50,7 @@ __global__ void convolution(const PixelType* __restrict__ input, PixelType* __re
         }
 
         output[linearIndex2D(cols, row, col)] = static_cast<PixelType>(
-            clamp<AccumulatorType>(sum, AccumulatorType{0}, AccumulatorType{255}));
+            clamp<AccumulatorType>(sum, minIntensity, maxIntensity));
     }
 }
 
@@ -58,6 +61,9 @@ __global__ void convolution(const PixelType* __restrict__ input, PixelType* __re
     const int col = blockIdx.x * blockDim.x + threadIdx.x;
     const int row = blockIdx.y * blockDim.y + threadIdx.y;
     const int filterRadius = static_cast<int>(kernelWidth / 2);
+
+    const AccumulatorType minIntensity = static_cast<AccumulatorType>(PixelIntensityRange<PixelType>::minIntensity());
+    const AccumulatorType maxIntensity = static_cast<AccumulatorType>(PixelIntensityRange<PixelType>::maxIntensity());
 
     if (col < cols && row < rows) {
         AccumulatorType sum = AccumulatorType{0};
@@ -79,7 +85,7 @@ __global__ void convolution(const PixelType* __restrict__ input, PixelType* __re
         }
         sum /= static_cast<AccumulatorType>(divisor);
         output[linearIndex2D(cols, row, col)] = static_cast<PixelType>(
-            clamp<AccumulatorType>(sum, AccumulatorType{0}, AccumulatorType{255}));
+            clamp<AccumulatorType>(sum, minIntensity, maxIntensity));
     }
 }
 
@@ -115,7 +121,7 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
     checkOddKernelSize(h_kernelSize);
 
     if (divisor == KernelType{0}) {
-        throw std::invalid_argument("Divisor must not be zero");
+        throw ::std::invalid_argument("Divisor must not be zero");
     }
 
     dim3 threads(16, 16);
@@ -135,9 +141,9 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-    const std::vector<KernelType>& h_kernel, size_t h_kernelSize) {
+    const ::std::vector<KernelType>& h_kernel, size_t h_kernelSize) {
     if (h_kernel.size() != h_kernelSize * h_kernelSize) {
-        throw std::invalid_argument("Kernel size does not match kernel data");
+        throw ::std::invalid_argument("Kernel size does not match kernel data");
     }
     convolve<PixelType, KernelType, AccumulatorType>(
         d_input, d_output, h_kernel.data(), h_kernelSize);
@@ -145,9 +151,9 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-    const std::vector<KernelType>& h_kernel, size_t h_kernelSize, KernelType divisor) {
+    const ::std::vector<KernelType>& h_kernel, size_t h_kernelSize, KernelType divisor) {
     if (h_kernel.size() != h_kernelSize * h_kernelSize) {
-        throw std::invalid_argument("Kernel size does not match kernel data");
+        throw ::std::invalid_argument("Kernel size does not match kernel data");
     }
     convolve<PixelType, KernelType, AccumulatorType>(
         d_input, d_output, h_kernel.data(), h_kernelSize, divisor);
@@ -200,10 +206,11 @@ void medianFilter(
     checkOddKernelSize(kernelSize);
 
     if (kernelSize <= 1) {
-        throw std::invalid_argument("Kernel size must be greater than 1 and odd");
+        throw ::std::invalid_argument("Kernel size must be greater than 1 and odd");
     }
     if (kernelSize * kernelSize > 225) {
-        throw std::invalid_argument("CUDA median filter currently supports kernels up to 15x15");
+        throw ::std::invalid_argument(
+            "CUDA median filter currently supports kernels up to 15x15");
     }
 
     dim3 threads(16, 16);
@@ -219,19 +226,20 @@ void medianFilter(
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void gaussianBlur(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output, float sigma) {
-    if (!std::isfinite(sigma) || sigma <= 0.0f) {
-        throw std::invalid_argument("Sigma must be finite and greater than 0");
+    if (!::std::isfinite(sigma) || sigma <= 0.0f) {
+        throw ::std::invalid_argument("Sigma must be finite and greater than 0");
     }
 
-    const size_t kernelSize = static_cast<size_t>(static_cast<int>(std::ceil(sigma * 6.0f)) | 1);
+    const size_t kernelSize =
+        static_cast<size_t>(static_cast<int>(::std::ceil(sigma * 6.0f)) | 1);
     const int filterRadius = static_cast<int>(kernelSize / 2);
-    std::vector<KernelType> kernel(kernelSize * kernelSize);
+    ::std::vector<KernelType> kernel(kernelSize * kernelSize);
     KernelType sum = KernelType{0};
 
     for (int i = -filterRadius; i <= filterRadius; ++i) {
         for (int j = -filterRadius; j <= filterRadius; ++j) {
             const float exponent = -(i * i + j * j) / (2.0f * sigma * sigma);
-            const float value = std::exp(exponent);
+            const float value = ::std::exp(exponent);
             kernel[static_cast<size_t>(i + filterRadius) * kernelSize +
                    static_cast<size_t>(j + filterRadius)] = static_cast<KernelType>(value);
             sum += static_cast<KernelType>(value);
@@ -247,7 +255,7 @@ void gaussianBlur(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_out
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void gaussianBlur(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output) {
-    static const std::array<KernelType, 9> kernel = {KernelType{0.0625}, KernelType{0.1250},
+    static const ::std::array<KernelType, 9> kernel = {KernelType{0.0625}, KernelType{0.1250},
         KernelType{0.0625}, KernelType{0.1250}, KernelType{0.2500}, KernelType{0.1250},
         KernelType{0.0625}, KernelType{0.1250}, KernelType{0.0625}};
     convolve<PixelType, KernelType, AccumulatorType>(d_input, d_output, kernel.data(), 3);
@@ -255,7 +263,7 @@ void gaussianBlur(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_out
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void sharpeningFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output) {
-    static const std::array<KernelType, 9> kernel = {KernelType{0.0}, KernelType{-1.0},
+    static const ::std::array<KernelType, 9> kernel = {KernelType{0.0}, KernelType{-1.0},
         KernelType{0.0}, KernelType{-1.0}, KernelType{5.0}, KernelType{-1.0}, KernelType{0.0},
         KernelType{-1.0}, KernelType{0.0}};
     convolve<PixelType, KernelType, AccumulatorType>(d_input, d_output, kernel.data(), 3);
@@ -263,7 +271,7 @@ void sharpeningFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d
 
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void laplacianFilter(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output) {
-    static const std::array<KernelType, 9> kernel = {KernelType{0.0}, KernelType{1.0},
+    static const ::std::array<KernelType, 9> kernel = {KernelType{0.0}, KernelType{1.0},
         KernelType{0.0}, KernelType{1.0}, KernelType{-4.0}, KernelType{1.0}, KernelType{0.0},
         KernelType{1.0}, KernelType{0.0}};
     convolve<PixelType, KernelType, AccumulatorType>(d_input, d_output, kernel.data(), 3);

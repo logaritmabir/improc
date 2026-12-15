@@ -75,7 +75,7 @@ template<typename PixelType> const PixelType* GpuImage<PixelType>::data() const 
 template<typename PixelType> void GpuImage<PixelType>::allocate() {
     const size_t totalSize = rows_ * stride_ * sizeof(PixelType);
     if (totalSize == 0) {
-        throw std::invalid_argument("Cannot allocate GPU memory for an empty image.");
+        throw ::std::invalid_argument("Cannot allocate GPU memory for an empty image.");
     }
 
     if (data_) {
@@ -88,7 +88,7 @@ template<typename PixelType> void GpuImage<PixelType>::allocate() {
 template<typename PixelType> void GpuImage<PixelType>::upload(const Image<PixelType>& src) {
     checkMatchingImageMetadata(*this, src);
     if (!data_) {
-        throw std::runtime_error("GpuImage has no data. Call allocate() first.");
+        throw ::std::runtime_error("GpuImage has no data. Call allocate() first.");
     }
 
     CUDA_CHECK(
@@ -98,7 +98,7 @@ template<typename PixelType> void GpuImage<PixelType>::upload(const Image<PixelT
 template<typename PixelType> void GpuImage<PixelType>::download(Image<PixelType>& dst) const {
     checkMatchingImageMetadata(*this, dst);
     if (!data_) {
-        throw std::runtime_error("GpuImage has no data. Call allocate() and upload() first.");
+        throw ::std::runtime_error("GpuImage has no data. Call allocate() and upload() first.");
     }
 
     const size_t totalSize = rows_ * stride_ * sizeof(PixelType);

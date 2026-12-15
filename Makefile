@@ -22,7 +22,7 @@ CXX = g++
 NVCC = nvcc
 
 CXXFLAGS = -I$(INCLUDE_DIR) -std=c++11 -Ilib/include -MMD -MP
-NVCCFLAGS = -I$(INCLUDE_DIR) --std=c++11 -arch=sm_75 -lineinfo -Xcompiler -MMD, -MP
+NVCCFLAGS = -I$(INCLUDE_DIR) --std=c++17 -arch=sm_75 -lineinfo -Xcompiler -MMD, -MP
 
 # NVCCFLAGS does not contain Wpedantic because "style of line directive is a GCC extension" error. 
 # See also -> https://stackoverflow.com/questions/31000996/warning-when-compiling-cu-with-wpedantic-style-of-line-directive-is-a-gcc-ex

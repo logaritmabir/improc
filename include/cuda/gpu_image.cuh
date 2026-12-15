@@ -20,9 +20,9 @@
     do {                                                                                           \
         cudaError_t err = (call);                                                                  \
         if (err != cudaSuccess) {                                                                  \
-            throw std::runtime_error(std::string(cudaGetErrorString(err)) +                        \
-                                     " at line: " + std::to_string(__LINE__) +                     \
-                                     " at file : " + std::string(__FILE__));                       \
+            throw ::std::runtime_error(::std::string(cudaGetErrorString(err)) +                    \
+                                       " at line: " + ::std::to_string(__LINE__) +                 \
+                                       " at file : " + ::std::string(__FILE__));                   \
         }                                                                                          \
     } while (0)
 

@@ -41,8 +41,8 @@ void convolution(const cuda::GpuImage<uint8_t>& d_input, cuda::GpuImage<uint8_t>
     CUDA_CHECK(cudaFree(d_kernel));
 
     if (status != NPP_SUCCESS) {
-        throw std::runtime_error(
-            "nppiFilterBorder32f_8u_C1R failed with status " + std::to_string(status));
+        throw ::std::runtime_error(
+            "nppiFilterBorder32f_8u_C1R failed with status " + ::std::to_string(status));
     }
 
     CUDA_CHECK(cudaDeviceSynchronize());
@@ -71,8 +71,8 @@ void convolution(const cuda::GpuImage<float>& d_input, cuda::GpuImage<float>& d_
     CUDA_CHECK(cudaFree(d_kernel));
 
     if (status != NPP_SUCCESS) {
-        throw std::runtime_error(
-            "nppiFilterBorder32f_8u_C1R failed with status " + std::to_string(status));
+        throw ::std::runtime_error(
+            "nppiFilterBorder32f_8u_C1R failed with status " + ::std::to_string(status));
     }
 
     CUDA_CHECK(cudaDeviceSynchronize());

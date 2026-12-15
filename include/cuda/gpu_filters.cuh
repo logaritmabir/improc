@@ -113,7 +113,7 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-    const std::vector<KernelType>& h_kernel, size_t h_kernelSize);
+    const ::std::vector<KernelType>& h_kernel, size_t h_kernelSize);
 
 /**
  * @brief Convolves a single-channel GPU image with a host kernel vector
@@ -136,7 +136,7 @@ void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
  */
 template<typename PixelType, typename KernelType, typename AccumulatorType>
 void convolve(const GpuImage<PixelType>& d_input, GpuImage<PixelType>& d_output,
-    const std::vector<KernelType>& h_kernel, size_t h_kernelSize, KernelType divisor);
+    const ::std::vector<KernelType>& h_kernel, size_t h_kernelSize, KernelType divisor);
 
 /**
  * @brief Applies a median filter to a single-channel GPU image.

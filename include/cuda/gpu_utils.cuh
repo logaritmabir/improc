@@ -32,6 +32,21 @@ __device__ __forceinline__ ValueType clamp(ValueType value, ValueType min, Value
  * @param kernelSize The kernel size to validate
  * @throws std::invalid_argument If @p kernelSize is even
  */
+
+/**
+ * @brief Provides the default intensity range for a CUDA pixel type.
+ *
+ * Floating-point types use the normalized intensity range [0, 1]. Other
+ * arithmetic types use their representable range.
+ *
+ * @tparam PixelType Arithmetic pixel data type
+ */
+template<typename PixelType>
+struct PixelIntensityRange {
+    __device__ static PixelType minIntensity();
+    __device__ static PixelType maxIntensity();
+};
+
 void checkOddKernelSize(size_t kernelSize);
 
 /**
