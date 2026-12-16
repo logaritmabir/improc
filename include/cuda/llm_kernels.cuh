@@ -8,3 +8,7 @@
  * Keep implementation code out of this file.
  */
 
+#include "cuda/llm_kernels/deepseek_v4_1_flash_free.cuh"
+#include "cuda/llm_kernels/llama_3_1.cuh"
+#include "cuda/llm_kernels/nemotron_3_ultra.cuh"
+

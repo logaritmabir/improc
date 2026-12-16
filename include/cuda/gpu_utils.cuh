@@ -50,6 +50,11 @@ struct PixelIntensityRange {
 void checkOddKernelSize(size_t kernelSize);
 
 /**
+ * @brief Launches one GPU warm-up workload over the supplied buffer.
+ */
+void launchGpuWarmupKernel(float* buffer, size_t elementCount);
+
+/**
  * @brief Checks that two images have matching metadata.
  *
  * @tparam FirstImageType Type of the first image
